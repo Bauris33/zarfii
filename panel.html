@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>لوحة الدعوات · ظرف</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:#11131B;color:#F3F1EC;font-family:'Tajawal',sans-serif}
+button,input,textarea{font-family:inherit}
+.wrap{max-width:860px;margin:0 auto;padding:24px 16px 64px;display:flex;flex-direction:column;gap:20px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;color:#EBC06B;text-decoration:none}
+.muted{color:#9E99B3}
+h1{margin:0;font-size:28px;line-height:1.3}
+.sub{margin:4px 0 0;font-size:16px;color:#B4B0C2;white-space:pre-line}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.stat{background:#1A1D29;border:1px solid #262A3A;border-radius:16px;padding:14px 16px}
+.stat b{display:block;font-size:28px;font-weight:800}
+.stat span{font-size:14px;color:#B4B0C2}
+.stat.yes b{color:#7FD99A}.stat.no b{color:#FF9C8A}.stat.wait b{color:#EBC06B}
+.box{background:#171A25;border:1px solid #262A3A;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.box h2{margin:0;font-size:18px}
+details.box summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none}
+details.box summary::-webkit-details-marker{display:none}
+details.box summary::after{content:' ▾';color:#9E99B3}
+textarea,input[type=search]{width:100%;background:#11131B;color:#F3F1EC;border:1px solid #33374A;border-radius:12px;padding:12px 14px;font-size:16px;line-height:1.6}
+textarea:focus,input:focus{outline:2px solid #EBC06B;outline-offset:1px;border-color:transparent}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:11px 18px;border-radius:999px;font-size:15px;font-weight:700;white-space:nowrap}
+.btn:focus-visible{outline:2px solid #EBC06B;outline-offset:2px}
+.btn:disabled{opacity:.5;cursor:default}
+.gold{background:#EBC06B;color:#11131B}
+.ghost{border:1px solid #4A4566;color:#F3F1EC}
+.wa{background:#1F8A4C;color:#fff}
+.small{padding:8px 14px;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.tab{all:unset;cursor:pointer;padding:8px 14px;border-radius:999px;border:1px solid #33374A;font-size:14px;color:#C9C5D6;white-space:nowrap}
+.tab[aria-pressed=true]{background:#2C2650;border-color:#EBC06B;color:#fff}
+.tab:focus-visible{outline:2px solid #EBC06B}
+.list{display:flex;flex-direction:column;gap:8px}
+.g{background:#1A1D29;border:1px solid #262A3A;border-radius:16px;padding:14px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.g .acts{flex-wrap:nowrap}
+.g .who{flex:1 1 200px;min-width:0;display:flex;flex-direction:column;gap:4px}
+.g .name{font-size:17px;font-weight:700;overflow-wrap:anywhere}
+.badge{align-self:flex-start;font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid #33374A;color:#C9C5D6}
+.badge.yes{border-color:#2F6B45;color:#7FD99A}.badge.no{border-color:#6B3A33;color:#FF9C8A}.badge.seen{border-color:#5A4A22;color:#EBC06B}
+.menu{position:relative}
+.menu-pop{position:absolute;top:calc(100% + 6px);z-index:5;background:#232637;border:1px solid #33374A;border-radius:14px;padding:6px;display:flex;flex-direction:column;min-width:190px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.menu-pop button{all:unset;cursor:pointer;padding:10px 12px;border-radius:10px;font-size:14px}
+.menu-pop button:hover,.menu-pop button:focus-visible{background:#2E3247}
+.menu-pop .danger{color:#FF9C8A}
+.empty{text-align:center;color:#9E99B3;padding:28px 0}
+.note{font-size:14px;color:#9E99B3;line-height:1.7;margin:0}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#EBC06B;color:#11131B;font-weight:700;padding:10px 18px;border-radius:999px;font-size:15px;z-index:9}
+.err{color:#FF9C8A}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="logo" href="https://zarfii.com" target="_blank" rel="noopener">✉ ظرف</a>
+    <span class="muted" style="font-size:14px" id="who">لوحة صاحب المناسبة · لا تشاركها</span>
+  </div>
+
+  <p id="loading" class="muted">جارٍ التحميل…</p>
+  <p id="fail" class="err" hidden>تعذّر فتح اللوحة. تأكد من الرابط كاملاً، أو تواصل مع ظرف.</p>
+
+  <div id="app" hidden style="display:flex;flex-direction:column;gap:20px">
+    <div>
+      <h1 id="title"></h1>
+      <p class="sub" id="sub"></p>
+    </div>
+
+    <div id="bizView" hidden style="display:flex;flex-direction:column;gap:20px">
+      <div class="stats">
+        <div class="stat"><b id="bOpens">0</b><span>فتحوا العرض</span></div>
+        <div class="stat yes"><b id="bWa">0</b><span>تواصلوا عبر واتساب</span></div>
+        <div class="stat wait"><b id="bMap">0</b><span>فتحوا الخريطة</span></div>
+      </div>
+      <div class="box">
+        <h2>رابط عرضك</h2>
+        <p class="note">انشر هذا الرابط في حالة واتساب وسناب وإنستغرام، أو أرسله لزبائنك. كل من يفتحه يُحسب في الأرقام أعلاه.</p>
+        <code id="bLink" style="direction:ltr;text-align:left;display:block;background:#11131B;border-radius:10px;padding:10px;font-size:14px;overflow-wrap:anywhere;color:#C9C5D6"></code>
+        <div class="row">
+          <button class="btn gold small" id="bCopy" type="button">نسخ الرابط</button>
+          <a class="btn wa small" id="bShare" target="_blank" rel="noopener">مشاركة عبر واتساب</a>
+          <a class="btn ghost small" id="bOpen" target="_blank" rel="noopener">معاينة العرض</a>
+          <button class="btn ghost small" id="bRefresh" type="button">تحديث الأرقام</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="occView" style="display:flex;flex-direction:column;gap:20px">
+    <div class="stats">
+      <div class="stat"><b id="sInvited">0</b><span>دعوة</span></div>
+      <div class="stat"><b id="sOpened">0</b><span>فتحوا الدعوة</span></div>
+      <div class="stat yes"><b id="sPeople">0</b><span>شخصاً سيحضرون</span></div>
+      <div class="stat no"><b id="sNo">0</b><span>اعتذروا</span></div>
+      <div class="stat wait"><b id="sWait">0</b><span>لم يردوا بعد</span></div>
+    </div>
+
+    <details class="box" id="addBox">
+      <summary>إضافة مدعوين</summary>
+      <p class="note">اكتب كل مدعو في سطر. يمكنك أن تكتب اسم شخص أو عائلة. ولتحديد عدد من يحق لهم الحضور، أضف العدد بعد علامة |، مثل:<br>عائلة أبو محمد | 5<br>خالد العتيبي</p>
+      <textarea id="newNames" rows="6" placeholder="اسم في كل سطر"></textarea>
+      <div class="row"><button class="btn gold" id="addBtn" type="button">إضافة</button><span class="muted" id="addInfo" style="font-size:14px"></span></div>
+    </details>
+
+    <details class="box">
+      <summary>نص رسالة الواتساب</summary>
+      <p class="note">يُستبدل {الاسم} باسم المدعو، و{الرابط} برابط دعوته الخاصة.</p>
+      <textarea id="tpl" rows="4"></textarea>
+      <div class="row"><button class="btn ghost small" id="tplReset" type="button">استرجاع النص الأصلي</button></div>
+    </details>
+
+    <div class="box">
+      <div class="row" style="justify-content:space-between">
+        <h2>المدعوون</h2>
+        <div class="row">
+          <button class="btn ghost small" id="refresh" type="button">تحديث</button>
+          <button class="btn ghost small" id="csv" type="button">تنزيل القائمة</button>
+        </div>
+      </div>
+      <input type="search" id="search" placeholder="ابحث باسم">
+      <div class="tabs" role="group" aria-label="تصفية">
+        <button class="tab" data-f="all" aria-pressed="true">الكل</button>
+        <button class="tab" data-f="unseen" aria-pressed="false">لم يفتحوا</button>
+        <button class="tab" data-f="wait" aria-pressed="false">لم يردوا</button>
+        <button class="tab" data-f="yes" aria-pressed="false">سيحضرون</button>
+        <button class="tab" data-f="no" aria-pressed="false">اعتذروا</button>
+      </div>
+      <div class="list" id="list"></div>
+    </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" hidden role="status"></div>
+<script src="zarf-config.js"></script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var q=new URLSearchParams(location.search),E=q.get('e'),K=q.get('k'),API=window.ZARF_API;
+  var data={event:null,guests:[]},filter='all',openMenu=null;
+  var DEF='{الاسم}، يسعدنا دعوتكم لحضور {المناسبة} 🤍\nافتحوا دعوتكم من هنا:\n{الرابط}';
+  var store={get:function(k){try{return localStorage.getItem(k);}catch(e){return null;}},set:function(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
+
+  function get(p){var u=new URL(API);Object.keys(p).forEach(function(k){u.searchParams.set(k,p[k]);});return fetch(u.toString()).then(function(r){return r.json();});}
+  function post(b){return fetch(API,{method:'POST',body:JSON.stringify(b)}).then(function(r){return r.json();});}
+  function toast(t){var el=$('toast');el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){el.hidden=true;},2200);}
+  function fail(){$('loading').hidden=true;$('fail').hidden=false;}
+  if(!E||!K||!API||API.indexOf('http')!==0){fail();return;}
+
+  var base=location.origin+location.pathname.replace(/panel\.html$/,'');
+  function link(g){return base+'i.html?e='+encodeURIComponent(E)+'&g='+encodeURIComponent(g.id);}
+  function message(g){
+    var t=$('tpl').value||DEF;
+    return t.split('{الاسم}').join(g.name).split('{الرابط}').join(link(g)).split('{المناسبة}').join(data.event.title||'مناسبتنا');
+  }
+  function people(n){return n===1?'شخص':n===2?'شخصان':n<=10?n+' أشخاص':n+' شخصاً';}
+
+  function load(){
+    return get({a:'panel',e:E,k:K}).then(function(d){
+      if(!d||!d.ok){fail();return;}
+      data=d;$('loading').hidden=true;$('app').hidden=false;
+      $('title').textContent=d.event.title||d.event.names||'مناسبتك';
+      $('sub').textContent=[d.event.names&&d.event.title?d.event.names:'',d.event.date_text,d.event.venue].filter(Boolean).join(' · ');
+      document.title=($('title').textContent)+' · لوحة ظرف';
+      if(d.event.type==='business'){drawBiz(d);return;}
+      draw();
+    }).catch(fail);
+  }
+
+  function drawBiz(d){
+    $('occView').hidden=true;$('bizView').hidden=false;$('who').textContent='لوحة صاحب المحل · لا تشاركها';
+    $('title').textContent=d.event.shop||d.event.title||'عرضك';
+    $('sub').textContent=[d.event.offer,d.event.venue].filter(Boolean).join(' · ');
+    var st=d.stats||{};$('bOpens').textContent=st.opens||0;$('bWa').textContent=st.wa_clicks||0;$('bMap').textContent=st.map_clicks||0;
+    var u=base+'i.html?e='+encodeURIComponent(E);
+    $('bLink').textContent=u;$('bOpen').href=u+'&preview=1';
+    $('bShare').href='https://wa.me/?text='+encodeURIComponent((d.event.offer?d.event.offer+' 🎁\n':'')+u);
+    $('bCopy').onclick=function(){copy(u);};
+    $('bRefresh').onclick=function(){load().then(function(){toast('حُدّثت');});};
+  }
+
+  function draw(){
+    var gs=data.guests;
+    $('sInvited').textContent=gs.length;
+    $('sOpened').textContent=gs.filter(function(g){return g.opened;}).length;
+    $('sPeople').textContent=gs.reduce(function(s,g){return s+(g.status==='yes'?g.attending:0);},0);
+    $('sNo').textContent=gs.filter(function(g){return g.status==='no';}).length;
+    $('sWait').textContent=gs.filter(function(g){return !g.status;}).length;
+    var term=$('search').value.trim();
+    var shown=gs.filter(function(g){
+      if(term&&g.name.indexOf(term)===-1)return false;
+      if(filter==='unseen')return !g.opened;
+      if(filter==='wait')return !g.status;
+      if(filter==='yes')return g.status==='yes';
+      if(filter==='no')return g.status==='no';
+      return true;
+    });
+    var list=$('list');list.innerHTML='';
+    if(!gs.length){list.innerHTML='<p class="empty">لا يوجد مدعوون بعد. أضفهم من "إضافة مدعوين".</p>';$('addBox').open=true;return;}
+    if(!shown.length){list.innerHTML='<p class="empty">لا نتائج.</p>';return;}
+    shown.forEach(function(g){list.appendChild(row(g));});
+  }
+
+  function row(g){
+    var el=document.createElement('div');el.className='g';
+    var who=document.createElement('div');who.className='who';
+    var nm=document.createElement('span');nm.className='name';nm.textContent=g.name;who.appendChild(nm);
+    var b=document.createElement('span');b.className='badge';
+    if(g.status==='yes'){b.classList.add('yes');b.textContent='سيحضر · '+people(g.attending)+(g.allowed>1?' من '+g.allowed:'');}
+    else if(g.status==='no'){b.classList.add('no');b.textContent='اعتذر';}
+    else if(g.opened){b.classList.add('seen');b.textContent='فتح الدعوة · لم يرد'+(g.allowed>1?' · حتى '+g.allowed:'');}
+    else{b.textContent='لم يفتح بعد'+(g.allowed>1?' · حتى '+g.allowed:'');}
+    who.appendChild(b);el.appendChild(who);
+
+    var acts=document.createElement('div');acts.className='row acts';
+    var wa=document.createElement('a');wa.className='btn wa small';wa.textContent='واتساب';wa.setAttribute('aria-label','أرسل الدعوة إلى '+g.name+' عبر واتساب');wa.target='_blank';wa.rel='noopener';
+    wa.href='https://wa.me/?text='+encodeURIComponent(message(g));acts.appendChild(wa);
+    var cp=document.createElement('button');cp.type='button';cp.className='btn ghost small';cp.textContent='نسخ الرابط';
+    cp.onclick=function(){copy(link(g));};acts.appendChild(cp);
+
+    var m=document.createElement('div');m.className='menu';
+    var mb=document.createElement('button');mb.type='button';mb.className='btn ghost small';mb.textContent='⋯';mb.setAttribute('aria-label','خيارات '+g.name);mb.setAttribute('aria-expanded','false');
+    var pop=document.createElement('div');pop.className='menu-pop';pop.hidden=true;
+    function item(label,fn,cls){var x=document.createElement('button');x.type='button';x.textContent=label;if(cls)x.className=cls;x.onclick=function(){close();fn();};pop.appendChild(x);}
+    item('نسخ الرسالة كاملة',function(){copy(message(g));});
+    item('سجّل: سيحضر',function(){setStatus(g,'yes');});
+    item('سجّل: اعتذر',function(){setStatus(g,'no');});
+    if(g.status)item('إلغاء الرد',function(){setStatus(g,'');});
+    item('حذف المدعو',function(){if(confirm('حذف "'+g.name+'"؟ سيتوقف رابط دعوته عن العمل.'))del(g);},'danger');
+    function close(){pop.hidden=true;mb.setAttribute('aria-expanded','false');openMenu=null;}
+    mb.onclick=function(e){e.stopPropagation();var was=!pop.hidden;if(openMenu)openMenu();if(!was){var r=mb.getBoundingClientRect();if(r.left<210){pop.style.left='0';pop.style.right='auto';}else{pop.style.right='0';pop.style.left='auto';}pop.hidden=false;mb.setAttribute('aria-expanded','true');openMenu=close;}};
+    m.appendChild(mb);m.appendChild(pop);acts.appendChild(m);
+    el.appendChild(acts);
+    return el;
+  }
+  document.addEventListener('click',function(){if(openMenu)openMenu();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&openMenu)openMenu();});
+
+  function copy(t){
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast('نُسخ');}).catch(function(){
+      var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('نُسخ');}catch(e){prompt('انسخ:',t);}ta.remove();});
+  }
+  function setStatus(g,s){
+    var count=g.allowed;
+    if(s==='yes'&&g.allowed>1){var n=prompt('كم شخصاً سيحضر من "'+g.name+'"؟ (حتى '+g.allowed+')',String(g.attending||g.allowed));if(n===null)return;count=Math.max(1,Math.min(g.allowed,parseInt(n,10)||1));}
+    post({a:'setStatus',e:E,k:K,g:g.id,status:s,count:count}).then(function(d){if(!d.ok)throw 0;toast('حُفظ');return load();}).catch(function(){toast('لم يُحفظ، حاول مجدداً');});
+  }
+  function del(g){post({a:'deleteGuest',e:E,k:K,g:g.id}).then(function(d){if(!d.ok)throw 0;toast('حُذف');return load();}).catch(function(){toast('لم يُحذف، حاول مجدداً');});}
+
+  $('addBtn').onclick=function(){
+    var lines=$('newNames').value.split(/\n/).map(function(l){return l.trim();}).filter(Boolean);
+    if(!lines.length){$('addInfo').textContent='اكتب اسماً واحداً على الأقل.';return;}
+    var guests=lines.map(function(l){var p=l.split(/[|｜]/);var n=parseInt((p[1]||'').replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}),10);return {name:p[0].trim(),allowed:n>0?n:1};}).filter(function(g){return g.name;});
+    $('addBtn').disabled=true;$('addInfo').textContent='جارٍ الإضافة…';
+    post({a:'addGuests',e:E,k:K,guests:guests}).then(function(d){
+      if(!d.ok)throw 0;$('newNames').value='';$('addInfo').textContent='أُضيف '+d.added+'. أرسل لكل واحد دعوته من القائمة.';return load();
+    }).catch(function(){$('addInfo').textContent='لم تتم الإضافة، حاول مجدداً.';}).then(function(){$('addBtn').disabled=false;});
+  };
+
+  $('tpl').value=store.get('zarf_tpl_'+E)||DEF;
+  $('tpl').addEventListener('input',function(){store.set('zarf_tpl_'+E,$('tpl').value);draw();});
+  $('tplReset').onclick=function(){$('tpl').value=DEF;store.set('zarf_tpl_'+E,DEF);draw();};
+  $('search').addEventListener('input',draw);
+  document.querySelectorAll('.tab').forEach(function(t){t.onclick=function(){filter=t.dataset.f;document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-pressed',String(x===t));});draw();};});
+  $('refresh').onclick=function(){load().then(function(){toast('حُدّثت');});};
+  $('csv').onclick=function(){
+    var st={yes:'سيحضر',no:'اعتذر','':'لم يرد'};
+    var rows=[['الاسم','الحالة','عدد الحضور','المسموح','فتح الدعوة']].concat(data.guests.map(function(g){return [g.name,st[g.status||''],g.status==='yes'?g.attending:0,g.allowed,g.opened?'نعم':'لا'];}));
+    var csv='\ufeff'+rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(',');}).join('\n');
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='ضيوف.csv';a.click();
+  };
+  load();
+})();
+</script>
+</body>
+</html>

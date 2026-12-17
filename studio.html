@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>استوديو ظرف</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:#11131B;color:#F3F1EC;font-family:'Tajawal',sans-serif}
+button,input,textarea{font-family:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 16px 64px;display:flex;flex-direction:column;gap:20px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:22px;color:#EBC06B}
+.muted{color:#9E99B3}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:11px 18px;border-radius:999px;font-size:15px;font-weight:700;white-space:nowrap}
+.btn:focus-visible{outline:2px solid #EBC06B;outline-offset:2px}
+.btn:disabled{opacity:.5;cursor:default}
+.gold{background:#EBC06B;color:#11131B}
+.ghost{border:1px solid #4A4566;color:#F3F1EC}
+.small{padding:8px 14px;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ev{background:#1A1D29;border:1px solid #262A3A;border-radius:16px;padding:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.ev .t{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1 1 220px}
+.ev b{font-size:18px;overflow-wrap:anywhere}
+.ev span{font-size:14px;color:#B4B0C2}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.box{background:#171A25;border:1px solid #262A3A;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.box h2{margin:0;font-size:20px}
+label{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:700}
+label small{font-weight:400;color:#9E99B3;font-size:13px}
+input,textarea{width:100%;background:#11131B;color:#F3F1EC;border:1px solid #33374A;border-radius:12px;padding:11px 13px;font-size:16px;line-height:1.5}
+input:focus,textarea:focus{outline:2px solid #EBC06B;outline-offset:1px;border-color:transparent}
+.seg{display:flex;gap:6px;background:#11131B;border:1px solid #33374A;border-radius:999px;padding:4px;align-self:flex-start}
+.seg label{all:unset;cursor:pointer}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:block;padding:8px 16px;border-radius:999px;font-size:15px;font-weight:700;color:#C9C5D6}
+.seg input:checked+span{background:#EBC06B;color:#11131B}
+.seg input:focus-visible+span{outline:2px solid #EBC06B;outline-offset:2px}
+select{background:#11131B;color:#F3F1EC;border:1px solid #33374A;border-radius:12px;padding:11px 10px;font-size:15px;font-family:inherit}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:520px){.two{grid-template-columns:1fr}}
+.two:has(>[hidden])>:not([hidden]){grid-column:1/-1}
+.prev{position:sticky;top:16px}
+.card{border-radius:22px;background:linear-gradient(180deg,#2C2650 0%,#1E1B33 100%);border:1px solid rgba(255,255,255,.10);box-shadow:0 30px 60px rgba(0,0,0,.45);padding:26px 22px;display:flex;flex-direction:column;gap:12px;text-align:center}
+.pill{align-self:center;font-size:14px;color:#FFB84D;border:1px solid #3A3550;padding:6px 14px;border-radius:999px}
+.names{font-size:32px;line-height:1.3;font-weight:800;color:#FFB84D;text-shadow:0 0 24px rgba(255,184,77,.35);overflow-wrap:anywhere}
+.meta{font-size:16px;line-height:1.7;color:#C9C5D6;white-space:pre-line}
+.msg{font-size:15px;line-height:1.8;color:#E4E1EE;white-space:pre-line}
+.chip{align-self:center;background:rgba(255,255,255,.08);padding:9px 16px;border-radius:999px;font-size:14px;font-weight:700}
+.done{background:#18261E;border:1px solid #2F6B45;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.done code{direction:ltr;text-align:left;display:block;background:#11131B;border-radius:10px;padding:10px;font-size:13px;overflow-wrap:anywhere;color:#C9C5D6}
+.err{color:#FF9C8A}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#EBC06B;color:#11131B;font-weight:700;padding:10px 18px;border-radius:999px;font-size:15px;z-index:9}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="logo">✉ استوديو ظرف</span>
+    <span class="muted" style="font-size:14px">لك وحدك · لا تشارك هذا الرابط</span>
+  </div>
+  <p id="loading" class="muted">جارٍ التحميل…</p>
+  <p id="fail" class="err" hidden>تعذّر فتح الاستوديو. افتحه من الرابط الذي يعطيك إياه الجدول (قائمة ظرف ← رابط استوديو ظرف).</p>
+
+  <section id="listView" hidden style="display:flex;flex-direction:column;gap:14px">
+    <div class="row" style="justify-content:space-between">
+      <h2 style="margin:0;font-size:22px">الدعوات</h2>
+      <button class="btn gold" id="newBtn" type="button">+ دعوة جديدة</button>
+    </div>
+    <div id="events" style="display:flex;flex-direction:column;gap:10px"></div>
+  </section>
+
+  <section id="formView" hidden>
+    <div class="row" style="justify-content:space-between;margin-bottom:14px">
+      <h2 id="formTitle" style="margin:0;font-size:22px">دعوة جديدة</h2>
+      <button class="btn ghost small" id="backBtn" type="button">رجوع للقائمة</button>
+    </div>
+    <div class="grid">
+      <form class="box" id="form" autocomplete="off">
+        <div class="seg" role="radiogroup" aria-label="نوع الدعوة">
+          <label><input type="radio" name="type" value="occasion" checked><span>مناسبة</span></label>
+          <label><input type="radio" name="type" value="business"><span>عرض تجاري</span></label>
+        </div>
+        <label><span id="lTitle">نوع المناسبة</span><small id="hTitle">يظهر لصاحب المناسبة في لوحته وفي رسالة الواتساب، مثل: حفل زفاف، عقد قران، تخرج نورة</small><input name="title" required maxlength="120"></label>
+        <div data-for="occasion" style="display:contents">
+        <label>سطر الدعوة<small>مثل: يتشرف آل العتيبي بدعوتكم</small><input name="family_line" maxlength="160"></label>
+        <label>الأسماء<small>تظهر كبيرة في وسط البطاقة، مثل: خالد وسارة</small><input name="names" maxlength="120"></label>
+        </div>
+        <div data-for="business" style="display:contents">
+        <label>اسم المحل<small>مثل: مقهى البُن الذهبي</small><input name="shop" maxlength="120"></label>
+        <label>العرض<small>يظهر كبيراً في وسط البطاقة، مثل: خصم 30% على كل المشروبات</small><input name="offer" maxlength="140"></label>
+        <div class="two">
+          <label>ينتهي العرض في<small>للعداد التنازلي، اختياري</small><input name="ends_local" type="datetime-local" dir="ltr"></label>
+          <label>التوقيت<small>توقيت بلد المحل</small><select name="tz"><option value="+03:00">السعودية، الكويت، قطر، البحرين</option><option value="+04:00">الإمارات، عُمان</option><option value="+02:00">ليبيا، مصر</option><option value="+01:00">الجزائر، المغرب، تونس</option><option value="+00:00">موريتانيا</option></select></label>
+        </div>
+        <label>رقم واتساب المحل<small>بالصيغة الدولية بلا + ولا أصفار في البداية، مثل: 966501234567</small><input name="wa_number" dir="ltr" inputmode="tel" maxlength="20"></label>
+        </div>
+        <div class="two">
+          <label data-for="occasion">الموعد<small>مثل: الخميس 14 يناير · 8 مساءً</small><input name="date_text" maxlength="120"></label>
+          <label><span id="lVenue">المكان</span><small id="hVenue">مثل: قاعة الياسمين، الرياض</small><input name="venue" maxlength="160"></label>
+        </div>
+        <label>رابط الخريطة<small>انسخه من خرائط Google ← مشاركة</small><input name="map_url" dir="ltr" inputmode="url" placeholder="https://maps.app.goo.gl/..."></label>
+        <div class="two">
+          <label>ملف الصوت<small>ارفعه إلى مجلد audio في المستودع واكتب اسمه، مثل: khalid-sara.mp3</small><input name="audio_url" dir="ltr" placeholder="khalid-sara.mp3"></label>
+          <label>وصف الصوت<small>مثل: زفّة العرسان</small><input name="audio_label" maxlength="60"></label>
+        </div>
+        <label>رسالة إضافية<small>اختيارية، مثل: نرجو عدم اصطحاب الأطفال</small><textarea name="message" rows="3" maxlength="500"></textarea></label>
+        <div class="row"><button class="btn gold" id="saveBtn" type="submit">حفظ الدعوة</button><span id="saveInfo" class="muted" style="font-size:14px"></span></div>
+        <div class="done" id="done" hidden>
+          <b>✓ الدعوة جاهزة</b>
+          <span style="font-size:14px;color:#C9C5D6">رابط لوحة صاحب المناسبة، أرسله له وحده:</span>
+          <code id="panelLink"></code>
+          <div class="row">
+            <button class="btn gold small" id="copyPanel" type="button">نسخ رابط اللوحة</button>
+            <a class="btn ghost small" id="openPanel" target="_blank" rel="noopener">فتح اللوحة</a>
+            <a class="btn ghost small" id="openPreview" target="_blank" rel="noopener">معاينة الدعوة</a>
+          </div>
+        </div>
+      </form>
+      <div class="prev">
+        <p class="muted" style="margin:0 0 10px;font-size:14px">معاينة البطاقة بعد فتح الظرف</p>
+        <div class="card">
+          <span class="pill" id="pFamily" hidden></span>
+          <div class="names" id="pNames">الأسماء</div>
+          <div class="meta" id="pMeta"></div>
+          <div class="msg" id="pMsg" hidden></div>
+          <span class="chip" id="pCd" hidden style="color:#EBC06B">⏳ عداد تنازلي حتى نهاية العرض</span>
+          <span class="chip" id="pWa" hidden style="background:#1F8A4C">تواصل معنا عبر واتساب</span>
+          <span class="chip" id="pAudio" hidden></span>
+          <span class="chip" id="pMap" hidden>📍 الموقع على الخريطة</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="toast" id="toast" hidden role="status"></div>
+<script src="zarf-config.js"></script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var API=window.ZARF_API,q=new URLSearchParams(location.search);
+  var store={get:function(k){try{return localStorage.getItem(k);}catch(e){return null;}},set:function(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
+  var M=q.get('m')||store.get('zarf_master');
+  if(q.get('m')){store.set('zarf_master',q.get('m'));}
+  var events=[],editing=null;
+  var base=location.origin+location.pathname.replace(/studio\.html$/,'');
+  var FIELDS=['title','family_line','names','date_text','venue','map_url','audio_url','audio_label','message','shop','offer','wa_number'];
+  var F=function(n){return $('form').elements[n];};
+  function type(){return $('form').querySelector('input[name=type]:checked').value;}
+  function setType(t){$('form').querySelector('input[name=type][value='+t+']').checked=true;applyType();}
+  function applyType(){var t=type();document.querySelectorAll('[data-for]').forEach(function(el){el.hidden=el.getAttribute('data-for')!==t;});
+    var biz=t==='business';$('lTitle').textContent=biz?'اسم الحملة':'نوع المناسبة';
+    $('hTitle').textContent=biz?'لك ولصاحب المحل فقط، مثل: عرض الافتتاح، عروض رمضان':'يظهر لصاحب المناسبة في لوحته وفي رسالة الواتساب، مثل: حفل زفاف، عقد قران، تخرج نورة';
+    $('lVenue').textContent=biz?'العنوان':'المكان';$('hVenue').textContent=biz?'مثل: حي النرجس، الرياض':'مثل: قاعة الياسمين، الرياض';preview();}
+  function endsToInputs(v){var m=/^(\d{4}-\d\d-\d\dT\d\d:\d\d)(?::\d\d)?([+-]\d\d:\d\d)$/.exec(v||'');
+    if(m){F('ends_local').value=m[1];F('tz').value=m[2];return;}var t=Date.parse(v||'');
+    if(t){F('tz').value='+03:00';F('ends_local').value=new Date(t+3*3600e3).toISOString().slice(0,16);}else{F('ends_local').value='';}}
+  function endsFromInputs(){var v=F('ends_local').value;return v?v+':00'+F('tz').value:'';}
+
+  function get(p){var u=new URL(API);Object.keys(p).forEach(function(k){u.searchParams.set(k,p[k]);});return fetch(u.toString()).then(function(r){return r.json();});}
+  function post(b){return fetch(API,{method:'POST',body:JSON.stringify(b)}).then(function(r){return r.json();});}
+  function toast(t){var el=$('toast');el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){el.hidden=true;},2200);}
+  function fail(){$('loading').hidden=true;$('fail').hidden=false;$('listView').hidden=true;$('formView').hidden=true;}
+  function panelLink(e){return base+'panel.html?e='+encodeURIComponent(e.id)+'&k='+encodeURIComponent(e.key);}
+  function previewLink(id){return base+'i.html?e='+encodeURIComponent(id)+'&preview=1';}
+  function copy(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast('نُسخ');}).catch(function(){prompt('انسخ:',t);});}
+  if(!M||!API||API.indexOf('http')!==0){fail();return;}
+
+  function load(){
+    return get({a:'events',m:M}).then(function(d){
+      if(!d||!d.ok){fail();return;}
+      events=d.events;$('loading').hidden=true;drawList();
+    }).catch(fail);
+  }
+  function showList(){$('formView').hidden=true;$('listView').hidden=false;}
+  function drawList(){
+    showList();
+    var box=$('events');box.innerHTML='';
+    if(!events.length){box.innerHTML='<p class="muted">لا توجد دعوات بعد. ابدأ بـ"دعوة جديدة".</p>';return;}
+    events.forEach(function(e){
+      var el=document.createElement('div');el.className='ev';
+      var t=document.createElement('div');t.className='t';
+      var biz=e.type==='business',head=biz?e.shop:e.names;
+      var b=document.createElement('b');b.textContent=(biz?'🛍 ':'💌 ')+(head||'')+(head&&e.title?' · ':'')+(e.title||'');t.appendChild(b);
+      var s=document.createElement('span');s.textContent=(biz?[e.offer,(e.opens||0)+' فتحوا العرض']:[e.date_text,e.venue,e.guests+' مدعو']).filter(Boolean).join(' · ');t.appendChild(s);
+      el.appendChild(t);
+      var r=document.createElement('div');r.className='row';
+      function btn(label,cls,fn){var x=document.createElement('button');x.type='button';x.className='btn small '+cls;x.textContent=label;x.onclick=fn;r.appendChild(x);}
+      btn('تعديل','ghost',function(){openForm(e);});
+      btn('نسخ رابط اللوحة','ghost',function(){copy(panelLink(e));});
+      var a=document.createElement('a');a.className='btn small ghost';a.textContent='معاينة';a.target='_blank';a.rel='noopener';a.href=previewLink(e.id);r.appendChild(a);
+      el.appendChild(r);box.appendChild(el);
+    });
+  }
+
+  function openForm(e){
+    editing=e||null;
+    $('formTitle').textContent=e?'تعديل الدعوة':'دعوة جديدة';
+    FIELDS.forEach(function(f){F(f).value=e?(e[f]||''):'';});
+    endsToInputs(e?e.ends_at:'');setType(e&&e.type==='business'?'business':'occasion');
+    $('done').hidden=true;$('saveInfo').textContent='';
+    if(e)showDone(e);
+    $('listView').hidden=true;$('formView').hidden=false;preview();window.scrollTo(0,0);
+  }
+  function showDone(e){
+    var p=panelLink(e);$('panelLink').textContent=p;$('openPanel').href=p;$('openPreview').href=previewLink(e.id);
+    $('copyPanel').onclick=function(){copy(p);};$('done').hidden=false;
+  }
+  function vals(){var o={};FIELDS.forEach(function(f){o[f]=F(f).value.trim();});o.type=type();o.ends_at=endsFromInputs();o.wa_number=o.wa_number.replace(/\D/g,'');
+    if(o.type==='business'){o.family_line='';o.names='';o.date_text='';}else{o.shop='';o.offer='';o.ends_at='';o.wa_number='';}return o;}
+  function preview(){
+    var v=vals();
+    var biz=v.type==='business',line=biz?v.shop:v.family_line;
+    $('pFamily').textContent=line;$('pFamily').hidden=!line;
+    $('pNames').textContent=(biz?v.offer:v.names)||v.title||(biz?'العرض':'الأسماء');
+    $('pMeta').textContent=[v.date_text,v.venue].filter(Boolean).join('\n');
+    $('pCd').hidden=!(biz&&v.ends_at);$('pWa').hidden=!(biz&&v.wa_number);
+    $('pMsg').textContent=v.message;$('pMsg').hidden=!v.message;
+    $('pAudio').textContent='▶ '+(v.audio_label||'تشغيل الصوت');$('pAudio').hidden=!v.audio_url;
+    $('pMap').hidden=!v.map_url;
+  }
+  $('form').addEventListener('input',preview);
+  $('form').querySelectorAll('input[name=type]').forEach(function(r){r.addEventListener('change',applyType);});
+  $('form').addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var v=vals();
+    if(v.map_url&&!/^https:\/\//.test(v.map_url)){$('saveInfo').textContent='رابط الخريطة يجب أن يبدأ بـ https://';return;}
+    $('saveBtn').disabled=true;$('saveInfo').textContent='جارٍ الحفظ…';
+    var req=editing?post({a:'updateEvent',m:M,e:editing.id,fields:v}):post({a:'createEvent',m:M,fields:v});
+    req.then(function(d){
+      if(!d||!d.ok)throw 0;
+      $('saveInfo').textContent='حُفظت.';
+      var id=editing?editing.id:d.id,key=editing?editing.key:d.key;
+      return load().then(function(){
+        var e=events.filter(function(x){return x.id===id;})[0]||{id:id,key:key};
+        editing=e;$('formTitle').textContent='تعديل الدعوة';
+        $('listView').hidden=true;$('formView').hidden=false;showDone(e);
+      });
+    }).catch(function(){$('saveInfo').textContent='لم تُحفظ، حاول مجدداً.';}).then(function(){$('saveBtn').disabled=false;});
+  });
+  $('newBtn').onclick=function(){openForm(null);};
+  $('backBtn').onclick=function(){drawList();};
+  load();
+})();
+</script>
+</body>
+</html>

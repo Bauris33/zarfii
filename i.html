@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>دعوة خاصة لك · ظرف</title>
+<meta property="og:title" content="وصلتك دعوة خاصة 💌">
+<meta property="og:description" content="افتح الظرف لتعرف التفاصيل وتؤكد حضورك.">
+<meta property="og:image" content="https://zarfii.com/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:#11131B;color:#F3F1EC;font-family:'Tajawal',sans-serif}
+body{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 18px 40px;
+  background:radial-gradient(ellipse at 50% 30%,rgba(116,96,190,.22),transparent 60%),#11131B}
+.wrap{width:100%;max-width:420px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.env{all:unset;cursor:pointer;position:relative;width:100%;aspect-ratio:6/5;border-radius:22px;background:linear-gradient(180deg,#342D5C 0%,#262142 100%);
+  border:1px solid rgba(255,255,255,.10);box-shadow:0 30px 60px rgba(0,0,0,.45);overflow:hidden;transition:transform .25s}
+.env:active{transform:scale(.98)}
+.env:focus-visible{outline:2px solid #EBC06B;outline-offset:4px}
+.flap{position:absolute;inset:0 0 auto 0;height:56%;background:linear-gradient(180deg,#3B3366 0%,#2F2954 100%);clip-path:polygon(0 0,100% 0,50% 100%)}
+.seal{position:absolute;top:56%;left:50%;transform:translate(-50%,-50%);width:80px;height:80px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#FFD27A 0%,#FFB84D 55%,#F09A2A 100%);box-shadow:0 0 36px rgba(255,184,77,.40);
+  color:#2A1E08;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 52px rgba(255,184,77,.65)}}
+.to{position:absolute;bottom:9%;left:0;right:0;text-align:center;display:flex;flex-direction:column;gap:2px;padding:0 16px}
+.to small{font-size:14px;color:#B9B3D0}
+.to b{font-size:24px;font-weight:800;color:#fff;overflow-wrap:anywhere}
+.hint{font-size:15px;color:#B9B3D0;text-align:center}
+.card{width:100%;border-radius:22px;background:linear-gradient(180deg,#2C2650 0%,#1E1B33 100%);border:1px solid rgba(255,255,255,.10);
+  box-shadow:0 30px 60px rgba(0,0,0,.45);padding:28px 24px;display:flex;flex-direction:column;gap:14px;text-align:center;animation:rise .5s ease-out}
+@keyframes rise{from{transform:translateY(16px);opacity:0}}
+.pill{align-self:center;font-size:14px;color:#FFB84D;border:1px solid #3A3550;padding:6px 14px;border-radius:999px}
+.names{font-size:34px;line-height:1.3;font-weight:800;color:#FFB84D;text-shadow:0 0 24px rgba(255,184,77,.35);overflow-wrap:anywhere}
+.meta{font-size:16px;line-height:1.7;color:#C9C5D6;white-space:pre-line}
+.msg{font-size:16px;line-height:1.8;color:#E4E1EE;white-space:pre-line}
+.bars{display:flex;align-items:center;justify-content:center;gap:4px;height:52px;margin-top:4px}
+.bars i{width:5px;border-radius:3px;background:#3E3863}
+.play{all:unset;cursor:pointer;align-self:center;width:64px;height:64px;border-radius:50%;background:#FFB84D;box-shadow:0 0 28px rgba(255,184,77,.40);display:flex;align-items:center;justify-content:center}
+.play:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.time{font-size:14px;color:#B9B3D0}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:14px 20px;border-radius:999px;font-size:17px;font-weight:700}
+.btn:focus-visible{outline:2px solid #EBC06B;outline-offset:3px}
+.gold{background:#EBC06B;color:#11131B}
+.ghost{border:1px solid #4A4566;color:#F3F1EC}
+.soft{background:rgba(255,255,255,.08);color:#F3F1EC;text-decoration:none}
+.rsvp{display:flex;flex-direction:column;gap:12px;border-top:1px solid rgba(255,255,255,.08);padding-top:18px;margin-top:4px}
+.rsvp h3{margin:0;font-size:18px}
+.count{display:flex;align-items:center;justify-content:center;gap:14px;font-size:16px;color:#C9C5D6}
+.step{all:unset;cursor:pointer;width:40px;height:40px;border-radius:50%;border:1px solid #4A4566;display:flex;align-items:center;justify-content:center;font-size:22px;color:#F3F1EC}
+.step:disabled{opacity:.35;cursor:default}
+.count b{font-size:24px;color:#fff;min-width:28px}
+.row{display:flex;gap:10px}.row .btn{flex:1}
+.done{font-size:17px;line-height:1.7;color:#F3F1EC}
+.err{font-size:15px;color:#FF9C8A}
+.close{all:unset;cursor:pointer;font-size:15px;font-weight:700;color:#EBC06B;padding:10px}
+.cd{display:flex;justify-content:center;gap:8px;direction:ltr}
+.cd div{background:rgba(0,0,0,.25);border:1px solid #3A3550;border-radius:12px;padding:8px 0;width:62px;display:flex;flex-direction:column;align-items:center}
+.cd b{font-size:24px;color:#fff}.cd small{font-size:12px;color:#B9B3D0}
+.cdl{font-size:14px;color:#EBC06B}
+.wa{background:#1F8A4C;color:#fff;text-decoration:none}
+.foot{margin-top:28px;font-size:13px;color:#6F6A86;text-decoration:none}
+.foot b{color:#B9B3D0}
+.loading{font-size:16px;color:#B9B3D0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p id="loading" class="loading">جارٍ تجهيز دعوتك…</p>
+  <p id="fail" class="err" hidden>تعذّر فتح الدعوة. تأكد من الرابط أو حاول بعد قليل.</p>
+
+  <div id="closed" hidden style="width:100%;display:flex;flex-direction:column;align-items:center;gap:16px">
+    <button type="button" class="env" id="openEnv" aria-label="افتح الظرف">
+      <div class="flap" aria-hidden="true"></div>
+      <div class="seal" aria-hidden="true">ظ</div>
+      <div class="to"><small>إلى</small><b id="toName">ضيفنا العزيز</b></div>
+    </button>
+    <span class="hint">اضغط على الظرف لفتحه</span>
+  </div>
+
+  <div id="opened" hidden style="width:100%;display:flex;flex-direction:column;align-items:center;gap:10px">
+    <div class="card">
+      <span class="pill" id="family" hidden></span>
+      <div class="names" id="names"></div>
+      <div class="meta" id="meta"></div>
+      <div class="msg" id="message" hidden></div>
+
+      <div id="player" hidden style="display:flex;flex-direction:column;gap:8px">
+        <div class="bars" id="bars" aria-hidden="true"></div>
+        <button type="button" class="play" id="playBtn" aria-label="تشغيل">
+          <svg id="iPlay" width="22" height="22" viewBox="0 0 24 24" fill="#2A1E08" aria-hidden="true"><path d="M17 5v14L6 12z"/></svg>
+          <svg id="iPause" width="22" height="22" viewBox="0 0 24 24" fill="#2A1E08" aria-hidden="true" style="display:none"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+        </button>
+        <span class="time"><span id="time" dir="ltr">0:00</span><span id="audioLabel"></span></span>
+      </div>
+
+      <div id="countdown" hidden style="display:flex;flex-direction:column;gap:8px">
+        <span class="cdl" id="cdLabel">ينتهي العرض بعد</span>
+        <div class="cd" id="cd"><div><b id="cdD">0</b><small>يوم</small></div><div><b id="cdH">0</b><small>ساعة</small></div><div><b id="cdM">0</b><small>دقيقة</small></div><div><b id="cdS">0</b><small>ثانية</small></div></div>
+      </div>
+      <a id="wa" class="btn wa" target="_blank" rel="noopener" hidden>تواصل معنا عبر واتساب</a>
+      <a id="map" class="btn soft" target="_blank" rel="noopener" hidden>📍 الموقع على الخريطة</a>
+
+      <div class="rsvp" id="rsvp" hidden>
+        <div id="ask">
+          <h3>هل ستشرّفنا بالحضور؟</h3>
+          <div class="count" id="countBox" hidden style="margin:12px 0 4px">
+            <button type="button" class="step" id="minus" aria-label="أقل">−</button>
+            <span>عدد الحضور <b id="count">1</b> من <span id="allowed">1</span></span>
+            <button type="button" class="step" id="plus" aria-label="أكثر">+</button>
+          </div>
+          <div class="row" style="margin-top:12px">
+            <button type="button" class="btn gold" id="yes">أؤكد حضوري</button>
+            <button type="button" class="btn ghost" id="no">أعتذر</button>
+          </div>
+        </div>
+        <div id="answered" hidden>
+          <p class="done" id="doneText" style="margin:0 0 10px"></p>
+          <button type="button" class="close" id="change">تعديل الرد</button>
+        </div>
+        <p class="err" id="rsvpErr" hidden style="margin:0">لم يُحفظ ردك. تحقق من الاتصال وحاول مرة أخرى.</p>
+      </div>
+    </div>
+    <button type="button" class="close" id="closeEnv">أغلق الظرف</button>
+  </div>
+
+  <a class="foot" href="https://zarfii.com" target="_blank" rel="noopener">صُنعت بـ<b>ظرف</b> · zarfii.com</a>
+</div>
+<audio id="audio" preload="none"></audio>
+<script src="zarf-config.js"></script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var q=new URLSearchParams(location.search), E=q.get('e'), G=q.get('g');
+  var API=window.ZARF_API;
+  var state={guest:null,count:1};
+
+  function get(params){var u=new URL(API);Object.keys(params).forEach(function(k){if(params[k])u.searchParams.set(k,params[k]);});
+    return fetch(u.toString()).then(function(r){return r.json();});}
+  function post(body){return fetch(API,{method:'POST',body:JSON.stringify(body)}).then(function(r){return r.json();});}
+
+  function fail(){$('loading').hidden=true;$('fail').hidden=false;}
+  if(!E||!API||API.indexOf('http')!==0){fail();return;}
+
+  get({a:'invite',e:E,g:G,preview:q.get('preview')}).then(function(d){
+    if(!d||!d.event){fail();return;}
+    render(d.event,d.guest||null);
+  }).catch(fail);
+
+  function render(ev,guest){
+    $('loading').hidden=true;$('closed').hidden=false;
+    var biz=ev.type==='business';
+    if(guest){$('toName').textContent=guest.name;state.guest=guest;}
+    else if(biz){$('toName').textContent='زبائننا الكرام';}
+    var line=biz?ev.shop:ev.family_line;
+    if(line){$('family').textContent=line;$('family').hidden=false;}
+    $('names').textContent=(biz?ev.offer:ev.names)||ev.title||'';
+    if(biz)setupBiz(ev);
+    $('meta').textContent=[ev.date_text,ev.venue].filter(Boolean).join('\n');
+    if(ev.message){$('message').textContent=ev.message;$('message').hidden=false;}
+    if(ev.title){document.title=ev.title+' · ظرف';}
+    if(/^https:\/\//.test(ev.map_url||'')){$('map').href=ev.map_url;$('map').hidden=false;}
+    var au=ev.audio_url||'';if(/^[\w.-]+\.(mp3|m4a|wav|ogg)$/i.test(au))au='audio/'+au;if(/^https:\/\//.test(au)||/^audio\//.test(au)){$('audio').src=au;$('player').hidden=false;if(ev.audio_label)$('audioLabel').textContent=' · '+ev.audio_label;}
+    if(guest){setupRsvp(guest);}
+  }
+
+  /* العروض التجارية */
+  function hit(t){if(q.get('preview'))return;post({a:'hit',e:E,t:t}).catch(function(){});}
+  function setupBiz(ev){
+    if(!q.get('preview')){var k='zarf_open_'+E,seen=false;try{seen=sessionStorage.getItem(k);sessionStorage.setItem(k,'1');}catch(x){}
+    if(!seen)hit('open');}
+    var num=String(ev.wa_number||'').replace(/\D/g,'');
+    if(num){var t='مرحباً'+(ev.shop?' '+ev.shop:'')+'، رأيت عرضكم'+(ev.offer?': '+ev.offer:'')+' وأريد الاستفسار';
+      $('wa').href='https://wa.me/'+num+'?text='+encodeURIComponent(t);$('wa').hidden=false;$('wa').addEventListener('click',function(){hit('wa');});}
+    $('map').addEventListener('click',function(){hit('map');});
+    var end=Date.parse(ev.ends_at||'');
+    if(end){$('countdown').hidden=false;
+      var tick=function(){var d=Math.max(0,end-Date.now()),s=Math.floor(d/1000);
+        $('cdD').textContent=Math.floor(s/86400);$('cdH').textContent=Math.floor(s%86400/3600);$('cdM').textContent=Math.floor(s%3600/60);$('cdS').textContent=s%60;
+        if(d<=0){$('cdLabel').textContent='انتهى العرض';clearInterval(iv);}};
+      var iv=setInterval(tick,1000);tick();}
+  }
+
+  /* الظرف */
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $('openEnv').addEventListener('click',function(){$('closed').hidden=true;$('opened').hidden=false;if(!$('player').hidden&&!reduce)play();});
+  $('closeEnv').addEventListener('click',function(){stop();$('opened').hidden=true;$('closed').hidden=false;});
+
+  /* المشغّل */
+  var audio=$('audio'),bars=$('bars'),playing=false;
+  var H=[18,30,22,40,26,46,34,20,38,28,50,24,36,44,30,22,48,32,40,26,36,20,44,28,34,24,42,30,22,16];
+  H.forEach(function(h){var i=document.createElement('i');i.style.height=h+'px';bars.appendChild(i);});
+  function people(n){return n===2?'شخصان':n<=10?n+' أشخاص':n+' شخصاً';}
+  function fmt(x){x=Math.floor(x||0);return Math.floor(x/60)+':'+String(x%60).padStart(2,'0');}
+  function draw(){var dur=audio.duration||0,cur=audio.currentTime||0,f=dur?Math.round(cur/dur*H.length):0;
+    for(var i=0;i<bars.children.length;i++)bars.children[i].style.background=i<f?'#FFB84D':'#3E3863';
+    $('time').textContent=fmt(cur)+(dur?' / '+fmt(dur):'');
+    $('iPlay').style.display=playing?'none':'block';$('iPause').style.display=playing?'block':'none';
+    $('playBtn').setAttribute('aria-label',playing?'إيقاف':'تشغيل');}
+  function play(){audio.play().then(function(){playing=true;draw();}).catch(function(){playing=false;draw();});}
+  function stop(){audio.pause();playing=false;draw();}
+  audio.addEventListener('timeupdate',draw);audio.addEventListener('ended',function(){playing=false;draw();});
+  $('playBtn').addEventListener('click',function(){playing?stop():play();});
+
+  /* تأكيد الحضور */
+  function setupRsvp(g){
+    $('rsvp').hidden=false;
+    var allowed=Math.max(1,g.allowed||1);$('allowed').textContent=allowed;
+    state.count=g.status==='yes'&&g.attending?g.attending:allowed;
+    if(allowed>1)$('countBox').hidden=false;
+    drawCount();
+    if(g.status)showAnswered(g.status,g.attending);
+  }
+  function drawCount(){var a=state.guest.allowed||1;$('count').textContent=state.count;$('minus').disabled=state.count<=1;$('plus').disabled=state.count>=a;}
+  $('minus').addEventListener('click',function(){if(state.count>1){state.count--;drawCount();}});
+  $('plus').addEventListener('click',function(){if(state.count<(state.guest.allowed||1)){state.count++;drawCount();}});
+  function showAnswered(status,n){
+    $('ask').hidden=true;$('answered').hidden=false;
+    $('doneText').textContent=status==='yes'
+      ?(n>1?'شكراً لكم، سعداء بحضوركم · '+people(n)+' 🤍':'شكراً لك، سعداء بحضورك 🤍')
+      :'شكراً لإبلاغنا، ستكون حاضراً في قلوبنا 🤍';
+  }
+  $('change').addEventListener('click',function(){$('answered').hidden=true;$('ask').hidden=false;});
+  function send(status){
+    var btns=[$('yes'),$('no')];btns.forEach(function(b){b.disabled=true;b.style.opacity=.6;});$('rsvpErr').hidden=true;
+    post({a:'rsvp',e:E,g:G,status:status,count:state.count}).then(function(d){
+      if(!d||!d.ok)throw 0;state.guest.status=d.status;state.guest.attending=d.attending;showAnswered(d.status,d.attending);
+    }).catch(function(){$('rsvpErr').hidden=false;}).then(function(){btns.forEach(function(b){b.disabled=false;b.style.opacity=1;});});
+  }
+  $('yes').addEventListener('click',function(){send('yes');});
+  $('no').addEventListener('click',function(){send('no');});
+})();
+</script>
+</body>
+</html>
