@@ -67,7 +67,7 @@ select{background:#11131B;color:#F3F1EC;border:1px solid #33374A;border-radius:1
     <span class="muted" style="font-size:14px">لك وحدك · لا تشارك هذا الرابط</span>
   </div>
   <p id="loading" class="muted">جارٍ التحميل…</p>
-  <p id="fail" class="err" hidden>تعذّر فتح الاستوديو. افتحه من الرابط الذي يعطيك إياه الجدول (قائمة ظرف ← رابط استوديو ظرف).</p>
+  <p id="fail" class="err" hidden>تعذّر فتح الاستوديو.</p>
 
   <section id="listView" hidden style="display:flex;flex-direction:column;gap:14px">
     <div class="row" style="justify-content:space-between">
@@ -167,17 +167,21 @@ select{background:#11131B;color:#F3F1EC;border:1px solid #33374A;border-radius:1
   function get(p){var u=new URL(API);Object.keys(p).forEach(function(k){u.searchParams.set(k,p[k]);});return fetch(u.toString()).then(function(r){return r.json();});}
   function post(b){return fetch(API,{method:'POST',body:JSON.stringify(b)}).then(function(r){return r.json();});}
   function toast(t){var el=$('toast');el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){el.hidden=true;},2200);}
-  function fail(){$('loading').hidden=true;$('fail').hidden=false;$('listView').hidden=true;$('formView').hidden=true;}
+  var WHY={config:'ملف zarf-config.js لا يحتوي رابط الخادم. ارفع النسخة التي فيها رابط workers.dev.',nokey:'الرابط ينقصه المفتاح. أضف كلمتك السرية بعد ?m=',
+    network:'تعذّر الوصول إلى الخادم. افتح رابط الخادم في المتصفح وتأكد أنه يعمل.',forbidden:'الكلمة السرية في الرابط لا تطابق MASTER_KEY في Cloudflare.',
+    no_db_binding:'قاعدة البيانات غير مربوطة بالخادم. أضف ربط D1 باسم DB في إعدادات الـ Worker.',server:'خطأ في الخادم. تأكد من ربط قاعدة البيانات D1 باسم DB.'};
+  function fail(code){$('loading').hidden=true;$('fail').hidden=false;$('fail').textContent='تعذّر فتح الاستوديو: '+(WHY[code]||('خطأ غير معروف ('+(code||'?')+')'));$('listView').hidden=true;$('formView').hidden=true;}
   function panelLink(e){return base+'panel.html?e='+encodeURIComponent(e.id)+'&k='+encodeURIComponent(e.key);}
   function previewLink(id){return base+'i.html?e='+encodeURIComponent(id)+'&preview=1';}
   function copy(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast('نُسخ');}).catch(function(){prompt('انسخ:',t);});}
-  if(!M||!API||API.indexOf('http')!==0){fail();return;}
+  if(!API||API.indexOf('http')!==0){fail('config');return;}
+  if(!M){fail('nokey');return;}
 
   function load(){
     return get({a:'events',m:M}).then(function(d){
-      if(!d||!d.ok){fail();return;}
+      if(!d||!d.ok){fail(d&&d.error);return;}
       events=d.events;$('loading').hidden=true;drawList();
-    }).catch(fail);
+    }).catch(function(){fail('network');});
   }
   function showList(){$('formView').hidden=true;$('listView').hidden=false;}
   function drawList(){
