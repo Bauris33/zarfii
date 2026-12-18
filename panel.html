@@ -37,6 +37,17 @@ h1{margin:0;font-size:28px;line-height:1.3}
 details.box summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none}
 details.box summary::-webkit-details-marker{display:none}
 details.box summary::after{content:' ▾';color:#9E99B3}
+.two-up{grid-template-columns:1fr 1fr}
+.more{margin-top:-8px}
+.more summary{cursor:pointer;list-style:none;font-size:15px;font-weight:700;color:#EBC06B;padding:4px 2px}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:' ▾';color:#9E99B3}
+.more[open] summary::after{content:' ▴'}
+.more summary:focus-visible{outline:2px solid #EBC06B;border-radius:6px}
+.addin{background:#11131B;border:1px dashed #3A3550;border-radius:14px;padding:12px 14px}
+.addin[open]{display:flex;flex-direction:column;gap:12px}
+.addin summary{cursor:pointer;font-weight:700;font-size:16px;color:#EBC06B;list-style:none}
+.addin summary::-webkit-details-marker{display:none}
 textarea,input[type=search]{width:100%;background:#11131B;color:#F3F1EC;border:1px solid #33374A;border-radius:12px;padding:12px 14px;font-size:16px;line-height:1.6}
 textarea:focus,input:focus{outline:2px solid #EBC06B;outline-offset:1px;border-color:transparent}
 .btn{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:11px 18px;border-radius:999px;font-size:15px;font-weight:700;white-space:nowrap}
@@ -160,27 +171,20 @@ body{padding-top:env(safe-area-inset-top)}
     </div>
 
     <div id="occView" style="display:flex;flex-direction:column;gap:20px">
-    <div class="stats">
+    <div class="stats two-up">
       <div class="stat"><b id="sInvited">0</b><span>دعوة</span></div>
       <div class="stat"><b id="sOpened">0</b><span>فتحوا الدعوة</span></div>
-      <div class="stat yes"><b id="sPeople">0</b><span>شخصاً سيحضرون</span></div>
-      <div class="stat no"><b id="sNo">0</b><span>اعتذروا</span></div>
-      <div class="stat wait"><b id="sWait">0</b><span>لم يردوا بعد</span></div>
     </div>
-
-    <details class="box" id="addBox">
-      <summary>إضافة مدعوين</summary>
-      <p class="note">اكتب كل مدعو في سطر. يمكنك أن تكتب اسم شخص أو عائلة. ولتحديد عدد من يحق لهم الحضور، أضف العدد بعد علامة |، مثل:<br>عائلة أبو محمد | 5<br>خالد العتيبي</p>
-      <textarea id="newNames" rows="6" placeholder="اسم في كل سطر"></textarea>
-      <div class="row"><button class="btn gold" id="addBtn" type="button">إضافة</button><span class="muted" id="addInfo" style="font-size:14px"></span></div>
+    <details class="more">
+      <summary id="moreLbl">عرض تفاصيل الحضور</summary>
+      <div class="stats" style="margin-top:10px;grid-template-columns:repeat(3,1fr)">
+        <div class="stat yes"><b id="sPeople">0</b><span>شخصاً سيحضرون</span></div>
+        <div class="stat no"><b id="sNo">0</b><span>اعتذروا</span></div>
+        <div class="stat wait"><b id="sWait">0</b><span>لم يردوا بعد</span></div>
+      </div>
     </details>
 
-    <details class="box">
-      <summary>نص رسالة الواتساب</summary>
-      <p class="note">يُستبدل {الاسم} باسم المدعو، و{الرابط} برابط دعوته الخاصة.</p>
-      <textarea id="tpl" rows="4"></textarea>
-      <div class="row"><button class="btn ghost small" id="tplReset" type="button">استرجاع النص الأصلي</button></div>
-    </details>
+
 
     <div class="box">
       <div class="row" style="justify-content:space-between">
@@ -190,6 +194,12 @@ body{padding-top:env(safe-area-inset-top)}
           <button class="btn ghost small" id="csv" type="button">تنزيل القائمة</button>
         </div>
       </div>
+      <details class="addin" id="addBox">
+        <summary>＋ إضافة مدعوين</summary>
+        <p class="note">اكتب كل مدعو في سطر. يمكنك أن تكتب اسم شخص أو عائلة. ولتحديد عدد من يحق لهم الحضور، أضف العدد بعد علامة |، مثل:<br>عائلة أبو محمد | 5<br>خالد العتيبي</p>
+        <textarea id="newNames" rows="6" placeholder="اسم في كل سطر"></textarea>
+        <div class="row"><button class="btn gold" id="addBtn" type="button">إضافة</button><span class="muted" id="addInfo" style="font-size:14px"></span></div>
+      </details>
       <input type="search" id="search" placeholder="ابحث باسم">
       <div class="tabs" role="group" aria-label="تصفية">
         <button class="tab" data-f="all" aria-pressed="true">الكل</button>
@@ -200,6 +210,13 @@ body{padding-top:env(safe-area-inset-top)}
       </div>
       <div class="list" id="list"></div>
     </div>
+
+    <details class="box">
+      <summary>نص رسالة الواتساب</summary>
+      <p class="note">يُستبدل {الاسم} باسم المدعو، و{الرابط} برابط دعوته الخاصة.</p>
+      <textarea id="tpl" rows="4"></textarea>
+      <div class="row"><button class="btn ghost small" id="tplReset" type="button">استرجاع النص الأصلي</button></div>
+    </details>
     </div>
   </div>
 </div>
@@ -349,7 +366,7 @@ body{padding-top:env(safe-area-inset-top)}
     var acts=document.createElement('div');acts.className='row acts';
     var wa=document.createElement('a');wa.className='btn wa small';wa.textContent='واتساب';wa.setAttribute('aria-label','أرسل الدعوة إلى '+g.name+' عبر واتساب');wa.target='_blank';wa.rel='noopener';
     wa.href='https://wa.me/?text='+encodeURIComponent(message(g));acts.appendChild(wa);
-    var cp=document.createElement('button');cp.type='button';cp.className='btn ghost small';cp.textContent='نسخ الرابط';
+    var cp=document.createElement('button');cp.type='button';cp.className='btn ghost small';cp.textContent='نسخ الدعوة';
     cp.onclick=function(){copy(link(g));};acts.appendChild(cp);
 
     var m=document.createElement('div');m.className='menu';
