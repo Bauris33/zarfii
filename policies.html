@@ -21,7 +21,33 @@
 body{margin:0;background:#11131B}
 a{color:#EBC06B}a:hover{color:#F5D58F}
 </style>
-<!-- ضع هنا كود Google Analytics (GA4) إن أردت -->
+<!-- Zarf tracking: Google Analytics, Meta Pixel, TikTok Pixel -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-E3THXGSPKY"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-E3THXGSPKY');
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1942928783787739');fbq('track','PageView');
+!function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=d.createElement("script");n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=d.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
+(function(){
+  var CUR='SAR';
+  function safe(f){try{f();}catch(e){}}
+  window.zarfTrack=function(name,d){
+    d=d||{};var v=d.value,id=d.pkg||'',c={currency:CUR};if(v)c.value=v;
+    var tt={currency:CUR,contents:[{content_id:id,content_type:'product',content_name:id}]};if(v)tt.value=v;
+    if(name==='checkout'){safe(function(){gtag('event','begin_checkout',c);});safe(function(){fbq('track','InitiateCheckout',c);});safe(function(){ttq.track('InitiateCheckout',tt);});}
+    if(name==='cart'){safe(function(){gtag('event','add_to_cart',c);});safe(function(){fbq('track','AddToCart',c);});safe(function(){ttq.track('AddToCart',tt);});}
+    if(name==='lead'){safe(function(){gtag('event','generate_lead',c);});safe(function(){fbq('track','Lead',c);});safe(function(){ttq.track('SubmitForm',tt);});}
+    if(name==='contact'){safe(function(){gtag('event','contact_whatsapp');});safe(function(){fbq('track','Contact');});safe(function(){ttq.track('Contact');});}
+    if(name==='purchase'){var g={currency:CUR,value:v,transaction_id:d.tx||undefined};safe(function(){gtag('event','purchase',g);});safe(function(){fbq('track','Purchase',c,d.tx?{eventID:d.tx}:undefined);});safe(function(){ttq.track('CompletePayment',tt,d.tx?{event_id:d.tx}:undefined);});}
+  };
+  window.addEventListener('zarf:order_open',function(e){zarfTrack('checkout',e.detail);});
+  window.addEventListener('zarf:add_to_cart',function(e){zarfTrack('cart',e.detail);});
+  window.addEventListener('zarf:lead',function(e){zarfTrack('lead',e.detail);});
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(a)zarfTrack('contact');},true);
+})();
+</script>
 </head>
 <body>
 <div dir="rtl" style="font-family: 'Tajawal', sans-serif; color: #F3F1EC; background: #11131B; min-height: 100vh">
@@ -85,7 +111,7 @@ a{color:#EBC06B}a:hover{color:#F5D58F}
 <li><strong style="color: #F3F1EC">أرقام الأداء:</strong> في باقات الأعمال، نقيس عدد مرات فتح الدعوة والضغط على أزرارها، دون أن نعرف هوية من فتحها.</li>
 <li><strong style="color: #F3F1EC">الاستخدام:</strong> نستعمل البيانات لتجهيز دعوتك والتواصل معك فقط، ولا نبيعها لأحد.</li>
 <li><strong style="color: #F3F1EC">الدفع:</strong> تتم المدفوعات عبر مزوّد دفع آمن، ولا نطّلع على بيانات بطاقتك.</li>
-<li><strong style="color: #F3F1EC">أدوات القياس:</strong> قد نستعمل أدوات قياس الإعلانات وتحليلات الزيارات في موقعنا.</li>
+<li><strong style="color: #F3F1EC">أدوات القياس:</strong> نستعمل أدوات قياس الزيارات والإعلانات من Google وMeta وTikTok في موقعنا وفي صفحات الدعوات، لنعرف عدد الزيارات وفتح الدعوات ونحسّن إعلاناتنا. لا نرسل إلى هذه الأدوات أسماء الضيوف ولا ردودهم ولا روابط دعواتهم الخاصة.</li>
 <li><strong style="color: #F3F1EC">الحذف:</strong> نحذف بيانات الدعوة بعد انتهاء صلاحية رابطها بـ[عدد] يوماً، ويمكنك طلب حذف بياناتك في أي وقت.</li>
 </ul>
 </section>

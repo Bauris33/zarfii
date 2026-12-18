@@ -23,7 +23,33 @@ a{color:#EBC06B}a:hover{color:#F5D58F}
 @keyframes rise{from{transform:translateY(16px);opacity:0}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important}}
 </style>
-<!-- ضع هنا كود Google Analytics (GA4) إن أردت -->
+<!-- Zarf tracking: Google Analytics, Meta Pixel, TikTok Pixel -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-E3THXGSPKY"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-E3THXGSPKY');
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1942928783787739');fbq('track','PageView');
+!function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=d.createElement("script");n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=d.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
+(function(){
+  var CUR='SAR';
+  function safe(f){try{f();}catch(e){}}
+  window.zarfTrack=function(name,d){
+    d=d||{};var v=d.value,id=d.pkg||'',c={currency:CUR};if(v)c.value=v;
+    var tt={currency:CUR,contents:[{content_id:id,content_type:'product',content_name:id}]};if(v)tt.value=v;
+    if(name==='checkout'){safe(function(){gtag('event','begin_checkout',c);});safe(function(){fbq('track','InitiateCheckout',c);});safe(function(){ttq.track('InitiateCheckout',tt);});}
+    if(name==='cart'){safe(function(){gtag('event','add_to_cart',c);});safe(function(){fbq('track','AddToCart',c);});safe(function(){ttq.track('AddToCart',tt);});}
+    if(name==='lead'){safe(function(){gtag('event','generate_lead',c);});safe(function(){fbq('track','Lead',c);});safe(function(){ttq.track('SubmitForm',tt);});}
+    if(name==='contact'){safe(function(){gtag('event','contact_whatsapp');});safe(function(){fbq('track','Contact');});safe(function(){ttq.track('Contact');});}
+    if(name==='purchase'){var g={currency:CUR,value:v,transaction_id:d.tx||undefined};safe(function(){gtag('event','purchase',g);});safe(function(){fbq('track','Purchase',c,d.tx?{eventID:d.tx}:undefined);});safe(function(){ttq.track('CompletePayment',tt,d.tx?{event_id:d.tx}:undefined);});}
+  };
+  window.addEventListener('zarf:order_open',function(e){zarfTrack('checkout',e.detail);});
+  window.addEventListener('zarf:add_to_cart',function(e){zarfTrack('cart',e.detail);});
+  window.addEventListener('zarf:lead',function(e){zarfTrack('lead',e.detail);});
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(a)zarfTrack('contact');},true);
+})();
+</script>
 </head>
 <body>
 <div dir="rtl" style="font-family: 'Tajawal', sans-serif; color: #F3F1EC; background: #11131B; min-height: 100vh">
@@ -295,13 +321,17 @@ a{color:#EBC06B}a:hover{color:#F5D58F}
   var PRICES=biz?{'الأساسية':79,'المميزة':139,'الفاخرة':329}:{'الأساسية':45,'المميزة':99,'الفاخرة':349};
   if(biz){$('zmOccWrap').hidden=true;$('zmShopWrap').hidden=false;$('zmSub').textContent='نعدك بعرض أنيق ومنظّم يصل إلى زبائنك';}
   function btnLabel(){var pr=PRICES[pkg];return '🔒 ادفع الآن'+(pr?' '+pr+' ريال':'')+' بأمان';}
-  function open(p,btn){pkg=p;lastFocus=btn;$('zmPkg').textContent='الباقة '+p+(biz?' · للأعمال':'');
+  var carted=false;
+  function cart(){if(carted)return;carted=true;try{window.dispatchEvent(new CustomEvent('zarf:add_to_cart',{detail:{pkg:pkg,value:PRICES[pkg]}}));}catch(e){}}
+  function open(p,btn){pkg=p;carted=false;lastFocus=btn;$('zmPkg').textContent='الباقة '+p+(biz?' · للأعمال':'');
     $('zmForm').hidden=false;$('zmDone').hidden=true;$('zmErr').hidden=true;$('zmWa').hidden=true;$('zmSend').disabled=false;$('zmSend').textContent=btnLabel();
     $('zmWa').href=WA+encodeURIComponent('مرحباً، أريد طلب باقة '+p+' من ظرف'+(biz?' لعرض محلي':' لمناسبتي'));
     $('zmBack').hidden=false;document.body.style.overflow='hidden';setTimeout(function(){$('zmPhone').focus();},50);
-    try{window.dispatchEvent(new CustomEvent('zarf:order_open',{detail:{pkg:p}}));}catch(e){}}
+    try{window.dispatchEvent(new CustomEvent('zarf:order_open',{detail:{pkg:p,value:PRICES[p]}}));}catch(e){}}
   function close(){$('zmBack').hidden=true;document.body.style.overflow='';if(lastFocus)lastFocus.focus();}
   document.querySelectorAll('[data-action="order"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();open(a.getAttribute('data-pkg')||'',a);});});
+  ['zmPhone','zmShop'].forEach(function(id){var el=$(id);if(el)el.addEventListener('input',cart);});
+  ['zmOcc','zmCc'].forEach(function(id){var el=$(id);if(el)el.addEventListener('change',cart);});
   $('zmX').onclick=close;$('zmOk').onclick=close;
   $('zmBack').addEventListener('click',function(e){if(e.target===$('zmBack'))close();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('zmBack').hidden)close();});
@@ -320,7 +350,7 @@ a{color:#EBC06B}a:hover{color:#F5D58F}
       .then(function(d){if(!d||!d.ok)throw 0;
         try{window.dispatchEvent(new CustomEvent('zarf:lead',{detail:{pkg:pkg,value:PRICES[pkg]}}));}catch(x){}
         var pay=(window.ZARF_PAY||{})[(biz?'biz:':'occ:')+pkg];
-        if(pay&&pay.indexOf('https://')===0){location.href=pay+(pay.indexOf('?')<0?'?':'&')+'client_reference_id='+encodeURIComponent(d.id);return;}
+        if(pay&&pay.indexOf('https://')===0){var go=pay+(pay.indexOf('?')<0?'?':'&')+'client_reference_id='+encodeURIComponent(d.id);setTimeout(function(){location.href=go;},600);return;}
         $('zmForm').hidden=true;$('zmDone').hidden=false;$('zmOk').focus();})
       .catch(function(){$('zmErr').textContent='تعذّر الإرسال، حاول مرة أخرى أو راسلنا مباشرة عبر واتساب.';$('zmErr').hidden=false;$('zmWa').hidden=false;})
       .then(function(){$('zmSend').disabled=false;$('zmSend').textContent=btnLabel();});

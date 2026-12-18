@@ -23,7 +23,33 @@ a{color:#EBC06B}a:hover{color:#F5D58F}
 @keyframes rise{from{transform:translateY(16px);opacity:0}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important}}
 </style>
-<!-- ضع هنا كود Google Analytics (GA4) إن أردت -->
+<!-- Zarf tracking: Google Analytics, Meta Pixel, TikTok Pixel -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-E3THXGSPKY"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-E3THXGSPKY');
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1942928783787739');fbq('track','PageView');
+!function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=d.createElement("script");n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=d.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
+(function(){
+  var CUR='SAR';
+  function safe(f){try{f();}catch(e){}}
+  window.zarfTrack=function(name,d){
+    d=d||{};var v=d.value,id=d.pkg||'',c={currency:CUR};if(v)c.value=v;
+    var tt={currency:CUR,contents:[{content_id:id,content_type:'product',content_name:id}]};if(v)tt.value=v;
+    if(name==='checkout'){safe(function(){gtag('event','begin_checkout',c);});safe(function(){fbq('track','InitiateCheckout',c);});safe(function(){ttq.track('InitiateCheckout',tt);});}
+    if(name==='cart'){safe(function(){gtag('event','add_to_cart',c);});safe(function(){fbq('track','AddToCart',c);});safe(function(){ttq.track('AddToCart',tt);});}
+    if(name==='lead'){safe(function(){gtag('event','generate_lead',c);});safe(function(){fbq('track','Lead',c);});safe(function(){ttq.track('SubmitForm',tt);});}
+    if(name==='contact'){safe(function(){gtag('event','contact_whatsapp');});safe(function(){fbq('track','Contact');});safe(function(){ttq.track('Contact');});}
+    if(name==='purchase'){var g={currency:CUR,value:v,transaction_id:d.tx||undefined};safe(function(){gtag('event','purchase',g);});safe(function(){fbq('track','Purchase',c,d.tx?{eventID:d.tx}:undefined);});safe(function(){ttq.track('CompletePayment',tt,d.tx?{event_id:d.tx}:undefined);});}
+  };
+  window.addEventListener('zarf:order_open',function(e){zarfTrack('checkout',e.detail);});
+  window.addEventListener('zarf:add_to_cart',function(e){zarfTrack('cart',e.detail);});
+  window.addEventListener('zarf:lead',function(e){zarfTrack('lead',e.detail);});
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(a)zarfTrack('contact');},true);
+})();
+</script>
 </head>
 <body>
 <div dir="rtl" style="font-family: 'Tajawal', sans-serif; color: #F3F1EC; background: #11131B; min-height: 100vh">
@@ -93,10 +119,11 @@ a{color:#EBC06B}a:hover{color:#F5D58F}
 <section id="how" style="border-top: 1px solid #242838">
 <div style="max-width: 1200px; margin: 0 auto; padding: 88px 32px; display: flex; flex-direction: column; gap: 40px">
 <h2 style="margin: 0; font-size: 40px; font-weight: 800">كل ما يقلقك في يوم الحفل، تحلّه دعوة واحدة</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px">
 <div style="background: #1A1D29; border: 1px solid #262A3A; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 10px"><span style="font-size: 22px; font-weight: 700">لا أحد يضيع الطريق</span><span style="font-size: 17px; line-height: 1.7; color: #B4B0C2">زر يفتح موقع القاعة على الخريطة مباشرة، فلا اتصالات وأنت مشغول.</span></div>
 <div style="background: #1A1D29; border: 1px solid #262A3A; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 10px"><span style="font-size: 22px; font-weight: 700">اعرف عددهم قبل الضيافة</span><span style="font-size: 17px; line-height: 1.7; color: #B4B0C2">تأكيد حضور بضغطة واحدة يعطيك تقديراً أدق، فلا تطلب أكثر من حاجتك.</span></div>
 <div style="background: #1A1D29; border: 1px solid #262A3A; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 10px"><span style="font-size: 22px; font-weight: 700">يبدأ الحديث عن حفلك مبكراً</span><span style="font-size: 17px; line-height: 1.7; color: #B4B0C2">ظرف يُفتح، وعدّاد تنازلي، وزفّة باسمك. دعوة يتذكرها ضيوفك.</span></div>
+<div style="background: #1A1D29; border: 1px solid #262A3A; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 10px"><span style="font-size: 22px; font-weight: 700">الصوت كما تحب</span><span style="font-size: 17px; line-height: 1.7; color: #B4B0C2">زفّة، أو نشيد بلا موسيقى، أو تلاوة قرآنية، أو ترحيب صوتي بالأسماء.</span></div>
 <div style="background: #1A1D29; border: 1px solid #262A3A; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 10px"><span style="font-size: 22px; font-weight: 700">جاهزة خلال 24 ساعة</span><span style="font-size: 17px; line-height: 1.7; color: #B4B0C2">ترسل لنا تفاصيل مناسبتك، ونجهّز لك الظرف خلال 24 ساعة لتشاركه مع ضيوفك، مع لوحة متابعة خاصة بك.</span></div>
 </div>
 </div>
@@ -151,9 +178,8 @@ a{color:#EBC06B}a:hover{color:#F5D58F}
 </div>
 <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; text-align: center"><span style="font-size: 17px; color: #B4B0C2">عندك سؤال قبل الطلب؟</span><a href="https://wa.me/12167701496?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D9%84%D8%AF%D9%8A%20%D8%B3%D8%A4%D8%A7%D9%84%20%D8%B9%D9%86%20%D8%B8%D8%B1%D9%81" style="color: #F3F1EC; text-decoration: none; padding: 11px 22px; border-radius: 999px; font-size: 16px; font-weight: 700; border: 1px solid #4A4566">راسلنا عبر واتساب</a></div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px">
-<div style="background: #1A1D29; border: 1px solid #262A3A; border-radius: 20px; padding: 22px 26px; display: flex; gap: 16px; align-items: flex-start"><span aria-hidden="true" style="font-size: 26px; line-height: 1">🛡️</span><div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 19px; font-weight: 700">ضمان ظرف</span><span style="font-size: 16px; line-height: 1.7; color: #B4B0C2">ظرفك خلال 24 ساعة أو تسترد مالك. وإن لم يعجبك، تسترد مالك خلال يومين من استلامه. ويبقى يعمل حتى ليلة الحفل، أو نعيد لك المبلغ كاملاً.</span></div></div>
-<div style="background: #1A1D29; border: 1px solid #262A3A; border-radius: 20px; padding: 22px 26px; display: flex; gap: 16px; align-items: flex-start"><span aria-hidden="true" style="font-size: 26px; line-height: 1">🎵</span><div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 19px; font-weight: 700">الصوت كما تحب</span><span style="font-size: 16px; line-height: 1.7; color: #B4B0C2">زفّة، أو نشيد بلا موسيقى، أو تلاوة قرآنية، أو ترحيب صوتي بالأسماء.</span></div></div>
-<div style="background: #1A1D29; border: 1px solid #262A3A; border-radius: 20px; padding: 22px 26px; display: flex; gap: 16px; align-items: flex-start"><span aria-hidden="true" style="font-size: 26px; line-height: 1">🤝</span><div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 19px; font-weight: 700">دعم مباشر حتى ليلة الحفل</span><span style="font-size: 16px; line-height: 1.7; color: #B4B0C2">نرافقك حتى تثبّت ظرفك وتديره من هاتفك في أقل من 5 دقائق. وإن تغيّر الموعد أو المكان، نعدّله لك فيتحدّث عند كل ضيوفك دون رسائل جديدة.</span></div></div>
+<div style="background: #1A1D29; border: 1px solid #262A3A; border-radius: 20px; padding: 22px 26px; display: flex; gap: 16px; align-items: flex-start"><span aria-hidden="true" style="font-size: 26px; line-height: 1">🛡️</span><div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 19px; font-weight: 700">ضمان ظرف</span><span style="font-size: 16px; line-height: 1.7; color: #B4B0C2"><span style="display: block">✓ ظرفك يجهز خلال 24 ساعة، أو تسترد مالك.</span><span style="display: block">✓ لم يعجبك قبل إرساله؟ تسترد مالك كاملاً.</span><span style="display: block">✓ يعمل حتى ليلة الحفل، أو نعيد لك المبلغ كاملًا.</span></span></div></div>
+<div style="background: #1A1D29; border: 1px solid #262A3A; border-radius: 20px; padding: 22px 26px; display: flex; gap: 16px; align-items: flex-start"><span aria-hidden="true" style="font-size: 26px; line-height: 1">🤝</span><div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 19px; font-weight: 700">دعم متواصل حتى ليلة الحفل</span><span style="font-size: 16px; line-height: 1.7; color: #B4B0C2">نرافقك حتى تثبّت ظرفك وتديره من هاتفك في أقل من 5 دقائق. وإن تغيّر الموعد أو المكان، نعدّله لك فيتحدّث عند كل ضيوفك دون رسائل جديدة.</span></div></div>
 </div>
 </section>
 
@@ -300,13 +326,17 @@ a{color:#EBC06B}a:hover{color:#F5D58F}
   var PRICES=biz?{'الأساسية':79,'المميزة':139,'الفاخرة':329}:{'الأساسية':45,'المميزة':99,'الفاخرة':349};
   if(biz){$('zmOccWrap').hidden=true;$('zmShopWrap').hidden=false;$('zmSub').textContent='نعدك بعرض أنيق ومنظّم يصل إلى زبائنك';}
   function btnLabel(){var pr=PRICES[pkg];return '🔒 ادفع الآن'+(pr?' '+pr+' ريال':'')+' بأمان';}
-  function open(p,btn){pkg=p;lastFocus=btn;$('zmPkg').textContent='الباقة '+p+(biz?' · للأعمال':'');
+  var carted=false;
+  function cart(){if(carted)return;carted=true;try{window.dispatchEvent(new CustomEvent('zarf:add_to_cart',{detail:{pkg:pkg,value:PRICES[pkg]}}));}catch(e){}}
+  function open(p,btn){pkg=p;carted=false;lastFocus=btn;$('zmPkg').textContent='الباقة '+p+(biz?' · للأعمال':'');
     $('zmForm').hidden=false;$('zmDone').hidden=true;$('zmErr').hidden=true;$('zmWa').hidden=true;$('zmSend').disabled=false;$('zmSend').textContent=btnLabel();
     $('zmWa').href=WA+encodeURIComponent('مرحباً، أريد طلب باقة '+p+' من ظرف'+(biz?' لعرض محلي':' لمناسبتي'));
     $('zmBack').hidden=false;document.body.style.overflow='hidden';setTimeout(function(){$('zmPhone').focus();},50);
-    try{window.dispatchEvent(new CustomEvent('zarf:order_open',{detail:{pkg:p}}));}catch(e){}}
+    try{window.dispatchEvent(new CustomEvent('zarf:order_open',{detail:{pkg:p,value:PRICES[p]}}));}catch(e){}}
   function close(){$('zmBack').hidden=true;document.body.style.overflow='';if(lastFocus)lastFocus.focus();}
   document.querySelectorAll('[data-action="order"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();open(a.getAttribute('data-pkg')||'',a);});});
+  ['zmPhone','zmShop'].forEach(function(id){var el=$(id);if(el)el.addEventListener('input',cart);});
+  ['zmOcc','zmCc'].forEach(function(id){var el=$(id);if(el)el.addEventListener('change',cart);});
   $('zmX').onclick=close;$('zmOk').onclick=close;
   $('zmBack').addEventListener('click',function(e){if(e.target===$('zmBack'))close();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('zmBack').hidden)close();});
@@ -325,7 +355,7 @@ a{color:#EBC06B}a:hover{color:#F5D58F}
       .then(function(d){if(!d||!d.ok)throw 0;
         try{window.dispatchEvent(new CustomEvent('zarf:lead',{detail:{pkg:pkg,value:PRICES[pkg]}}));}catch(x){}
         var pay=(window.ZARF_PAY||{})[(biz?'biz:':'occ:')+pkg];
-        if(pay&&pay.indexOf('https://')===0){location.href=pay+(pay.indexOf('?')<0?'?':'&')+'client_reference_id='+encodeURIComponent(d.id);return;}
+        if(pay&&pay.indexOf('https://')===0){var go=pay+(pay.indexOf('?')<0?'?':'&')+'client_reference_id='+encodeURIComponent(d.id);setTimeout(function(){location.href=go;},600);return;}
         $('zmForm').hidden=true;$('zmDone').hidden=false;$('zmOk').focus();})
       .catch(function(){$('zmErr').textContent='تعذّر الإرسال، حاول مرة أخرى أو راسلنا مباشرة عبر واتساب.';$('zmErr').hidden=false;$('zmWa').hidden=false;})
       .then(function(){$('zmSend').disabled=false;$('zmSend').textContent=btnLabel();});
