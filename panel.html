@@ -7,6 +7,13 @@
 <meta name="referrer" content="no-referrer">
 <title>لوحة الدعوات · ظرف</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="panel.webmanifest">
+<meta name="theme-color" content="#11131B">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ظرف">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -60,6 +67,12 @@ textarea:focus,input:focus{outline:2px solid #EBC06B;outline-offset:1px;border-c
 .note{font-size:14px;color:#9E99B3;line-height:1.7;margin:0}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#EBC06B;color:#11131B;font-weight:700;padding:10px 18px;border-radius:999px;font-size:15px;z-index:9}
 .err{color:#FF9C8A}
+.install{background:linear-gradient(180deg,#2C2650,#1E1B33);border:1px solid #4A4566;border-radius:18px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start}
+.install img{width:48px;height:48px;border-radius:12px;flex:none}
+.install b{display:block;font-size:16px;margin-bottom:4px}
+.install p{margin:0;font-size:14px;line-height:1.7;color:#C9C5D6}
+.install .x{all:unset;cursor:pointer;color:#9E99B3;font-size:20px;line-height:1;padding:2px 6px}
+body{padding-top:env(safe-area-inset-top)}
 </style>
 </head>
 <body>
@@ -76,6 +89,16 @@ textarea:focus,input:focus{outline:2px solid #EBC06B;outline-offset:1px;border-c
     <div>
       <h1 id="title"></h1>
       <p class="sub" id="sub"></p>
+    </div>
+
+    <div class="install" id="install" hidden>
+      <img src="apple-touch-icon.png" alt="">
+      <div style="flex:1;min-width:0">
+        <b>ثبّت لوحتك على هاتفك</b>
+        <p id="installText"></p>
+        <button class="btn gold small" id="installBtn" type="button" hidden style="margin-top:10px">تثبيت على الشاشة الرئيسية</button>
+      </div>
+      <button class="x" id="installClose" type="button" aria-label="إخفاء">×</button>
     </div>
 
     <div id="bizView" hidden style="display:flex;flex-direction:column;gap:20px">
@@ -147,6 +170,7 @@ textarea:focus,input:focus{outline:2px solid #EBC06B;outline-offset:1px;border-c
 (function(){
   var $=function(id){return document.getElementById(id);};
   var q=new URLSearchParams(location.search),E=q.get('e'),K=q.get('k'),API=window.ZARF_API;
+  try{if(E&&K){localStorage.setItem('zarf_panel',JSON.stringify({e:E,k:K}));}else{var sv=JSON.parse(localStorage.getItem('zarf_panel')||'null');if(sv){E=sv.e;K=sv.k;history.replaceState(null,'','panel.html?e='+encodeURIComponent(E)+'&k='+encodeURIComponent(K));}}}catch(x){}
   var data={event:null,guests:[]},filter='all',openMenu=null;
   var DEF='{الاسم}، يسعدنا دعوتكم لحضور {المناسبة} 🤍\nافتحوا دعوتكم من هنا:\n{الرابط}';
   var store={get:function(k){try{return localStorage.getItem(k);}catch(e){return null;}},set:function(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
@@ -172,10 +196,26 @@ textarea:focus,input:focus{outline:2px solid #EBC06B;outline-offset:1px;border-c
       $('title').textContent=d.event.title||d.event.names||'مناسبتك';
       $('sub').textContent=[d.event.names&&d.event.title?d.event.names:'',d.event.date_text,d.event.venue].filter(Boolean).join(' · ');
       document.title=($('title').textContent)+' · لوحة ظرف';
+      setupInstall();
       if(d.event.type==='business'){drawBiz(d);return;}
       draw();
     }).catch(fail);
   }
+
+  var deferred=null;
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;if(!$('install').hidden)$('installBtn').hidden=false;});
+  function setupInstall(){
+    var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;
+    if(standalone||store.get('zarf_install_hide_'+E))return;
+    var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&'ontouchend' in document),android=/Android/.test(ua);
+    if(!ios&&!android)return;
+    $('installText').textContent=ios
+      ?'افتحها في Safari، ثم اضغط زر المشاركة ⬆︎ واختر "إضافة إلى الشاشة الرئيسية". ستظهر كتطبيق بين تطبيقاتك.'
+      :'اضغط الزر أدناه، أو افتح قائمة المتصفح ⋮ واختر "إضافة إلى الشاشة الرئيسية". ستظهر كتطبيق بين تطبيقاتك.';
+    $('install').hidden=false;if(deferred)$('installBtn').hidden=false;
+  }
+  $('installBtn').onclick=function(){if(!deferred)return;deferred.prompt();deferred.userChoice.then(function(){deferred=null;$('install').hidden=true;});};
+  $('installClose').onclick=function(){$('install').hidden=true;store.set('zarf_install_hide_'+E,'1');};
 
   function drawBiz(d){
     $('occView').hidden=true;$('bizView').hidden=false;$('who').textContent='لوحة صاحب المحل · لا تشاركها';
