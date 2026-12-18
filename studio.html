@@ -57,6 +57,14 @@ select{background:#11131B;color:#F3F1EC;border:1px solid #33374A;border-radius:1
 .done{background:#18261E;border:1px solid #2F6B45;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
 .done code{direction:ltr;text-align:left;display:block;background:#11131B;border-radius:10px;padding:10px;font-size:13px;overflow-wrap:anywhere;color:#C9C5D6}
 .err{color:#FF9C8A}
+.pillnew{display:inline-block;background:#EBC06B;color:#11131B;font-size:13px;font-weight:800;border-radius:999px;padding:2px 10px;vertical-align:middle}
+.ld{background:#1A1D29;border:1px solid #262A3A;border-radius:14px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.ld.new{border-color:#5A4A22}
+.ld .t{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1 1 220px}
+.ld b{font-size:16px;direction:ltr;text-align:right}
+.ld span{font-size:14px;color:#B4B0C2}
+.ld select{padding:8px 10px;font-size:14px}
+.wa{background:#1F8A4C;color:#fff;text-decoration:none}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#EBC06B;color:#11131B;font-weight:700;padding:10px 18px;border-radius:999px;font-size:15px;z-index:9}
 </style>
 </head>
@@ -68,6 +76,14 @@ select{background:#11131B;color:#F3F1EC;border:1px solid #33374A;border-radius:1
   </div>
   <p id="loading" class="muted">جارٍ التحميل…</p>
   <p id="fail" class="err" hidden>تعذّر فتح الاستوديو.</p>
+
+  <section id="leadsView" hidden class="box" style="margin-bottom:6px">
+    <div class="row" style="justify-content:space-between">
+      <h2 style="margin:0;font-size:20px">الطلبات <span id="leadsNew" class="pillnew" hidden></span></h2>
+      <label class="muted" style="flex-direction:row;align-items:center;gap:6px;font-weight:400;font-size:14px"><input type="checkbox" id="leadsAll" style="width:auto"> عرض المنتهية أيضاً</label>
+    </div>
+    <div id="leads" style="display:flex;flex-direction:column;gap:8px"></div>
+  </section>
 
   <section id="listView" hidden style="display:flex;flex-direction:column;gap:14px">
     <div class="row" style="justify-content:space-between">
@@ -206,13 +222,43 @@ select{background:#11131B;color:#F3F1EC;border:1px solid #33374A;border-radius:1
   if(!API||API.indexOf('http')!==0){fail('config');return;}
   if(!M){fail('nokey');return;}
 
+  var leadsData=[];
+  var ST={new:'جديد',contacted:'تواصلت معه',paid:'دفع ✓',lost:'لم يكمل'};
   function load(){
     return get({a:'events',m:M}).then(function(d){
       if(!d||!d.ok){fail(d&&d.error);return;}
-      events=d.events;$('loading').hidden=true;drawList();
+      events=d.events;$('loading').hidden=true;drawList();loadLeads();
     }).catch(function(){fail('network');});
   }
-  function showList(){$('formView').hidden=true;$('listView').hidden=false;}
+  function loadLeads(){get({a:'leads',m:M}).then(function(d){if(d&&d.ok){leadsData=d.leads;drawLeads();}}).catch(function(){});}
+  function drawLeads(){
+    $('leadsView').hidden=!$('formView').hidden;
+    var nw=leadsData.filter(function(l){return l.status==='new';}).length;
+    $('leadsNew').textContent=nw+' جديد';$('leadsNew').hidden=!nw;
+    var all=$('leadsAll').checked,box=$('leads');box.innerHTML='';
+    var shown=leadsData.filter(function(l){return all||l.status==='new'||l.status==='contacted';});
+    if(!shown.length){box.innerHTML='<p class="muted" style="margin:0">لا توجد طلبات مفتوحة.</p>';return;}
+    shown.forEach(function(l){
+      var el=document.createElement('div');el.className='ld'+(l.status==='new'?' new':'');
+      var t=document.createElement('div');t.className='t';
+      var b=document.createElement('b');b.textContent='+'+l.phone;t.appendChild(b);
+      var info=[(l.page==='business'?'أعمال':'مناسبات')+(l.pkg?' · '+l.pkg:''),l.occasion,l.event_date];
+      var sp=document.createElement('span');sp.textContent=info.filter(Boolean).join(' · ');t.appendChild(sp);
+      var tm=Date.parse(l.created_at||'');if(tm){var s2=document.createElement('span');s2.style.fontSize='12px';s2.textContent=new Date(tm).toLocaleString('ar-SA-u-nu-latn',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});t.appendChild(s2);}
+      el.appendChild(t);
+      var r=document.createElement('div');r.className='row';
+      var a=document.createElement('a');a.className='btn small wa';a.target='_blank';a.rel='noopener';a.textContent='راسله عبر واتساب';
+      a.href='https://wa.me/'+l.phone+'?text='+encodeURIComponent('مرحباً، معك ظرف 💌 وصلنا طلبك'+(l.pkg?' لباقة '+l.pkg:'')+(l.occasion?' ('+l.occasion+')':'')+'. يسعدنا تجهيز ظرفك، هل تشاركنا التفاصيل؟');
+      a.onclick=function(){if(l.status==='new')setLead(l,'contacted');};
+      r.appendChild(a);
+      var sel=document.createElement('select');Object.keys(ST).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=ST[k];if(k===l.status)o.selected=true;sel.appendChild(o);});
+      sel.setAttribute('aria-label','حالة الطلب');sel.onchange=function(){setLead(l,sel.value);};r.appendChild(sel);
+      el.appendChild(r);box.appendChild(el);
+    });
+  }
+  function setLead(l,st){l.status=st;drawLeads();post({a:'leadStatus',m:M,id:l.id,status:st}).catch(function(){toast('لم يُحفظ');});}
+  setTimeout(function(){var c=$('leadsAll');if(c)c.addEventListener('change',drawLeads);},0);
+  function showList(){$('formView').hidden=true;$('listView').hidden=false;if(leadsData)$('leadsView').hidden=false;}
   function drawList(){
     showList();
     var box=$('events');box.innerHTML='';
@@ -243,7 +289,7 @@ select{background:#11131B;color:#F3F1EC;border:1px solid #33374A;border-radius:1
     setType(e&&e.type==='business'?'business':'occasion');setPlan(e?(e.plan||'vip'):'featured');$('form').querySelector('input[name=seal][value='+(e&&e.seal==='rings'?'rings':'wave')+']').checked=true;
     $('done').hidden=true;$('saveInfo').textContent='';
     if(e)showDone(e);
-    $('listView').hidden=true;$('formView').hidden=false;preview();window.scrollTo(0,0);
+    $('listView').hidden=true;$('leadsView').hidden=true;$('formView').hidden=false;preview();window.scrollTo(0,0);
   }
   function showDone(e){
     var p=panelLink(e);$('panelLink').textContent=p;$('openPanel').href=p;$('openPreview').href=previewLink(e.id);
@@ -281,7 +327,7 @@ select{background:#11131B;color:#F3F1EC;border:1px solid #33374A;border-radius:1
       return load().then(function(){
         var e=events.filter(function(x){return x.id===id;})[0]||{id:id,key:key};
         editing=e;$('formTitle').textContent='تعديل الدعوة';
-        $('listView').hidden=true;$('formView').hidden=false;showDone(e);
+        $('listView').hidden=true;$('leadsView').hidden=true;$('formView').hidden=false;showDone(e);
       });
     }).catch(function(){$('saveInfo').textContent='لم تُحفظ، حاول مجدداً.';}).then(function(){$('saveBtn').disabled=false;});
   });
