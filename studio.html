@@ -98,6 +98,12 @@ select{background:#11131B;color:#F3F1EC;border:1px solid #33374A;border-radius:1
           </div>
           <small class="muted" id="hPlan" style="font-size:13px"></small>
         </div>
+        <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:15px;font-weight:700">رمز الختم</span>
+          <div class="seg" role="radiogroup" aria-label="رمز الختم">
+            <label><input type="radio" name="seal" value="wave" checked><span>موجة صوت</span></label>
+            <label><input type="radio" name="seal" value="rings"><span>خاتمان · للأعراس والخطوبات</span></label>
+          </div>
+        </div>
         <label>سطر الدعوة<small>مثل: يتشرف آل العتيبي بدعوتكم</small><input name="family_line" maxlength="160"></label>
         <label>الأسماء<small>تظهر كبيرة في وسط البطاقة، مثل: خالد وسارة</small><input name="names" maxlength="120"></label>
         <label>يوم الحفل<small>لا يظهر للضيوف، تُحسب منه مدة الصلاحية</small><input name="event_day" type="date" dir="ltr"></label>
@@ -234,7 +240,7 @@ select{background:#11131B;color:#F3F1EC;border:1px solid #33374A;border-radius:1
     $('formTitle').textContent=e?'تعديل الدعوة':'دعوة جديدة';
     FIELDS.forEach(function(f){F(f).value=e?(e[f]||''):'';});
     toInputs(e?e.ends_at:'','ends_local');toInputs(e?e.expires_at:'','expires_local');F('event_day').value=e?(e.event_day||''):'';expManual=false;
-    setType(e&&e.type==='business'?'business':'occasion');setPlan(e?(e.plan||'vip'):'featured');
+    setType(e&&e.type==='business'?'business':'occasion');setPlan(e?(e.plan||'vip'):'featured');$('form').querySelector('input[name=seal][value='+(e&&e.seal==='rings'?'rings':'wave')+']').checked=true;
     $('done').hidden=true;$('saveInfo').textContent='';
     if(e)showDone(e);
     $('listView').hidden=true;$('formView').hidden=false;preview();window.scrollTo(0,0);
@@ -243,7 +249,7 @@ select{background:#11131B;color:#F3F1EC;border:1px solid #33374A;border-radius:1
     var p=panelLink(e);$('panelLink').textContent=p;$('openPanel').href=p;$('openPreview').href=previewLink(e.id);
     $('copyPanel').onclick=function(){copy(p);};$('done').hidden=false;
   }
-  function vals(){var o={};FIELDS.forEach(function(f){o[f]=F(f).value.trim();});o.type=type();o.plan=o.type==='business'?'':plan();o.ends_at=fromInputs('ends_local');o.expires_at=fromInputs('expires_local');o.event_day=F('event_day').value;o.wa_number=o.wa_number.replace(/\D/g,'');
+  function vals(){var o={};FIELDS.forEach(function(f){o[f]=F(f).value.trim();});o.type=type();o.plan=o.type==='business'?'':plan();o.seal=o.type==='business'?'':($('form').querySelector('input[name=seal]:checked').value==='rings'?'rings':'');o.ends_at=fromInputs('ends_local');o.expires_at=fromInputs('expires_local');o.event_day=F('event_day').value;o.wa_number=o.wa_number.replace(/\D/g,'');
     if(o.type==='business'){o.family_line='';o.names='';o.date_text='';o.event_day='';}else{o.shop='';o.offer='';o.ends_at='';o.wa_number='';}return o;}
   function preview(){
     var v=vals();

@@ -26,6 +26,9 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
 .env:active{transform:scale(.98)}
 .env:focus-visible{outline:2px solid #EBC06B;outline-offset:4px}
 .flap{position:absolute;inset:0 0 auto 0;height:56%;background:linear-gradient(180deg,#3B3366 0%,#2F2954 100%);clip-path:polygon(0 0,100% 0,50% 100%)}
+.seal i{display:block;width:3px;border-radius:2px;background:#2A1E08}
+.seal i:nth-child(1){height:12px}.seal i:nth-child(2){height:22px}.seal i:nth-child(3){height:16px}.seal i:nth-child(4){height:26px}.seal i:nth-child(5){height:14px}
+.seal{gap:3px}
 .seal{position:absolute;top:56%;left:50%;transform:translate(-50%,-50%);width:80px;height:80px;border-radius:50%;
   background:radial-gradient(circle at 35% 30%,#FFD27A 0%,#FFB84D 55%,#F09A2A 100%);box-shadow:0 0 36px rgba(255,184,77,.40);
   color:#2A1E08;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;animation:pulse 2.4s ease-in-out infinite}
@@ -62,6 +65,10 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
 .name-in::placeholder{color:#8F89A8}.name-in:focus{border-color:#EBC06B}
 .done{font-size:17px;line-height:1.7;color:#F3F1EC}
 .err{font-size:15px;color:#FF9C8A}
+.lock{all:unset;cursor:pointer;position:absolute;top:14px;right:16px;display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;border:1px solid rgba(255,107,107,.2);color:rgba(255,120,120,.8);font-size:11px;font-weight:500}
+.card{position:relative}
+#opened .card{padding-top:40px}
+.lock:focus-visible{outline:2px solid #FF6B6B;outline-offset:2px}
 .close{all:unset;cursor:pointer;font-size:15px;font-weight:700;color:#EBC06B;padding:10px}
 .cd{display:flex;justify-content:center;gap:8px;direction:ltr}
 .cd div{background:rgba(0,0,0,.25);border:1px solid #3A3550;border-radius:12px;padding:8px 0;width:62px;display:flex;flex-direction:column;align-items:center}
@@ -80,7 +87,7 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   <p id="fail" class="err" hidden>تعذّر فتح الدعوة. تأكد من الرابط أو حاول بعد قليل.</p>
 
   <div id="expired" hidden class="card" style="gap:16px">
-    <div class="seal" aria-hidden="true" style="position:static;transform:none;align-self:center;animation:none;width:64px;height:64px;font-size:24px">ظ</div>
+    <div class="seal" aria-hidden="true" style="position:static;transform:none;align-self:center;animation:none;width:64px;height:64px;transform:scale(.85)"><i></i><i></i><i></i><i></i><i></i></div>
     <div class="names" id="expTitle" style="font-size:28px">انتهت هذه المناسبة 🤍</div>
     <div class="meta" id="expSub"></div>
     <a class="btn gold" href="https://zarfii.com" target="_blank" rel="noopener" style="text-decoration:none">اصنع دعوتك مع ظرف</a>
@@ -89,7 +96,7 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   <div id="closed" hidden style="width:100%;display:flex;flex-direction:column;align-items:center;gap:16px">
     <button type="button" class="env" id="openEnv" aria-label="افتح الظرف">
       <div class="flap" aria-hidden="true"></div>
-      <div class="seal" aria-hidden="true">ظ</div>
+      <div class="seal" id="seal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
       <div class="to"><small>إلى</small><b id="toName">ضيفنا العزيز</b></div>
     </button>
     <span class="hint">اضغط على الظرف لفتحه</span>
@@ -97,6 +104,7 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
 
   <div id="opened" hidden style="width:100%;display:flex;flex-direction:column;align-items:center;gap:10px">
     <div class="card">
+      <button type="button" class="lock" id="closeEnv"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#FF7878" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>أغلق</button>
       <span class="pill" id="family" hidden></span>
       <div class="names" id="names"></div>
       <div class="meta" id="meta"></div>
@@ -139,7 +147,6 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
         <p class="err" id="rsvpErr" hidden style="margin:0">لم يُحفظ ردك. تحقق من الاتصال وحاول مرة أخرى.</p>
       </div>
     </div>
-    <button type="button" class="close" id="closeEnv">أغلق الظرف</button>
   </div>
 
   <a class="foot" href="https://zarfii.com" target="_blank" rel="noopener">صُنعت بـ<b>ظرف</b> · zarfii.com</a>
@@ -166,6 +173,7 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
     render(d.event,d.guest||null);
   }).catch(fail);
 
+  var RINGS='<svg width="46" height="46" viewBox="0 0 32 32" fill="none" stroke="#2A1E08" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="19" r="7"/><circle cx="20" cy="19" r="7"/><path d="M10 9.5l2-3 2 3" stroke-linejoin="round"/></svg>';
   function showExpired(ev){
     $('loading').hidden=true;$('expired').hidden=false;
     var biz=ev.type==='business';
@@ -175,6 +183,7 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   function render(ev,guest){
     $('loading').hidden=true;$('closed').hidden=false;
     var biz=ev.type==='business';
+    if(!biz&&ev.seal==='rings')$('seal').innerHTML=RINGS;
     if(guest){$('toName').textContent=guest.name;state.guest=guest;}
     else if(biz){$('toName').textContent='زبائننا الكرام';}
     var line=biz?ev.shop:ev.family_line;
