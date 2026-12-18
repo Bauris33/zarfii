@@ -5,9 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>دعوة خاصة لك · ظرف</title>
-<meta property="og:title" content="وصلتك دعوة خاصة 💌">
-<meta property="og:description" content="افتح الظرف لتعرف التفاصيل وتؤكد حضورك.">
-<meta property="og:image" content="https://zarfii.com/og.jpg">
+<meta property="og:title" content="لديك ظرف خاص 💌">
+<meta property="og:description" content="افتحه لتعرف التفاصيل.">
+<meta property="og:image" content="https://zarfii.com/og-invite.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -56,6 +58,8 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
 .step:disabled{opacity:.35;cursor:default}
 .count b{font-size:24px;color:#fff;min-width:28px}
 .row{display:flex;gap:10px}.row .btn{flex:1}
+.name-in{all:unset;box-sizing:border-box;width:100%;text-align:center;background:rgba(0,0,0,.25);border:1px solid #3A3550;border-radius:14px;padding:12px 14px;font-size:17px;color:#fff;margin-top:12px}
+.name-in::placeholder{color:#8F89A8}.name-in:focus{border-color:#EBC06B}
 .done{font-size:17px;line-height:1.7;color:#F3F1EC}
 .err{font-size:15px;color:#FF9C8A}
 .close{all:unset;cursor:pointer;font-size:15px;font-weight:700;color:#EBC06B;padding:10px}
@@ -74,6 +78,13 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
 <div class="wrap">
   <p id="loading" class="loading">جارٍ تجهيز دعوتك…</p>
   <p id="fail" class="err" hidden>تعذّر فتح الدعوة. تأكد من الرابط أو حاول بعد قليل.</p>
+
+  <div id="expired" hidden class="card" style="gap:16px">
+    <div class="seal" aria-hidden="true" style="position:static;transform:none;align-self:center;animation:none;width:64px;height:64px;font-size:24px">ظ</div>
+    <div class="names" id="expTitle" style="font-size:28px">انتهت هذه المناسبة 🤍</div>
+    <div class="meta" id="expSub"></div>
+    <a class="btn gold" href="https://zarfii.com" target="_blank" rel="noopener" style="text-decoration:none">اصنع دعوتك مع ظرف</a>
+  </div>
 
   <div id="closed" hidden style="width:100%;display:flex;flex-direction:column;align-items:center;gap:16px">
     <button type="button" class="env" id="openEnv" aria-label="افتح الظرف">
@@ -110,9 +121,10 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
       <div class="rsvp" id="rsvp" hidden>
         <div id="ask">
           <h3>هل ستشرّفنا بالحضور؟</h3>
+          <input class="name-in" id="openName" type="text" maxlength="80" placeholder="اكتب اسمك أو اسم العائلة" hidden autocomplete="name">
           <div class="count" id="countBox" hidden style="margin:12px 0 4px">
             <button type="button" class="step" id="minus" aria-label="أقل">−</button>
-            <span>عدد الحضور <b id="count">1</b> من <span id="allowed">1</span></span>
+            <span>عدد الحضور <b id="count">1</b><span id="ofAllowed"> من <span id="allowed">1</span></span></span>
             <button type="button" class="step" id="plus" aria-label="أكثر">+</button>
           </div>
           <div class="row" style="margin-top:12px">
@@ -149,10 +161,17 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   if(!E||!API||API.indexOf('http')!==0){fail();return;}
 
   get({a:'invite',e:E,g:G,preview:q.get('preview')}).then(function(d){
+    if(d&&d.expired){showExpired(d.event||{});return;}
     if(!d||!d.event){fail();return;}
     render(d.event,d.guest||null);
   }).catch(fail);
 
+  function showExpired(ev){
+    $('loading').hidden=true;$('expired').hidden=false;
+    var biz=ev.type==='business';
+    $('expTitle').textContent=biz?'انتهى هذا العرض':'انتهت هذه المناسبة 🤍';
+    $('expSub').textContent=biz?(ev.shop?'شكراً لاهتمامك بعروض '+ev.shop:''):(ev.names?'شكراً لكل من شاركنا فرحة '+ev.names:'');
+  }
   function render(ev,guest){
     $('loading').hidden=true;$('closed').hidden=false;
     var biz=ev.type==='business';
@@ -168,13 +187,13 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
     if(/^https:\/\//.test(ev.map_url||'')){$('map').href=ev.map_url;$('map').hidden=false;}
     var au=ev.audio_url||'';if(/^[\w.-]+\.(mp3|m4a|wav|ogg)$/i.test(au))au='audio/'+au;if(/^https:\/\//.test(au)||/^audio\//.test(au)){$('audio').src=au;$('player').hidden=false;if(ev.audio_label)$('audioLabel').textContent=' · '+ev.audio_label;}
     if(guest){setupRsvp(guest);}
+    else if(!biz&&ev.plan==='featured'){setupOpenRsvp();}
+    if(!guest&&!q.get('preview')){var k='zarf_open_'+E,seen=false;try{seen=sessionStorage.getItem(k);sessionStorage.setItem(k,'1');}catch(x){}if(!seen)hit('open');}
   }
 
   /* العروض التجارية */
   function hit(t){if(q.get('preview'))return;post({a:'hit',e:E,t:t}).catch(function(){});}
   function setupBiz(ev){
-    if(!q.get('preview')){var k='zarf_open_'+E,seen=false;try{seen=sessionStorage.getItem(k);sessionStorage.setItem(k,'1');}catch(x){}
-    if(!seen)hit('open');}
     var num=String(ev.wa_number||'').replace(/\D/g,'');
     if(num){var t='مرحباً'+(ev.shop?' '+ev.shop:'')+'، رأيت عرضكم'+(ev.offer?': '+ev.offer:'')+' وأريد الاستفسار';
       $('wa').href='https://wa.me/'+num+'?text='+encodeURIComponent(t);$('wa').hidden=false;$('wa').addEventListener('click',function(){hit('wa');});}
@@ -217,6 +236,17 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
     drawCount();
     if(g.status)showAnswered(g.status,g.attending);
   }
+  var ls={get:function(k){try{return JSON.parse(localStorage.getItem(k));}catch(x){return null;}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(x){}}};
+  function setupOpenRsvp(){
+    state.open=true;
+    var tk=ls.get('zarf_t_'+E);if(!tk){tk='';var c='abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789',r=crypto.getRandomValues(new Uint8Array(16));for(var i=0;i<16;i++)tk+=c[r[i]%c.length];ls.set('zarf_t_'+E,tk);}
+    state.token=tk;
+    var prev=ls.get('zarf_r_'+E)||{};
+    state.guest={allowed:10,status:prev.status||'',attending:prev.count||0};
+    $('openName').hidden=false;$('openName').value=prev.name||'';
+    setupRsvp(state.guest);$('ofAllowed').hidden=true;
+    if(!prev.count)state.count=1;drawCount();
+  }
   function drawCount(){var a=state.guest.allowed||1;$('count').textContent=state.count;$('minus').disabled=state.count<=1;$('plus').disabled=state.count>=a;}
   $('minus').addEventListener('click',function(){if(state.count>1){state.count--;drawCount();}});
   $('plus').addEventListener('click',function(){if(state.count<(state.guest.allowed||1)){state.count++;drawCount();}});
@@ -228,11 +258,17 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   }
   $('change').addEventListener('click',function(){$('answered').hidden=true;$('ask').hidden=false;});
   function send(status){
+    var name='';
+    if(state.open){name=$('openName').value.trim();if(!name){$('openName').focus();$('openName').style.borderColor='#FF9C8A';return;}$('openName').style.borderColor='';}
     var btns=[$('yes'),$('no')];btns.forEach(function(b){b.disabled=true;b.style.opacity=.6;});$('rsvpErr').hidden=true;
-    post({a:'rsvp',e:E,g:G,status:status,count:state.count}).then(function(d){
-      if(!d||!d.ok)throw 0;state.guest.status=d.status;state.guest.attending=d.attending;showAnswered(d.status,d.attending);
+    var req=state.open?post({a:'openRsvp',e:E,t:state.token,name:name,status:status,count:state.count}):post({a:'rsvp',e:E,g:G,status:status,count:state.count});
+    req.then(function(d){
+      if(!d||!d.ok)throw 0;state.guest.status=d.status;state.guest.attending=d.attending;
+      if(state.open)ls.set('zarf_r_'+E,{name:name,status:d.status,count:d.attending});
+      showAnswered(d.status,d.attending);
     }).catch(function(){$('rsvpErr').hidden=false;}).then(function(){btns.forEach(function(b){b.disabled=false;b.style.opacity=1;});});
   }
+  $('openName').addEventListener('input',function(){this.style.borderColor='';});
   $('yes').addEventListener('click',function(){send('yes');});
   $('no').addEventListener('click',function(){send('no');});
 })();

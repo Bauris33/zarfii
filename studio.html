@@ -90,16 +90,22 @@ select{background:#11131B;color:#F3F1EC;border:1px solid #33374A;border-radius:1
         </div>
         <label><span id="lTitle">نوع المناسبة</span><small id="hTitle">يظهر لصاحب المناسبة في لوحته وفي رسالة الواتساب، مثل: حفل زفاف، عقد قران، تخرج نورة</small><input name="title" required maxlength="120"></label>
         <div data-for="occasion" style="display:contents">
+        <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:15px;font-weight:700">الباقة</span>
+          <div class="seg" role="radiogroup" aria-label="الباقة">
+            <label><input type="radio" name="plan" value="basic"><span>الأساسية</span></label>
+            <label><input type="radio" name="plan" value="featured" checked><span>المميزة</span></label>
+            <label><input type="radio" name="plan" value="vip"><span>الفاخرة</span></label>
+          </div>
+          <small class="muted" id="hPlan" style="font-size:13px"></small>
+        </div>
         <label>سطر الدعوة<small>مثل: يتشرف آل العتيبي بدعوتكم</small><input name="family_line" maxlength="160"></label>
         <label>الأسماء<small>تظهر كبيرة في وسط البطاقة، مثل: خالد وسارة</small><input name="names" maxlength="120"></label>
+        <label>يوم الحفل<small>لا يظهر للضيوف، تُحسب منه مدة الصلاحية</small><input name="event_day" type="date" dir="ltr"></label>
         </div>
         <div data-for="business" style="display:contents">
         <label>اسم المحل<small>مثل: مقهى البُن الذهبي</small><input name="shop" maxlength="120"></label>
         <label>العرض<small>يظهر كبيراً في وسط البطاقة، مثل: خصم 30% على كل المشروبات</small><input name="offer" maxlength="140"></label>
-        <div class="two">
-          <label>ينتهي العرض في<small>للعداد التنازلي، اختياري</small><input name="ends_local" type="datetime-local" dir="ltr"></label>
-          <label>التوقيت<small>توقيت بلد المحل</small><select name="tz"><option value="+03:00">السعودية، الكويت، قطر، البحرين</option><option value="+04:00">الإمارات، عُمان</option><option value="+02:00">ليبيا، مصر</option><option value="+01:00">الجزائر، المغرب، تونس</option><option value="+00:00">موريتانيا</option></select></label>
-        </div>
+        <label>ينتهي العرض في<small>للعداد التنازلي، وتُحسب منه مدة الصلاحية</small><input name="ends_local" type="datetime-local" dir="ltr"></label>
         <label>رقم واتساب المحل<small>بالصيغة الدولية بلا + ولا أصفار في البداية، مثل: 966501234567</small><input name="wa_number" dir="ltr" inputmode="tel" maxlength="20"></label>
         </div>
         <div class="two">
@@ -110,6 +116,10 @@ select{background:#11131B;color:#F3F1EC;border:1px solid #33374A;border-radius:1
         <div class="two">
           <label>ملف الصوت<small>ارفعه إلى مجلد audio في المستودع واكتب اسمه، مثل: khalid-sara.mp3</small><input name="audio_url" dir="ltr" placeholder="khalid-sara.mp3"></label>
           <label>وصف الصوت<small>مثل: زفّة العرسان</small><input name="audio_label" maxlength="60"></label>
+        </div>
+        <div class="two">
+          <label>تنتهي صلاحية الروابط في<small id="hExp">تُحسب تلقائياً: يومان بعد الحفل. عدّلها للتمديد</small><input name="expires_local" type="datetime-local" dir="ltr"></label>
+          <label>التوقيت<small>توقيت بلد المناسبة أو المحل</small><select name="tz"><option value="+03:00">السعودية، الكويت، قطر، البحرين</option><option value="+04:00">الإمارات، عُمان</option><option value="+02:00">ليبيا، مصر</option><option value="+01:00">الجزائر، المغرب، تونس</option><option value="+00:00">موريتانيا</option></select></label>
         </div>
         <label>رسالة إضافية<small>اختيارية، مثل: نرجو عدم اصطحاب الأطفال</small><textarea name="message" rows="3" maxlength="500"></textarea></label>
         <div class="row"><button class="btn gold" id="saveBtn" type="submit">حفظ الدعوة</button><span id="saveInfo" class="muted" style="font-size:14px"></span></div>
@@ -154,15 +164,28 @@ select{background:#11131B;color:#F3F1EC;border:1px solid #33374A;border-radius:1
   var FIELDS=['title','family_line','names','date_text','venue','map_url','audio_url','audio_label','message','shop','offer','wa_number'];
   var F=function(n){return $('form').elements[n];};
   function type(){return $('form').querySelector('input[name=type]:checked').value;}
+  function plan(){return $('form').querySelector('input[name=plan]:checked').value;}
+  function setPlan(p){$('form').querySelector('input[name=plan][value='+p+']').checked=true;planHint();}
+  var PLAN_HINT={basic:'رابط واحد للجميع، دون تأكيد حضور. صاحب المناسبة يرى عدد من فتح الدعوة.',featured:'رابط واحد للجميع، والضيف يكتب اسمه ويؤكد حضوره. صاحب المناسبة يرى الردود فقط.',vip:'دعوة باسم كل ضيف أو عائلة. صاحب المناسبة يضيف ضيوفه ويرسل ويتابع من لوحته.'};
+  var PLAN_NAME={basic:'الأساسية',featured:'المميزة',vip:'الفاخرة'};
+  function planHint(){$('hPlan').textContent=PLAN_HINT[plan()];}
   function setType(t){$('form').querySelector('input[name=type][value='+t+']').checked=true;applyType();}
   function applyType(){var t=type();document.querySelectorAll('[data-for]').forEach(function(el){el.hidden=el.getAttribute('data-for')!==t;});
     var biz=t==='business';$('lTitle').textContent=biz?'اسم الحملة':'نوع المناسبة';
     $('hTitle').textContent=biz?'لك ولصاحب المحل فقط، مثل: عرض الافتتاح، عروض رمضان':'يظهر لصاحب المناسبة في لوحته وفي رسالة الواتساب، مثل: حفل زفاف، عقد قران، تخرج نورة';
+    $('hExp').textContent=biz?'تُحسب تلقائياً: 14 يوماً بعد نهاية العرض. عدّلها للتمديد':'تُحسب تلقائياً: يومان بعد الحفل. عدّلها للتمديد';autoExp();
     $('lVenue').textContent=biz?'العنوان':'المكان';$('hVenue').textContent=biz?'مثل: حي النرجس، الرياض':'مثل: قاعة الياسمين، الرياض';preview();}
-  function endsToInputs(v){var m=/^(\d{4}-\d\d-\d\dT\d\d:\d\d)(?::\d\d)?([+-]\d\d:\d\d)$/.exec(v||'');
-    if(m){F('ends_local').value=m[1];F('tz').value=m[2];return;}var t=Date.parse(v||'');
-    if(t){F('tz').value='+03:00';F('ends_local').value=new Date(t+3*3600e3).toISOString().slice(0,16);}else{F('ends_local').value='';}}
-  function endsFromInputs(){var v=F('ends_local').value;return v?v+':00'+F('tz').value:'';}
+  function toInputs(v,name){var m=/^(\d{4}-\d\d-\d\dT\d\d:\d\d)(?::\d\d)?([+-]\d\d:\d\d)$/.exec(v||'');
+    if(m){F(name).value=m[1];F('tz').value=m[2];return;}var t=Date.parse(v||'');
+    if(t){F(name).value=new Date(t+tzMin()*60e3).toISOString().slice(0,16);}else{F(name).value='';}}
+  function tzMin(){var m=/([+-])(\d\d):(\d\d)/.exec(F('tz').value);return m?(m[1]==='-'?-1:1)*(m[2]*60+ +m[3]):180;}
+  function fromInputs(name){var v=F(name).value;return v?v+':00'+F('tz').value:'';}
+  var expManual=false;
+  function addDays(local,days,hhmm){var d=new Date(local.slice(0,10)+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+days);return d.toISOString().slice(0,10)+'T'+(hhmm||local.slice(11,16));}
+  function autoExp(){if(expManual)return;var v='';
+    if(type()==='business'){var e=F('ends_local').value;if(e)v=addDays(e,14);}
+    else{var d=F('event_day').value;if(d)v=addDays(d+'T00:00',2,'23:59');}
+    if(v)F('expires_local').value=v;}
 
   function get(p){var u=new URL(API);Object.keys(p).forEach(function(k){u.searchParams.set(k,p[k]);});return fetch(u.toString()).then(function(r){return r.json();});}
   function post(b){return fetch(API,{method:'POST',body:JSON.stringify(b)}).then(function(r){return r.json();});}
@@ -193,7 +216,9 @@ select{background:#11131B;color:#F3F1EC;border:1px solid #33374A;border-radius:1
       var t=document.createElement('div');t.className='t';
       var biz=e.type==='business',head=biz?e.shop:e.names;
       var b=document.createElement('b');b.textContent=(biz?'🛍 ':'💌 ')+(head||'')+(head&&e.title?' · ':'')+(e.title||'');t.appendChild(b);
-      var s=document.createElement('span');s.textContent=(biz?[e.offer,(e.opens||0)+' فتحوا العرض']:[e.date_text,e.venue,e.guests+' مدعو']).filter(Boolean).join(' · ');t.appendChild(s);
+      var exp=Date.parse(e.expires_at||'');var expTxt=e.expired?'⛔ منتهية':(exp?'تنتهي '+new Date(exp).toLocaleDateString('ar-SA-u-nu-latn',{day:'numeric',month:'long'}):'');
+      var pl=PLAN_NAME[e.plan||'vip'];var cnt=(e.plan==='featured')?e.guests+' رد':(e.plan==='basic'?(e.opens||0)+' فتحوا':e.guests+' مدعو');
+      var s=document.createElement('span');s.textContent=(biz?[e.offer,(e.opens||0)+' فتحوا العرض',expTxt]:[pl,e.date_text,cnt,expTxt]).filter(Boolean).join(' · ');t.appendChild(s);
       el.appendChild(t);
       var r=document.createElement('div');r.className='row';
       function btn(label,cls,fn){var x=document.createElement('button');x.type='button';x.className='btn small '+cls;x.textContent=label;x.onclick=fn;r.appendChild(x);}
@@ -208,7 +233,8 @@ select{background:#11131B;color:#F3F1EC;border:1px solid #33374A;border-radius:1
     editing=e||null;
     $('formTitle').textContent=e?'تعديل الدعوة':'دعوة جديدة';
     FIELDS.forEach(function(f){F(f).value=e?(e[f]||''):'';});
-    endsToInputs(e?e.ends_at:'');setType(e&&e.type==='business'?'business':'occasion');
+    toInputs(e?e.ends_at:'','ends_local');toInputs(e?e.expires_at:'','expires_local');F('event_day').value=e?(e.event_day||''):'';expManual=false;
+    setType(e&&e.type==='business'?'business':'occasion');setPlan(e?(e.plan||'vip'):'featured');
     $('done').hidden=true;$('saveInfo').textContent='';
     if(e)showDone(e);
     $('listView').hidden=true;$('formView').hidden=false;preview();window.scrollTo(0,0);
@@ -217,8 +243,8 @@ select{background:#11131B;color:#F3F1EC;border:1px solid #33374A;border-radius:1
     var p=panelLink(e);$('panelLink').textContent=p;$('openPanel').href=p;$('openPreview').href=previewLink(e.id);
     $('copyPanel').onclick=function(){copy(p);};$('done').hidden=false;
   }
-  function vals(){var o={};FIELDS.forEach(function(f){o[f]=F(f).value.trim();});o.type=type();o.ends_at=endsFromInputs();o.wa_number=o.wa_number.replace(/\D/g,'');
-    if(o.type==='business'){o.family_line='';o.names='';o.date_text='';}else{o.shop='';o.offer='';o.ends_at='';o.wa_number='';}return o;}
+  function vals(){var o={};FIELDS.forEach(function(f){o[f]=F(f).value.trim();});o.type=type();o.plan=o.type==='business'?'':plan();o.ends_at=fromInputs('ends_local');o.expires_at=fromInputs('expires_local');o.event_day=F('event_day').value;o.wa_number=o.wa_number.replace(/\D/g,'');
+    if(o.type==='business'){o.family_line='';o.names='';o.date_text='';o.event_day='';}else{o.shop='';o.offer='';o.ends_at='';o.wa_number='';}return o;}
   function preview(){
     var v=vals();
     var biz=v.type==='business',line=biz?v.shop:v.family_line;
@@ -232,10 +258,14 @@ select{background:#11131B;color:#F3F1EC;border:1px solid #33374A;border-radius:1
   }
   $('form').addEventListener('input',preview);
   $('form').querySelectorAll('input[name=type]').forEach(function(r){r.addEventListener('change',applyType);});
+  $('form').querySelectorAll('input[name=plan]').forEach(function(r){r.addEventListener('change',planHint);});
+  F('event_day').addEventListener('change',autoExp);F('ends_local').addEventListener('change',autoExp);
+  F('expires_local').addEventListener('input',function(){expManual=true;});
   $('form').addEventListener('submit',function(ev){
     ev.preventDefault();
     var v=vals();
     if(v.map_url&&!/^https:\/\//.test(v.map_url)){$('saveInfo').textContent='رابط الخريطة يجب أن يبدأ بـ https://';return;}
+    if(!v.expires_at&&!confirm('لم تحدد تاريخ انتهاء الصلاحية، فستبقى الروابط تعمل دائماً. هل تريد الحفظ هكذا؟'))return;
     $('saveBtn').disabled=true;$('saveInfo').textContent='جارٍ الحفظ…';
     var req=editing?post({a:'updateEvent',m:M,e:editing.id,fields:v}):post({a:'createEvent',m:M,fields:v});
     req.then(function(d){

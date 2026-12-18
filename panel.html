@@ -84,6 +84,11 @@ body{padding-top:env(safe-area-inset-top)}
 
   <p id="loading" class="muted">جارٍ التحميل…</p>
   <p id="fail" class="err" hidden>تعذّر فتح اللوحة. تأكد من الرابط كاملاً، أو تواصل مع ظرف.</p>
+  <div id="expiredBox" class="box" hidden>
+    <h2 id="expTitle">انتهت صلاحية هذه اللوحة</h2>
+    <p class="note">انتهت المدة المحددة للدعوة ولوحتها. إن احتجت تمديدها، راسلنا.</p>
+    <div class="row"><a class="btn wa" id="extendBtn" target="_blank" rel="noopener">طلب تمديد عبر واتساب</a></div>
+  </div>
 
   <div id="app" hidden style="display:flex;flex-direction:column;gap:20px">
     <div>
@@ -117,6 +122,40 @@ body{padding-top:env(safe-area-inset-top)}
           <a class="btn ghost small" id="bOpen" target="_blank" rel="noopener">معاينة العرض</a>
           <button class="btn ghost small" id="bRefresh" type="button">تحديث الأرقام</button>
         </div>
+      </div>
+    </div>
+
+    <div id="repView" hidden style="display:flex;flex-direction:column;gap:20px">
+      <div class="stats">
+        <div class="stat"><b id="rOpens">0</b><span>فتحوا الدعوة</span></div>
+        <div class="stat yes" data-rsvp><b id="rPeople">0</b><span>شخصاً سيحضرون</span></div>
+        <div class="stat no" data-rsvp><b id="rNo">0</b><span>اعتذروا</span></div>
+        <div class="stat wait" data-rsvp><b id="rCount">0</b><span>ردود</span></div>
+      </div>
+      <div class="box">
+        <h2>رابط دعوتك</h2>
+        <p class="note" id="rNote">أرسل هذا الرابط لكل ضيوفك. من يفتحه يكتب اسمه ويؤكد حضوره، فيظهر هنا.</p>
+        <code id="rLink" style="direction:ltr;text-align:left;display:block;background:#11131B;border-radius:10px;padding:10px;font-size:14px;overflow-wrap:anywhere;color:#C9C5D6"></code>
+        <div class="row">
+          <button class="btn gold small" id="rCopy" type="button">نسخ الرابط</button>
+          <a class="btn wa small" id="rShare" target="_blank" rel="noopener">مشاركة عبر واتساب</a>
+          <a class="btn ghost small" id="rOpen" target="_blank" rel="noopener">معاينة الدعوة</a>
+        </div>
+      </div>
+      <div class="box" data-rsvp>
+        <div class="row" style="justify-content:space-between">
+          <h2>الردود</h2>
+          <div class="row">
+            <button class="btn ghost small" id="rRefresh" type="button">تحديث</button>
+            <button class="btn ghost small" id="rCsv" type="button">تنزيل القائمة</button>
+          </div>
+        </div>
+        <div class="tabs" role="group" aria-label="تصفية">
+          <button class="tab" data-rf="all" aria-pressed="true">الكل</button>
+          <button class="tab" data-rf="yes" aria-pressed="false">سيحضرون</button>
+          <button class="tab" data-rf="no" aria-pressed="false">اعتذروا</button>
+        </div>
+        <div class="list" id="rList"></div>
       </div>
     </div>
 
@@ -191,6 +230,7 @@ body{padding-top:env(safe-area-inset-top)}
 
   function load(){
     return get({a:'panel',e:E,k:K}).then(function(d){
+      if(d&&d.error==='expired'){showExpired(d.event||{});return;}
       if(!d||!d.ok){fail();return;}
       data=d;$('loading').hidden=true;$('app').hidden=false;
       $('title').textContent=d.event.title||d.event.names||'مناسبتك';
@@ -198,6 +238,7 @@ body{padding-top:env(safe-area-inset-top)}
       document.title=($('title').textContent)+' · لوحة ظرف';
       setupInstall();
       if(d.event.type==='business'){drawBiz(d);return;}
+      if(d.event.plan==='featured'||d.event.plan==='basic'){drawReport(d);return;}
       draw();
     }).catch(fail);
   }
@@ -216,6 +257,49 @@ body{padding-top:env(safe-area-inset-top)}
   }
   $('installBtn').onclick=function(){if(!deferred)return;deferred.prompt();deferred.userChoice.then(function(){deferred=null;$('install').hidden=true;});};
   $('installClose').onclick=function(){$('install').hidden=true;store.set('zarf_install_hide_'+E,'1');};
+
+  function showExpired(ev){
+    $('loading').hidden=true;$('app').hidden=true;$('expiredBox').hidden=false;
+    var name=ev.type==='business'?(ev.shop||ev.title):(ev.names||ev.title);
+    if(name)$('expTitle').textContent='انتهت صلاحية لوحة '+name;
+    $('extendBtn').href='https://wa.me/12167701496?text='+encodeURIComponent('مرحباً، أريد تمديد لوحة ظرف'+(name?' ('+name+')':'')+' · رقم الدعوة: '+E);
+  }
+
+  var rFilter='all';
+  function drawReport(d){
+    $('occView').hidden=true;$('repView').hidden=false;
+    var rsvp=d.event.plan==='featured';
+    document.querySelectorAll('#repView [data-rsvp]').forEach(function(el){el.hidden=!rsvp;});
+    if(!rsvp)$('rNote').textContent='أرسل هذا الرابط لكل ضيوفك عبر واتساب أو الحالة.';
+    var gs=d.guests||[],yes=gs.filter(function(g){return g.status==='yes';});
+    $('rOpens').textContent=(d.stats&&d.stats.opens)||0;
+    $('rPeople').textContent=yes.reduce(function(s,g){return s+(g.attending||0);},0);
+    $('rNo').textContent=gs.filter(function(g){return g.status==='no';}).length;
+    $('rCount').textContent=gs.filter(function(g){return g.status;}).length;
+    var u=base+'i.html?e='+encodeURIComponent(E);
+    $('rLink').textContent=u;$('rOpen').href=u+'&preview=1';
+    $('rShare').href='https://wa.me/?text='+encodeURIComponent('يسعدنا دعوتكم لحضور '+(d.event.title||'مناسبتنا')+' 🤍\nافتحوا الدعوة من هنا:\n'+u);
+    $('rCopy').onclick=function(){copy(u);};
+    $('rRefresh').onclick=function(){load().then(function(){toast('حُدّثت');});};
+    $('rCsv').onclick=function(){
+      var rows=[['الاسم','الحالة','عدد الحضور','وقت الرد']].concat(gs.filter(function(g){return g.status;}).map(function(g){return [g.name,g.status==='yes'?'سيحضر':'اعتذر',g.attending||0,(g.responded_at||'').replace('T',' ').slice(0,16)];}));
+      var csv='\ufeff'+rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(',');}).join('\n');
+      var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='ردود.csv';a.click();
+    };
+    document.querySelectorAll('[data-rf]').forEach(function(t){t.onclick=function(){rFilter=t.dataset.rf;document.querySelectorAll('[data-rf]').forEach(function(x){x.setAttribute('aria-pressed',String(x===t));});drawReport(data);};});
+    var list=$('rList');list.innerHTML='';
+    var shown=gs.filter(function(g){return g.status&&(rFilter==='all'||g.status===rFilter);}).sort(function(a,b){return (b.responded_at||'').localeCompare(a.responded_at||'');});
+    if(!shown.length){list.innerHTML='<p class="empty">'+(gs.length?'لا نتائج.':'لم يصل أي رد بعد. أرسل الرابط لضيوفك.')+'</p>';return;}
+    shown.forEach(function(g){
+      var el=document.createElement('div');el.className='g';
+      var who=document.createElement('div');who.className='who';
+      var nm=document.createElement('span');nm.className='name';nm.textContent=g.name;who.appendChild(nm);
+      var b=document.createElement('span');b.className='badge '+(g.status==='yes'?'yes':'no');b.textContent=g.status==='yes'?'سيحضر · '+people(g.attending||1):'اعتذر';who.appendChild(b);
+      el.appendChild(who);
+      var t=Date.parse(g.responded_at||'');if(t){var tm=document.createElement('span');tm.className='muted';tm.style.fontSize='13px';tm.textContent=new Date(t).toLocaleString('ar-SA-u-nu-latn',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});el.appendChild(tm);}
+      list.appendChild(el);
+    });
+  }
 
   function drawBiz(d){
     $('occView').hidden=true;$('bizView').hidden=false;$('who').textContent='لوحة صاحب المحل · لا تشاركها';
@@ -293,7 +377,7 @@ body{padding-top:env(safe-area-inset-top)}
   function setStatus(g,s){
     var count=g.allowed;
     if(s==='yes'&&g.allowed>1){var n=prompt('كم شخصاً سيحضر من "'+g.name+'"؟ (حتى '+g.allowed+')',String(g.attending||g.allowed));if(n===null)return;count=Math.max(1,Math.min(g.allowed,parseInt(n,10)||1));}
-    post({a:'setStatus',e:E,k:K,g:g.id,status:s,count:count}).then(function(d){if(!d.ok)throw 0;toast('حُفظ');return load();}).catch(function(){toast('لم يُحفظ، حاول مجدداً');});
+    post({a:'setStatus',e:E,k:K,g:g.id,status:s,count:count}).then(function(d){if(d.error==='expired'){load();return;}if(!d.ok)throw 0;toast('حُفظ');return load();}).catch(function(){toast('لم يُحفظ، حاول مجدداً');});
   }
   function del(g){post({a:'deleteGuest',e:E,k:K,g:g.id}).then(function(d){if(!d.ok)throw 0;toast('حُذف');return load();}).catch(function(){toast('لم يُحذف، حاول مجدداً');});}
 
