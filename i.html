@@ -79,6 +79,7 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
 .foot{margin-top:28px;font-size:13px;color:#6F6A86;text-decoration:none}
 .foot b{color:#B9B3D0}
 .loading{font-size:16px;color:#B9B3D0}
+.calx{font-size:15px;padding:11px 20px;margin-top:6px;text-decoration:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <link rel="stylesheet" href="themes.css">
@@ -152,6 +153,7 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
         <p class="err" id="rsvpErr" hidden style="margin:0">لم يُحفظ ردك. تحقق من الاتصال وحاول مرة أخرى.</p>
       </div>
     </div>
+    <a id="cal" class="btn ghost calx" hidden>📅 احفظ الموعد في تقويمك</a>
   </div>
 
   <a class="foot" href="https://zarfii.com" target="_blank" rel="noopener">صُنعت بـ<b>ظرف</b> · zarfii.com</a>
@@ -193,6 +195,29 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
     $('expTitle').textContent=biz?'انتهى هذا العرض':'انتهت هذه المناسبة 🤍';
     $('expSub').textContent=biz?(ev.shop?'شكراً لاهتمامك بعروض '+ev.shop:''):(ev.names?'شكراً لكل من شاركنا فرحة '+ev.names:'');
   }
+  function setupCal(ev){
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(ev.event_day||''))return;
+    var off=(/([+-]\d\d:\d\d)$/.exec(ev.expires_at||'')||[0,'+03:00'])[1];
+    var title=ev.title||(ev.names?'حفل '+ev.names:'مناسبة'),loc=ev.venue||'',link=location.href.replace(/[?&]preview=1/,'');
+    var details=[ev.family_line,ev.names,ev.date_text,'الدعوة: '+link].filter(Boolean).join('\n');
+    var d=ev.event_day.replace(/-/g,''),start,end,allDay=!/^\d{2}:\d{2}$/.test(ev.event_time||'');
+    function z(t){return new Date(t).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');}
+    if(allDay){var n=new Date(ev.event_day+'T00:00:00Z');n.setUTCDate(n.getUTCDate()+1);start=d;end=n.toISOString().slice(0,10).replace(/-/g,'');}
+    else{var t0=Date.parse(ev.event_day+'T'+ev.event_time+':00'+off);start=z(t0);end=z(t0+4*3600e3);}
+    var ios=/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)&&!/Android/.test(navigator.userAgent);
+    var a=$('cal');
+    if(ios){
+      function esc(s){return String(s).replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/([,;])/g,'\\$1');}
+      var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//zarfii//ar','BEGIN:VEVENT','UID:'+(ev.id||'z')+'@zarfii.com','DTSTAMP:'+z(Date.now()),
+        allDay?'DTSTART;VALUE=DATE:'+start:'DTSTART:'+start,allDay?'DTEND;VALUE=DATE:'+end:'DTEND:'+end,
+        'SUMMARY:'+esc(title),loc?'LOCATION:'+esc(loc):'','DESCRIPTION:'+esc(details),'URL:'+link,'END:VEVENT','END:VCALENDAR'].filter(Boolean).join('\r\n');
+      a.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);
+    }else{
+      a.href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title)+'&dates='+start+'/'+end+'&details='+encodeURIComponent(details)+(loc?'&location='+encodeURIComponent(loc):'');
+      a.target='_blank';a.rel='noopener';
+    }
+    a.hidden=false;
+  }
   function render(ev,guest){
     setTheme(ev.theme);
     $('loading').hidden=true;$('closed').hidden=false;
@@ -208,6 +233,7 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
     if(ev.message){$('message').textContent=ev.message;$('message').hidden=false;}
     if(ev.title){document.title=ev.title+' · ظرف';}
     if(/^https:\/\//.test(ev.map_url||'')){$('map').href=ev.map_url;$('map').hidden=false;}
+    if(!biz)setupCal(ev);
     var au=ev.audio_url||'';if(/^[\w.-]+\.(mp3|m4a|wav|ogg)$/i.test(au))au='audio/'+au;if(/^https:\/\//.test(au)||/^audio\//.test(au)){$('audio').src=au;$('player').hidden=false;if(ev.audio_label)$('audioLabel').textContent=' · '+ev.audio_label;}
     if(guest){setupRsvp(guest);}
     else if(!biz&&ev.plan==='featured'){setupOpenRsvp();}

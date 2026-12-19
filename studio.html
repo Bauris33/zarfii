@@ -131,7 +131,10 @@ select{background:#11131B;color:#F3F1EC;border:1px solid #33374A;border-radius:1
         </div>
         <label>سطر الدعوة<small>مثل: يتشرف آل العتيبي بدعوتكم</small><input name="family_line" maxlength="160"></label>
         <label>الأسماء<small>تظهر كبيرة في وسط البطاقة، مثل: خالد وسارة</small><input name="names" maxlength="120"></label>
-        <label>يوم الحفل<small>لا يظهر للضيوف، تُحسب منه مدة الصلاحية</small><input name="event_day" type="date" dir="ltr"></label>
+        <div class="two">
+        <label>يوم الحفل<small>تُحسب منه مدة الصلاحية، ويُضاف لتقويم الضيوف عبر زر «احفظ الموعد»</small><input name="event_day" type="date" dir="ltr"></label>
+        <label>ساعة البدء<small>اختيارية، للتقويم فقط</small><input name="event_time" type="time" dir="ltr"></label>
+        </div>
         </div>
         <div data-for="business" style="display:contents">
         <label>اسم المحل<small>مثل: مقهى البُن الذهبي</small><input name="shop" maxlength="120"></label>
@@ -294,7 +297,7 @@ select{background:#11131B;color:#F3F1EC;border:1px solid #33374A;border-radius:1
     editing=e||null;
     $('formTitle').textContent=e?'تعديل الدعوة':'دعوة جديدة';
     FIELDS.forEach(function(f){F(f).value=e?(e[f]||''):'';});
-    toInputs(e?e.ends_at:'','ends_local');toInputs(e?e.expires_at:'','expires_local');F('event_day').value=e?(e.event_day||''):'';expManual=false;
+    toInputs(e?e.ends_at:'','ends_local');toInputs(e?e.expires_at:'','expires_local');F('event_day').value=e?(e.event_day||''):'';F('event_time').value=e?(e.event_time||''):'';expManual=false;
     setType(e&&e.type==='business'?'business':'occasion');setPlan(e?(e.plan||'vip'):'featured');$('form').querySelector('input[name=seal][value='+(e&&e.seal==='rings'?'rings':'wave')+']').checked=true;$('form').querySelector('input[name=theme][value="'+(e&&['rose','white','emerald'].indexOf(e.theme)>-1?e.theme:'')+'"]').checked=true;
     $('done').hidden=true;$('saveInfo').textContent='';
     if(e)showDone(e);
@@ -304,8 +307,8 @@ select{background:#11131B;color:#F3F1EC;border:1px solid #33374A;border-radius:1
     var p=panelLink(e);$('panelLink').textContent=p;$('openPanel').href=p;$('openPreview').href=previewLink(e.id);
     $('copyPanel').onclick=function(){copy(p);};$('done').hidden=false;
   }
-  function vals(){var o={};FIELDS.forEach(function(f){o[f]=F(f).value.trim();});o.type=type();o.plan=o.type==='business'?'':plan();o.seal=o.type==='business'?'':($('form').querySelector('input[name=seal]:checked').value==='rings'?'rings':'');o.theme=($('form').querySelector('input[name=theme]:checked')||{}).value||'';o.ends_at=fromInputs('ends_local');o.expires_at=fromInputs('expires_local');o.event_day=F('event_day').value;o.wa_number=o.wa_number.replace(/\D/g,'');
-    if(o.type==='business'){o.family_line='';o.names='';o.date_text='';o.event_day='';}else{o.shop='';o.offer='';o.ends_at='';o.wa_number='';}return o;}
+  function vals(){var o={};FIELDS.forEach(function(f){o[f]=F(f).value.trim();});o.type=type();o.plan=o.type==='business'?'':plan();o.seal=o.type==='business'?'':($('form').querySelector('input[name=seal]:checked').value==='rings'?'rings':'');o.theme=($('form').querySelector('input[name=theme]:checked')||{}).value||'';o.ends_at=fromInputs('ends_local');o.expires_at=fromInputs('expires_local');o.event_day=F('event_day').value;o.event_time=F('event_time').value;o.wa_number=o.wa_number.replace(/\D/g,'');
+    if(o.type==='business'){o.family_line='';o.names='';o.date_text='';o.event_day='';o.event_time='';}else{o.shop='';o.offer='';o.ends_at='';o.wa_number='';}return o;}
   function preview(){
     var v=vals();
     if(v.theme)$('prevBox').setAttribute('data-theme',v.theme);else $('prevBox').removeAttribute('data-theme');
