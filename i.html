@@ -82,8 +82,6 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <link rel="stylesheet" href="themes.css">
-<link rel="stylesheet" href="open-anim.css">
-<script src="open-anim.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -233,9 +231,7 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
 
   /* الظرف */
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  $('openEnv').addEventListener('click',function(){track('InviteOpen');if(!$('player').hidden&&!reduce)play();
-    var c=document.querySelector('#opened .card'),cs=getComputedStyle(c),n=$('names'),ns=getComputedStyle(n);
-    (window.zarfOpenAnim||function(e,o,d){d();})($('openEnv'),{bg:cs.backgroundImage!=='none'?cs.backgroundImage:cs.backgroundColor,text:n.textContent,color:ns.color,font:ns.fontFamily},function(){$('closed').hidden=true;$('opened').hidden=false;});});
+  $('openEnv').addEventListener('click',function(){track('InviteOpen');$('closed').hidden=true;$('opened').hidden=false;if(!$('player').hidden&&!reduce)play();});
   $('closeEnv').addEventListener('click',function(){stop();$('opened').hidden=true;$('closed').hidden=false;});
 
   /* المشغّل */
