@@ -13,10 +13,31 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&amp;family=Amiri:wght@700&amp;family=Aref+Ruqaa:wght@700&amp;display=swap" rel="stylesheet">
 <style>
 [hidden]{display:none!important}
 #env-open:not([hidden]){display:flex}
+/* حركة فتح الظرف: الختم يختفي، الغطاء ينقلب للأعلى، والبطاقة تخرج من الظرف */
+.zopen{overflow:visible!important;isolation:isolate!important;perspective:900px!important;pointer-events:none!important}
+.zopen>*{z-index:2}
+.zopen>.z-letter{z-index:0}
+.zopen>.z-pocket{position:absolute;inset:0;border-radius:inherit;background:inherit;z-index:1}
+.zopen>.edge{opacity:0}
+.zopen>.flap{transform-origin:50% 0;animation:zFlap .55s .1s ease-in forwards}
+@keyframes zFlap{0%{z-index:3}49%{z-index:3}50%{z-index:-1}100%{z-index:-1;transform:rotateX(180deg);filter:brightness(1.45) saturate(.9)}}
+.zopen>.seal,.zopen>.sdeco{animation:zSeal .3s ease-in forwards}
+@keyframes zSeal{to{opacity:0;transform:translate(-50%,-50%) scale(.5)}}
+.z-letter{position:absolute;left:9%;right:9%;top:8%;height:78%;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.28);display:flex;align-items:flex-start;justify-content:center;padding:9% 8px 0;box-sizing:border-box;font-size:20px;font-weight:800;line-height:1.3;text-align:center;overflow:hidden;animation:zLetter .65s .5s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes zLetter{to{transform:translateY(-58%)}}
+@media (prefers-reduced-motion:reduce){.zopen>*{animation:none!important}}
+
+#demo{--tEnv:linear-gradient(180deg, #342D5C 0%, #262142 100%);--tEnvBorder:rgba(255,255,255,0.10);--tShadow:0 30px 60px rgba(0,0,0,0.45);--tFlap:linear-gradient(180deg, #3B3366 0%, #2F2954 100%);--tSeal:radial-gradient(circle at 35% 30%, #FFD27A 0%, #FFB84D 55%, #F09A2A 100%);--tSealGlow:0 0 36px rgba(255,184,77,0.40);--tSealInk:#2A1E08;--tMuted:#B9B3D0;--tToName:#FFFFFF;--tCard:linear-gradient(180deg, #2C2650 0%, #1E1B33 100%);--tCardBorder:rgba(255,255,255,0.10);--tAccent:#FFB84D;--tLine:#3A3550;--tNames:#FFB84D;--tNamesGlow:0 0 24px rgba(255,184,77,0.35);--tMeta:#C9C5D6;--tBarOff:#3E3863;--tPlayGlow:0 0 28px rgba(255,184,77,0.40);--tPlayInk:#2A1E08;--tChip:rgba(255,255,255,0.08);--tText:#F3F1EC;--tFlapH:56%;--tFlapClip:polygon(0 0, 100% 0, 50% 100%);--tFlapEdge:transparent;--tFlapBorder:none;--tEnvDeco:none;--tSealTop:56%;--tSealSize:80px;--tSealRadius:50%;--tSealClip:none;--tSealDeco:none;--tFrame:1px solid rgba(255,184,77,0.28);--tOutline:none;--tCardRadius:22px;--tCardDeco:none;--tNameFont:Tajawal, sans-serif}
+#demo[data-theme="rose"]{--tEnv:linear-gradient(180deg, #F7DCE1 0%, #EEC4CD 100%);--tEnvBorder:rgba(201,103,127,0.25);--tShadow:0 30px 60px rgba(0,0,0,0.35);--tFlap:linear-gradient(180deg, #FBE6EA 0%, #F3D0D8 100%);--tSeal:radial-gradient(circle at 35% 30%, #FFE3D6 0%, #E9A99A 55%, #C97B6B 100%);--tSealGlow:0 0 36px rgba(201,123,107,0.40);--tSealInk:#5A2633;--tMuted:#73434F;--tToName:#5A2633;--tCard:linear-gradient(180deg, #FFFFFF 0%, #FCEEF1 100%);--tCardBorder:rgba(201,103,127,0.22);--tAccent:#A8475F;--tLine:#F0CDD5;--tNames:#A3455E;--tNamesGlow:none;--tMeta:#7A5560;--tBarOff:#F0CDD5;--tPlayGlow:0 0 28px rgba(201,103,127,0.35);--tPlayInk:#FFFFFF;--tChip:rgba(201,103,127,0.10);--tText:#5A2633;--tFlapH:50%;--tFlapClip:ellipse(72% 100% at 50% 0%);--tFlapEdge:transparent;--tFlapBorder:none;--tEnvDeco:none;--tSealTop:50%;--tSealSize:74px;--tSealRadius:50%;--tSealClip:none;--tSealDeco:url(data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cg%20fill%3D%27%23EFB7A8%27%20fill-opacity%3D%27.95%27%3E%3Cellipse%20cx%3D%2750%27%20cy%3D%2724%27%20rx%3D%2711%27%20ry%3D%2720%27%20transform%3D%27rotate%280%2050%2050%29%27%2F%3E%3Cellipse%20cx%3D%2750%27%20cy%3D%2724%27%20rx%3D%2711%27%20ry%3D%2720%27%20transform%3D%27rotate%2845%2050%2050%29%27%2F%3E%3Cellipse%20cx%3D%2750%27%20cy%3D%2724%27%20rx%3D%2711%27%20ry%3D%2720%27%20transform%3D%27rotate%2890%2050%2050%29%27%2F%3E%3Cellipse%20cx%3D%2750%27%20cy%3D%2724%27%20rx%3D%2711%27%20ry%3D%2720%27%20transform%3D%27rotate%28135%2050%2050%29%27%2F%3E%3Cellipse%20cx%3D%2750%27%20cy%3D%2724%27%20rx%3D%2711%27%20ry%3D%2720%27%20transform%3D%27rotate%28180%2050%2050%29%27%2F%3E%3Cellipse%20cx%3D%2750%27%20cy%3D%2724%27%20rx%3D%2711%27%20ry%3D%2720%27%20transform%3D%27rotate%28225%2050%2050%29%27%2F%3E%3Cellipse%20cx%3D%2750%27%20cy%3D%2724%27%20rx%3D%2711%27%20ry%3D%2720%27%20transform%3D%27rotate%28270%2050%2050%29%27%2F%3E%3Cellipse%20cx%3D%2750%27%20cy%3D%2724%27%20rx%3D%2711%27%20ry%3D%2720%27%20transform%3D%27rotate%28315%2050%2050%29%27%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2750%27%20r%3D%2730%27%20fill%3D%27%23F6CFC4%27%2F%3E%3C%2Fsvg%3E) center / contain no-repeat;--tFrame:none;--tOutline:none;--tCardRadius:28px;--tCardDeco:url(data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2080%2080%27%3E%3Cpath%20d%3D%27M6%2058C6%2026%2026%206%2058%206%27%20fill%3D%27none%27%20stroke%3D%27%23D98AA0%27%20stroke-width%3D%271.6%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M13%2031c6-1%209%203%209%208-6%201-9-3-9-8z%27%20fill%3D%27%23E8A9B9%27%2F%3E%3Cpath%20d%3D%27M31%2013c-1%206%203%209%208%209%201-6-3-9-8-9z%27%20fill%3D%27%23E8A9B9%27%2F%3E%3Ccircle%20cx%3D%2758%27%20cy%3D%276%27%20r%3D%273.5%27%20fill%3D%27%23E3A0B2%27%2F%3E%3Ccircle%20cx%3D%276%27%20cy%3D%2758%27%20r%3D%273.5%27%20fill%3D%27%23E3A0B2%27%2F%3E%3Ccircle%20cx%3D%2721%27%20cy%3D%2721%27%20r%3D%276%27%20fill%3D%27%23F2C6D1%27%2F%3E%3Ccircle%20cx%3D%2721%27%20cy%3D%2721%27%20r%3D%272.4%27%20fill%3D%27%23D98AA0%27%2F%3E%3C%2Fsvg%3E) top 8px left 8px / 64px no-repeat, url(data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2080%2080%27%3E%3Cg%20transform%3D%27rotate%28180%2040%2040%29%27%3E%3Cpath%20d%3D%27M6%2058C6%2026%2026%206%2058%206%27%20fill%3D%27none%27%20stroke%3D%27%23D98AA0%27%20stroke-width%3D%271.6%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M13%2031c6-1%209%203%209%208-6%201-9-3-9-8z%27%20fill%3D%27%23E8A9B9%27%2F%3E%3Cpath%20d%3D%27M31%2013c-1%206%203%209%208%209%201-6-3-9-8-9z%27%20fill%3D%27%23E8A9B9%27%2F%3E%3Ccircle%20cx%3D%2758%27%20cy%3D%276%27%20r%3D%273.5%27%20fill%3D%27%23E3A0B2%27%2F%3E%3Ccircle%20cx%3D%276%27%20cy%3D%2758%27%20r%3D%273.5%27%20fill%3D%27%23E3A0B2%27%2F%3E%3Ccircle%20cx%3D%2721%27%20cy%3D%2721%27%20r%3D%276%27%20fill%3D%27%23F2C6D1%27%2F%3E%3Ccircle%20cx%3D%2721%27%20cy%3D%2721%27%20r%3D%272.4%27%20fill%3D%27%23D98AA0%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E) bottom 8px right 8px / 64px no-repeat;--tNameFont:Aref Ruqaa, serif}
+#demo[data-theme="white"]{--tEnv:linear-gradient(180deg, #FFFFFF 0%, #EDF0F4 100%);--tEnvBorder:#DDE1E8;--tShadow:0 30px 60px rgba(0,0,0,0.35);--tFlap:linear-gradient(180deg, #F8F9FB 0%, #E6EAF0 100%);--tSeal:radial-gradient(circle at 35% 30%, #44557A 0%, #22304D 60%, #141D33 100%);--tSealGlow:0 0 30px rgba(34,48,77,0.30);--tSealInk:#EBC06B;--tMuted:#5E6678;--tToName:#1C2333;--tCard:linear-gradient(180deg, #FFFFFF 0%, #F6F7F9 100%);--tCardBorder:#E3E6EC;--tAccent:#22304D;--tLine:#DDE1E8;--tNames:#1C2333;--tNamesGlow:none;--tMeta:#5B6375;--tBarOff:#DDE1E8;--tPlayGlow:0 0 24px rgba(34,48,77,0.25);--tPlayInk:#FFFFFF;--tChip:rgba(34,48,77,0.07);--tText:#1C2333;--tFlapH:34%;--tFlapClip:none;--tFlapEdge:transparent;--tFlapBorder:1px solid #DDE1E8;--tEnvDeco:none;--tSealTop:34%;--tSealSize:60px;--tSealRadius:14px;--tSealClip:none;--tSealDeco:none;--tFrame:none;--tOutline:none;--tCardRadius:16px;--tCardDeco:linear-gradient(#22304D, #22304D) top / 100% 4px no-repeat;--tNameFont:Tajawal, sans-serif}
+#demo[data-theme="emerald"]{--tEnv:linear-gradient(180deg, #1F4A3D 0%, #153529 100%);--tEnvBorder:rgba(235,192,107,0.18);--tShadow:0 30px 60px rgba(0,0,0,0.45);--tFlap:linear-gradient(180deg, #25574A 0%, #1B4034 100%);--tSeal:radial-gradient(circle at 35% 30%, #FFD27A 0%, #FFB84D 55%, #F09A2A 100%);--tSealGlow:0 0 36px rgba(255,184,77,0.40);--tSealInk:#2A1E08;--tMuted:#A9C3B8;--tToName:#FFFFFF;--tCard:linear-gradient(180deg, #1E4438 0%, #11291F 100%);--tCardBorder:rgba(235,192,107,0.18);--tAccent:#E9C46A;--tLine:#2F5E50;--tNames:#E9C46A;--tNamesGlow:0 0 24px rgba(233,196,106,0.30);--tMeta:#C3D6CE;--tBarOff:#2D5E4F;--tPlayGlow:0 0 28px rgba(233,196,106,0.40);--tPlayInk:#2A1E08;--tChip:rgba(255,255,255,0.08);--tText:#F3F1EC;--tFlapH:56%;--tFlapClip:polygon(0 0, 100% 0, 50% 100%);--tFlapEdge:rgba(233,196,106,0.55);--tFlapBorder:none;--tEnvDeco:url(data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2036%2036%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23E9C46A%27%20stroke-opacity%3D%27.16%27%3E%3Crect%20x%3D%2711%27%20y%3D%2711%27%20width%3D%2714%27%20height%3D%2714%27%2F%3E%3Crect%20x%3D%2711%27%20y%3D%2711%27%20width%3D%2714%27%20height%3D%2714%27%20transform%3D%27rotate%2845%2018%2018%29%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E) 0 0 / 36px 36px;--tSealTop:56%;--tSealSize:88px;--tSealRadius:50%;--tSealClip:polygon(50.0% 0.0%, 55.9% 4.9%, 62.9% 1.7%, 67.4% 8.0%, 75.0% 6.7%, 77.7% 13.9%, 85.4% 14.6%, 86.1% 22.3%, 93.3% 25.0%, 92.0% 32.6%, 98.3% 37.1%, 95.1% 44.1%, 100.0% 50.0%, 95.1% 55.9%, 98.3% 62.9%, 92.0% 67.4%, 93.3% 75.0%, 86.1% 77.7%, 85.4% 85.4%, 77.7% 86.1%, 75.0% 93.3%, 67.4% 92.0%, 62.9% 98.3%, 55.9% 95.1%, 50.0% 100.0%, 44.1% 95.1%, 37.1% 98.3%, 32.6% 92.0%, 25.0% 93.3%, 22.3% 86.1%, 14.6% 85.4%, 13.9% 77.7%, 6.7% 75.0%, 8.0% 67.4%, 1.7% 62.9%, 4.9% 55.9%, 0.0% 50.0%, 4.9% 44.1%, 1.7% 37.1%, 8.0% 32.6%, 6.7% 25.0%, 13.9% 22.3%, 14.6% 14.6%, 22.3% 13.9%, 25.0% 6.7%, 32.6% 8.0%, 37.1% 1.7%, 44.1% 4.9%);--tSealDeco:none;--tFrame:1px solid rgba(233,196,106,0.45);--tOutline:1px solid rgba(233,196,106,0.22);--tCardRadius:22px;--tCardDeco:none;--tNameFont:Amiri, serif}
+.th-chip{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:500;color:#F3F1EC;border:1px solid #33374A}
+.th-chip[aria-checked="true"]{font-weight:700;border-color:#EBC06B;background:rgba(235,192,107,0.10)}
+.th-chip:focus-visible{outline:2px solid #EBC06B;outline-offset:2px}
 
 body{margin:0;background:#11131B}
 a{color:#EBC06B}a:hover{color:#F5D58F}
@@ -83,32 +104,37 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
 
 <div id="demo" style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 18px">
 <div id="env-closed" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:18px">
-<button type="button" data-toggle aria-label="افتح الظرف التجريبي" style="all: unset; cursor: pointer; position: relative; width: 100%; max-width: 420px; aspect-ratio: 6 / 5; border-radius: 22px; background: linear-gradient(180deg, #342D5C 0%, #262142 100%); border: 1px solid rgba(255,255,255,0.10); box-shadow: 0 30px 60px rgba(0,0,0,0.45); overflow: hidden">
-<div aria-hidden="true" style="position: absolute; top: 0; left: 0; right: 0; height: 56%; background: linear-gradient(180deg, #3B3366 0%, #2F2954 100%); clip-path: polygon(0 0, 100% 0, 50% 100%)"></div>
-<div aria-hidden="true" style="position: absolute; top: 56%; left: 50%; transform: translate(-50%, -50%); width: 80px; height: 80px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FFD27A 0%, #FFB84D 55%, #F09A2A 100%); box-shadow: 0 0 36px rgba(255,184,77,0.40); color: #2A1E08; display: flex; align-items: center; justify-content: center; gap: 3.0px; font-size: 30px; font-weight: 800"><div style="width: 3.0px; height: 12px; border-radius: 2px; background: #2A1E08"></div><div style="width: 3.0px; height: 22px; border-radius: 2px; background: #2A1E08"></div><div style="width: 3.0px; height: 16px; border-radius: 2px; background: #2A1E08"></div><div style="width: 3.0px; height: 26px; border-radius: 2px; background: #2A1E08"></div><div style="width: 3.0px; height: 14px; border-radius: 2px; background: #2A1E08"></div></div>
-<div style="position: absolute; bottom: 9%; left: 0; right: 0; text-align: center; display: flex; flex-direction: column; gap: 2px">
-<span style="font-size: 14px; color: #B9B3D0">إلى</span>
-<span style="font-size: 24px; font-weight: 800; color: #FFFFFF">ضيفنا العزيز</span>
+<button type="button" data-toggle aria-label="افتح الظرف التجريبي" style="all: unset; cursor: pointer; position: relative; width: 100%; max-width: 420px; aspect-ratio: 6 / 5; border-radius: 22px; background: var(--tEnv); border: 1px solid var(--tEnvBorder); box-shadow: var(--tShadow); overflow: hidden">
+<div class="edge" aria-hidden="true" style="position: absolute; top: 0; left: 0; right: 0; height: calc(var(--tFlapH) + 5px); clip-path: var(--tFlapClip); background: var(--tFlapEdge)"></div>
+<div class="flap" aria-hidden="true" style="position: absolute; top: 0; left: 0; right: 0; height: var(--tFlapH); background: var(--tFlap); clip-path: var(--tFlapClip); border-bottom: var(--tFlapBorder); box-sizing: border-box"></div>
+<div class="pat" aria-hidden="true" style="position: absolute; inset: 0; background: var(--tEnvDeco)"></div>
+<div class="sdeco" aria-hidden="true" style="position: absolute; top: var(--tSealTop); left: 50%; width: 30%; aspect-ratio: 1; transform: translate(-50%, -50%); background: var(--tSealDeco)"></div>
+<div class="seal" aria-hidden="true" style="position: absolute; top: var(--tSealTop); left: 50%; transform: translate(-50%, -50%); width: var(--tSealSize); height: var(--tSealSize); border-radius: var(--tSealRadius); clip-path: var(--tSealClip); background: var(--tSeal); box-shadow: var(--tSealGlow); color: var(--tSealInk); display: flex; align-items: center; justify-content: center; gap: 3.0px; font-size: 30px; font-weight: 800"><div style="width: 3.0px; height: 12px; border-radius: 2px; background: var(--tSealInk)"></div><div style="width: 3.0px; height: 22px; border-radius: 2px; background: var(--tSealInk)"></div><div style="width: 3.0px; height: 16px; border-radius: 2px; background: var(--tSealInk)"></div><div style="width: 3.0px; height: 26px; border-radius: 2px; background: var(--tSealInk)"></div><div style="width: 3.0px; height: 14px; border-radius: 2px; background: var(--tSealInk)"></div></div>
+<div class="to" style="position: absolute; bottom: 9%; left: 0; right: 0; text-align: center; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 14px; color: var(--tMuted)">إلى</span>
+<span style="font-size: 24px; font-weight: 800; color: var(--tToName)">ضيفنا العزيز</span>
 </div>
 </button>
 <span style="font-size: 16px; color: #B9B3D0">ارفع الصوت، واضغط على الظرف لتجربه كما يراه ضيوفك</span>
 </div>
 <div id="env-open" hidden style="width:100%;flex-direction:column;align-items:center;gap:18px">
-<div style="width: 100%; max-width: 420px; border-radius: 22px; background: linear-gradient(180deg, #2C2650 0%, #1E1B33 100%); border: 1px solid rgba(255,255,255,0.10); box-shadow: 0 30px 60px rgba(0,0,0,0.45); position: relative; padding: 40px 32px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; text-align: center; animation: rise .5s ease-out">
+<div style="width: 100%; max-width: 420px; border-radius: var(--tCardRadius); background: var(--tCard); border: 1px solid var(--tCardBorder); box-shadow: var(--tShadow); position: relative; padding: 40px 32px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; text-align: center; animation: rise .5s ease-out">
+<div aria-hidden="true" style="position: absolute; inset: 8px; border-radius: 16px; border: var(--tFrame); outline: var(--tOutline); outline-offset: 4px; pointer-events: none"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; border-radius: inherit; background: var(--tCardDeco); pointer-events: none"></div>
 <button type="button" data-toggle style="all: unset; cursor: pointer; position: absolute; top: 14px; right: 16px; display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px; border: 1px solid rgba(255,107,107,0.2); color: rgba(255,120,120,0.8); font-size: 11px; font-weight: 500"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#FF6B6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>أغلق</button>
-<span style="align-self: center; font-size: 14px; color: #FFB84D; border: 1px solid #3A3550; padding: 6px 14px; border-radius: 999px">يتشرف آل [العائلة] بدعوتكم</span>
-<span style="font-size: 38px; font-weight: 800; color: #FFB84D; text-shadow: 0 0 24px rgba(255,184,77,0.35)">[العريس] و[العروس]</span>
-<span style="font-size: 16px; color: #C9C5D6">الخميس [التاريخ] · قاعة [اسم القاعة]</span>
+<span style="align-self: center; font-size: 14px; color: var(--tAccent); border: 1px solid var(--tLine); padding: 6px 14px; border-radius: 999px">يتشرف آل [العائلة] بدعوتكم</span>
+<span class="names" style="font-size: 38px; font-weight: 800; color: var(--tNames); text-shadow: var(--tNamesGlow); font-family: var(--tNameFont); position: relative">[العريس] و[العروس]</span>
+<span style="font-size: 16px; color: var(--tMeta)">الخميس [التاريخ] · قاعة [اسم القاعة]</span>
 <div id="bars" data-total="19" aria-hidden="true" style="display: flex; align-items: center; justify-content: center; gap: 4px; height: 52px; margin-top: 4px">
 
 </div>
-<button type="button" id="play-btn" aria-label="تشغيل" style="all: unset; cursor: pointer; align-self: center; width: 68px; height: 68px; border-radius: 50%; background: #FFB84D; box-shadow: 0 0 28px rgba(255,184,77,0.40); display: flex; align-items: center; justify-content: center">
-<svg id="i-pause" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="#2A1E08"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>
-<svg id="i-play" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="#2A1E08"><path d="M17 5v14L6 12z"></path></svg>
+<button type="button" id="play-btn" aria-label="تشغيل" style="all: unset; cursor: pointer; align-self: center; width: 68px; height: 68px; border-radius: 50%; background: var(--tAccent); box-shadow: var(--tPlayGlow); display: flex; align-items: center; justify-content: center">
+<svg id="i-pause" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="color: var(--tPlayInk)"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>
+<svg id="i-play" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="color: var(--tPlayInk)"><path d="M17 5v14L6 12z"></path></svg>
 </button>
-<span style="font-size: 14px; color: #B9B3D0"><span id="time" dir="ltr">0:00</span> · زفّة العرسان</span>
+<span style="font-size: 14px; color: var(--tMuted)"><span id="time" dir="ltr">0:00</span> · زفّة العرسان</span>
 <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px">
-<span style="background: rgba(255,255,255,0.08); padding: 10px 16px; border-radius: 999px; font-size: 15px; font-weight: 700">الموقع على الخريطة</span></div>
+<span style="background: var(--tChip); color: var(--tText); padding: 10px 16px; border-radius: 999px; font-size: 15px; font-weight: 700">📍 الموقع على الخريطة</span></div>
 </div>
 </div>
 <a href="#how" style="color: #F3F1EC; text-decoration: none; padding: 12px 24px; border-radius: 999px; font-size: 16px; font-weight: 700; border: 1px solid #4A4566">كيف تعمل؟</a>
@@ -183,6 +209,87 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
 </div>
 </section>
 
+<section id="designs" style="border-top: 1px solid #242838">
+<div style="max-width: 1200px; margin: 0 auto; padding: 72px 20px; display: flex; flex-direction: column; align-items: center; gap: 28px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<h2 style="margin: 0; font-size: 36px; font-weight: 800">اختر شكل ظرفك</h2>
+<p style="margin: 0; font-size: 18px; color: #B4B0C2">أربعة تصاميم تناسب كل ذوق. تخبرنا بما تحب بعد الطلب، ونطبّقه على ظرفك بلا تكلفة إضافية.</p>
+</div>
+<div data-carousel aria-roledescription="عرض متتابع" aria-label="أشكال الظرف" style="width: 100%; max-width: 560px; display: flex; align-items: center; gap: 6px">
+<button type="button" data-car-prev aria-label="الشكل السابق" style="display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; flex: 0 0 40px; border-radius: 50%; border: 1px solid #4A4566; background: #1A1D29; color: #F3F1EC; font-size: 24px; cursor: pointer; padding: 0; font-family: inherit">›</button>
+<div data-track tabindex="0" style="flex: 1 1 auto; min-width: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none">
+<div role="group" aria-roledescription="شريحة" aria-label="1 من 4: كلاسيكي ذهبي" data-slide style="flex: 0 0 100%; scroll-snap-align: center; box-sizing: border-box; padding: 4px 8px 28px; display: flex; flex-direction: column; align-items: center; gap: 18px">
+<div aria-hidden="true" style="position: relative; width: 100%; aspect-ratio: 6 / 5; border-radius: 20px; background: linear-gradient(180deg, #342D5C 0%, #262142 100%); border: 1px solid rgba(255,255,255,0.10); box-shadow: 0 12px 26px rgba(0,0,0,0.35); overflow: hidden">
+<div style="position: absolute; top: 0; left: 0; right: 0; height: calc(56% + 5px); clip-path: polygon(0 0, 100% 0, 50% 100%); background: transparent"></div>
+<div style="position: absolute; top: 0; left: 0; right: 0; height: 56%; background: linear-gradient(180deg, #3B3366 0%, #2F2954 100%); clip-path: polygon(0 0, 100% 0, 50% 100%); border-bottom: none; box-sizing: border-box"></div>
+<div style="position: absolute; inset: 0; background: none"></div>
+<div style="position: absolute; top: 56%; left: 50%; transform: translate(-50%, -50%); width: 19.0%; aspect-ratio: 1; border-radius: 50%; clip-path: none; background: radial-gradient(circle at 35% 30%, #FFD27A 0%, #FFB84D 55%, #F09A2A 100%); box-shadow: 0 0 36px rgba(255,184,77,0.40); display: flex; align-items: center; justify-content: center; gap: 3px"><div style="width: 3px; border-radius: 2px; height: 10px; background: #2A1E08"></div><div style="width: 3px; border-radius: 2px; height: 19px; background: #2A1E08"></div><div style="width: 3px; border-radius: 2px; height: 14px; background: #2A1E08"></div><div style="width: 3px; border-radius: 2px; height: 22px; background: #2A1E08"></div><div style="width: 3px; border-radius: 2px; height: 12px; background: #2A1E08"></div></div>
+<div style="position: absolute; bottom: 9%; left: 0; right: 0; text-align: center; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 13px; color: #B9B3D0">إلى</span>
+<span style="font-size: 21px; font-weight: 800; color: #FFFFFF; font-family: Tajawal, sans-serif">ضيفنا العزيز</span>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center">
+<span style="font-size: 22px; font-weight: 800">كلاسيكي ذهبي</span>
+<span style="font-size: 16px; color: #B4B0C2">للأعراس والخطوبات الراقية</span>
+</div>
+</div>
+<div role="group" aria-roledescription="شريحة" aria-label="2 من 4: أنثوي وردي" data-slide style="flex: 0 0 100%; scroll-snap-align: center; box-sizing: border-box; padding: 4px 8px 28px; display: flex; flex-direction: column; align-items: center; gap: 18px">
+<div aria-hidden="true" style="position: relative; width: 100%; aspect-ratio: 6 / 5; border-radius: 20px; background: linear-gradient(180deg, #F7DCE1 0%, #EEC4CD 100%); border: 1px solid rgba(201,103,127,0.25); box-shadow: 0 12px 26px rgba(0,0,0,0.35); overflow: hidden">
+<div style="position: absolute; top: 0; left: 0; right: 0; height: calc(50% + 5px); clip-path: ellipse(72% 100% at 50% 0%); background: transparent"></div>
+<div style="position: absolute; top: 0; left: 0; right: 0; height: 50%; background: linear-gradient(180deg, #FBE6EA 0%, #F3D0D8 100%); clip-path: ellipse(72% 100% at 50% 0%); border-bottom: none; box-sizing: border-box"></div>
+<div style="position: absolute; inset: 0; background: none"></div>
+<div style="position: absolute; top: 50%; left: 50%; width: 30%; aspect-ratio: 1; transform: translate(-50%, -50%); background: url(data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cg%20fill%3D%27%23EFB7A8%27%20fill-opacity%3D%27.95%27%3E%3Cellipse%20cx%3D%2750%27%20cy%3D%2724%27%20rx%3D%2711%27%20ry%3D%2720%27%20transform%3D%27rotate%280%2050%2050%29%27%2F%3E%3Cellipse%20cx%3D%2750%27%20cy%3D%2724%27%20rx%3D%2711%27%20ry%3D%2720%27%20transform%3D%27rotate%2845%2050%2050%29%27%2F%3E%3Cellipse%20cx%3D%2750%27%20cy%3D%2724%27%20rx%3D%2711%27%20ry%3D%2720%27%20transform%3D%27rotate%2890%2050%2050%29%27%2F%3E%3Cellipse%20cx%3D%2750%27%20cy%3D%2724%27%20rx%3D%2711%27%20ry%3D%2720%27%20transform%3D%27rotate%28135%2050%2050%29%27%2F%3E%3Cellipse%20cx%3D%2750%27%20cy%3D%2724%27%20rx%3D%2711%27%20ry%3D%2720%27%20transform%3D%27rotate%28180%2050%2050%29%27%2F%3E%3Cellipse%20cx%3D%2750%27%20cy%3D%2724%27%20rx%3D%2711%27%20ry%3D%2720%27%20transform%3D%27rotate%28225%2050%2050%29%27%2F%3E%3Cellipse%20cx%3D%2750%27%20cy%3D%2724%27%20rx%3D%2711%27%20ry%3D%2720%27%20transform%3D%27rotate%28270%2050%2050%29%27%2F%3E%3Cellipse%20cx%3D%2750%27%20cy%3D%2724%27%20rx%3D%2711%27%20ry%3D%2720%27%20transform%3D%27rotate%28315%2050%2050%29%27%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2750%27%20r%3D%2730%27%20fill%3D%27%23F6CFC4%27%2F%3E%3C%2Fsvg%3E) center / contain no-repeat"></div>
+<div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 17.6%; aspect-ratio: 1; border-radius: 50%; clip-path: none; background: radial-gradient(circle at 35% 30%, #FFE3D6 0%, #E9A99A 55%, #C97B6B 100%); box-shadow: 0 0 36px rgba(201,123,107,0.40); display: flex; align-items: center; justify-content: center; gap: 3px"><div style="width: 3px; border-radius: 2px; height: 10px; background: #5A2633"></div><div style="width: 3px; border-radius: 2px; height: 19px; background: #5A2633"></div><div style="width: 3px; border-radius: 2px; height: 14px; background: #5A2633"></div><div style="width: 3px; border-radius: 2px; height: 22px; background: #5A2633"></div><div style="width: 3px; border-radius: 2px; height: 12px; background: #5A2633"></div></div>
+<div style="position: absolute; bottom: 9%; left: 0; right: 0; text-align: center; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 13px; color: #73434F">إلى</span>
+<span style="font-size: 21px; font-weight: 800; color: #5A2633; font-family: Aref Ruqaa, serif">ضيفنا العزيز</span>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center">
+<span style="font-size: 22px; font-weight: 800">أنثوي وردي</span>
+<span style="font-size: 16px; color: #B4B0C2">للخطوبة والمواليد وحفلات النساء</span>
+</div>
+</div>
+<div role="group" aria-roledescription="شريحة" aria-label="3 من 4: عملي أبيض" data-slide style="flex: 0 0 100%; scroll-snap-align: center; box-sizing: border-box; padding: 4px 8px 28px; display: flex; flex-direction: column; align-items: center; gap: 18px">
+<div aria-hidden="true" style="position: relative; width: 100%; aspect-ratio: 6 / 5; border-radius: 20px; background: linear-gradient(180deg, #FFFFFF 0%, #EDF0F4 100%); border: 1px solid #DDE1E8; box-shadow: 0 12px 26px rgba(0,0,0,0.35); overflow: hidden">
+<div style="position: absolute; top: 0; left: 0; right: 0; height: calc(34% + 5px); clip-path: none; background: transparent"></div>
+<div style="position: absolute; top: 0; left: 0; right: 0; height: 34%; background: linear-gradient(180deg, #F8F9FB 0%, #E6EAF0 100%); clip-path: none; border-bottom: 1px solid #DDE1E8; box-sizing: border-box"></div>
+<div style="position: absolute; inset: 0; background: none"></div>
+<div style="position: absolute; top: 34%; left: 50%; transform: translate(-50%, -50%); width: 14.3%; aspect-ratio: 1; border-radius: 12px; clip-path: none; background: radial-gradient(circle at 35% 30%, #44557A 0%, #22304D 60%, #141D33 100%); box-shadow: 0 0 30px rgba(34,48,77,0.30); display: flex; align-items: center; justify-content: center; gap: 3px"><div style="width: 3px; border-radius: 2px; height: 10px; background: #EBC06B"></div><div style="width: 3px; border-radius: 2px; height: 19px; background: #EBC06B"></div><div style="width: 3px; border-radius: 2px; height: 14px; background: #EBC06B"></div><div style="width: 3px; border-radius: 2px; height: 22px; background: #EBC06B"></div><div style="width: 3px; border-radius: 2px; height: 12px; background: #EBC06B"></div></div>
+<div style="position: absolute; bottom: 9%; left: 0; right: 0; text-align: center; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 13px; color: #5E6678">إلى</span>
+<span style="font-size: 21px; font-weight: 800; color: #1C2333; font-family: Tajawal, sans-serif">ضيفنا العزيز</span>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center">
+<span style="font-size: 22px; font-weight: 800">عملي أبيض</span>
+<span style="font-size: 16px; color: #B4B0C2">للشركات والافتتاحات والمؤتمرات</span>
+</div>
+</div>
+<div role="group" aria-roledescription="شريحة" aria-label="4 من 4: ملكي أخضر" data-slide style="flex: 0 0 100%; scroll-snap-align: center; box-sizing: border-box; padding: 4px 8px 28px; display: flex; flex-direction: column; align-items: center; gap: 18px">
+<div aria-hidden="true" style="position: relative; width: 100%; aspect-ratio: 6 / 5; border-radius: 20px; background: linear-gradient(180deg, #1F4A3D 0%, #153529 100%); border: 1px solid rgba(235,192,107,0.18); box-shadow: 0 12px 26px rgba(0,0,0,0.35); overflow: hidden">
+<div style="position: absolute; top: 0; left: 0; right: 0; height: calc(56% + 5px); clip-path: polygon(0 0, 100% 0, 50% 100%); background: rgba(233,196,106,0.55)"></div>
+<div style="position: absolute; top: 0; left: 0; right: 0; height: 56%; background: linear-gradient(180deg, #25574A 0%, #1B4034 100%); clip-path: polygon(0 0, 100% 0, 50% 100%); border-bottom: none; box-sizing: border-box"></div>
+<div style="position: absolute; inset: 0; background: url(data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2036%2036%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23E9C46A%27%20stroke-opacity%3D%27.16%27%3E%3Crect%20x%3D%2711%27%20y%3D%2711%27%20width%3D%2714%27%20height%3D%2714%27%2F%3E%3Crect%20x%3D%2711%27%20y%3D%2711%27%20width%3D%2714%27%20height%3D%2714%27%20transform%3D%27rotate%2845%2018%2018%29%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E) 0 0 / 36px 36px"></div>
+<div style="position: absolute; top: 56%; left: 50%; transform: translate(-50%, -50%); width: 21.0%; aspect-ratio: 1; border-radius: 50%; clip-path: polygon(50.0% 0.0%, 55.9% 4.9%, 62.9% 1.7%, 67.4% 8.0%, 75.0% 6.7%, 77.7% 13.9%, 85.4% 14.6%, 86.1% 22.3%, 93.3% 25.0%, 92.0% 32.6%, 98.3% 37.1%, 95.1% 44.1%, 100.0% 50.0%, 95.1% 55.9%, 98.3% 62.9%, 92.0% 67.4%, 93.3% 75.0%, 86.1% 77.7%, 85.4% 85.4%, 77.7% 86.1%, 75.0% 93.3%, 67.4% 92.0%, 62.9% 98.3%, 55.9% 95.1%, 50.0% 100.0%, 44.1% 95.1%, 37.1% 98.3%, 32.6% 92.0%, 25.0% 93.3%, 22.3% 86.1%, 14.6% 85.4%, 13.9% 77.7%, 6.7% 75.0%, 8.0% 67.4%, 1.7% 62.9%, 4.9% 55.9%, 0.0% 50.0%, 4.9% 44.1%, 1.7% 37.1%, 8.0% 32.6%, 6.7% 25.0%, 13.9% 22.3%, 14.6% 14.6%, 22.3% 13.9%, 25.0% 6.7%, 32.6% 8.0%, 37.1% 1.7%, 44.1% 4.9%); background: radial-gradient(circle at 35% 30%, #FFD27A 0%, #FFB84D 55%, #F09A2A 100%); box-shadow: 0 0 36px rgba(255,184,77,0.40); display: flex; align-items: center; justify-content: center; gap: 3px"><div style="width: 3px; border-radius: 2px; height: 10px; background: #2A1E08"></div><div style="width: 3px; border-radius: 2px; height: 19px; background: #2A1E08"></div><div style="width: 3px; border-radius: 2px; height: 14px; background: #2A1E08"></div><div style="width: 3px; border-radius: 2px; height: 22px; background: #2A1E08"></div><div style="width: 3px; border-radius: 2px; height: 12px; background: #2A1E08"></div></div>
+<div style="position: absolute; bottom: 9%; left: 0; right: 0; text-align: center; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 13px; color: #A9C3B8">إلى</span>
+<span style="font-size: 21px; font-weight: 800; color: #FFFFFF; font-family: Amiri, serif">ضيفنا العزيز</span>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center">
+<span style="font-size: 22px; font-weight: 800">ملكي أخضر</span>
+<span style="font-size: 16px; color: #B4B0C2">للأعراس الكبيرة والمناسبات الرسمية</span>
+</div>
+</div>
+</div>
+<button type="button" data-car-next aria-label="الشكل التالي" style="display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; flex: 0 0 40px; border-radius: 50%; border: 1px solid #4A4566; background: #1A1D29; color: #F3F1EC; font-size: 24px; cursor: pointer; padding: 0; font-family: inherit">‹</button>
+</div>
+<div style="display: flex; gap: 8px; justify-content: center"><button type="button" data-dot="0" aria-label="كلاسيكي ذهبي" aria-current="true" style="width: 8px; height: 8px; border-radius: 4px; border: 0; padding: 0; cursor: pointer; background: #4A4566"></button><button type="button" data-dot="1" aria-label="أنثوي وردي" aria-current="false" style="width: 8px; height: 8px; border-radius: 4px; border: 0; padding: 0; cursor: pointer; background: #4A4566"></button><button type="button" data-dot="2" aria-label="عملي أبيض" aria-current="false" style="width: 8px; height: 8px; border-radius: 4px; border: 0; padding: 0; cursor: pointer; background: #4A4566"></button><button type="button" data-dot="3" aria-label="ملكي أخضر" aria-current="false" style="width: 8px; height: 8px; border-radius: 4px; border: 0; padding: 0; cursor: pointer; background: #4A4566"></button></div>
+</div>
+</section>
+
 <section style="border-top: 1px solid #242838; background: #151823">
 <div style="max-width: 1200px; margin: 0 auto; padding: 80px 32px; display: flex; flex-direction: column; gap: 40px">
 <h2 style="margin: 0; font-size: 40px; font-weight: 800">ثلاث خطوات فقط</h2>
@@ -225,7 +332,46 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
 
 </div>
 <audio id="audio" src="audio/zaffa.mp3" preload="none"></audio>
+<style>[data-track]::-webkit-scrollbar{display:none}[data-dot][aria-current="true"]{background:#EBC06B!important;width:22px!important}[data-car-prev]:disabled,[data-car-next]:disabled{opacity:.35;cursor:default}[data-car-prev]:focus-visible,[data-car-next]:focus-visible,[data-dot]:focus-visible,[data-track]:focus-visible{outline:2px solid #EBC06B;outline-offset:3px}</style>
 <script>
+(function(){
+  document.querySelectorAll('[data-carousel]').forEach(function(c){
+    var track=c.querySelector('[data-track]'),slides=[].slice.call(track.querySelectorAll('[data-slide]'));
+    var sec=c.parentNode,dots=[].slice.call(sec.querySelectorAll('[data-dot]'));
+    var prev=c.querySelector('[data-car-prev]'),next=c.querySelector('[data-car-next]'),cur=0;
+    function idx(){var tr=track.getBoundingClientRect(),mid=tr.left+tr.width/2,best=0,bd=1e9;
+      slides.forEach(function(s,i){var r=s.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-mid);if(d<bd){bd=d;best=i;}});return best;}
+    function ui(){cur=idx();dots.forEach(function(d,i){d.setAttribute('aria-current',i===cur?'true':'false');});prev.disabled=cur===0;next.disabled=cur===slides.length-1;}
+    var snapT;
+    function go(i){i=Math.max(0,Math.min(slides.length-1,i));var s=slides[i];
+      var tr=track.getBoundingClientRect(),r=s.getBoundingClientRect();
+      track.style.scrollSnapType='none';clearTimeout(snapT);
+      track.scrollBy({left:(r.left+r.width/2)-(tr.left+tr.width/2),behavior:'smooth'});
+      snapT=setTimeout(function(){track.style.scrollSnapType='';ui();},650);
+      cur=i;dots.forEach(function(d,j){d.setAttribute('aria-current',j===i?'true':'false');});prev.disabled=i===0;next.disabled=i===slides.length-1;}
+    prev.addEventListener('click',function(){go(cur-1);});next.addEventListener('click',function(){go(cur+1);});
+    dots.forEach(function(d,i){d.addEventListener('click',function(){go(i);});});
+    track.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){e.preventDefault();go(cur+1);}if(e.key==='ArrowRight'){e.preventDefault();go(cur-1);}});
+    var t;track.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(ui,80);});window.addEventListener('resize',ui);ui();
+  });
+})();
+</script>
+<script>
+(function(){
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.zarfOpenReset=function(env){if(!env)return;env.classList.remove('zopen');[].slice.call(env.querySelectorAll('.z-pocket,.z-letter')).forEach(function(e){e.parentNode.removeChild(e);});env.__zo=0;};
+  window.zarfOpenAnim=function(env,o,done){
+    if(reduce||!env){done();return;}
+    if(env.__zo)return;env.__zo=1;o=o||{};
+    var letter=document.createElement('span');letter.className='z-letter';letter.setAttribute('aria-hidden','true');
+    if(o.bg)letter.style.background=o.bg;if(o.color)letter.style.color=o.color;if(o.font)letter.style.fontFamily=o.font;letter.textContent=o.text||'';
+    var pocket=document.createElement('span');pocket.className='z-pocket';pocket.setAttribute('aria-hidden','true');
+    env.insertBefore(pocket,env.firstChild);env.insertBefore(letter,pocket);
+    env.classList.add('zopen');
+    setTimeout(function(){done();zarfOpenReset(env);},1250);
+  };
+})();
+
 (function(){
   var closed=document.getElementById('env-closed'), open=document.getElementById('env-open');
   if(!closed) return;
@@ -234,10 +380,10 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
   var audio=document.getElementById('audio');
   var H=[18,30,22,40,26,46,34,20,38,28,50,24,36,44,30,22,48,32,40,26,36,20,44,28,34,24,42,30,22,16];
   var TOTAL=Number(bars.getAttribute('data-total'))||19, t=0, timer=null, playing=false, hasAudio=false;
-  H.forEach(function(h){var d=document.createElement('div');d.style.cssText='width:5px;border-radius:3px;height:'+h+'px;background:#3E3863';bars.appendChild(d);});
+  H.forEach(function(h){var d=document.createElement('div');d.style.cssText='width:5px;border-radius:3px;height:'+h+'px;background:var(--tBarOff,#3E3863)';bars.appendChild(d);});
   function fmt(x){x=Math.floor(x);return Math.floor(x/60)+':'+String(x%60).padStart(2,'0');}
   function draw(){var total=hasAudio&&audio.duration?audio.duration:TOTAL;var cur=hasAudio?audio.currentTime:t;var f=Math.round(cur/total*H.length);
-    for(var i=0;i<bars.children.length;i++){bars.children[i].style.background=i<f?'#FFB84D':'#3E3863';}
+    for(var i=0;i<bars.children.length;i++){bars.children[i].style.background=i<f?'var(--tAccent,#FFB84D)':'var(--tBarOff,#3E3863)';}
     time.textContent=fmt(cur)+' / '+fmt(total);
     iPlay.style.display=playing?'none':'block';iPause.style.display=playing?'block':'none';btn.setAttribute('aria-label',playing?'إيقاف':'تشغيل');}
   function tick(){t+=0.25;if(t>=TOTAL){t=TOTAL;stop();}draw();}
@@ -250,10 +396,18 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
   document.querySelectorAll('[data-toggle]').forEach(function(b){b.addEventListener('click',function(){
     var isOpen=!open.hidden;
     if(isOpen){stop();t=0;if(audio){try{audio.currentTime=0;}catch(e){}}open.hidden=true;closed.hidden=false;}
-    else{closed.hidden=true;open.hidden=false;t=0;draw();if(!reduce)play();}
+    else{t=0;if(!reduce)play();var c=open.firstElementChild,nm=open.querySelector('.names'),cs=getComputedStyle(c),ns=nm?getComputedStyle(nm):null;
+      (window.zarfOpenAnim||function(e,o,d){d();})(b,{bg:cs.backgroundImage!=='none'?cs.backgroundImage:cs.backgroundColor,text:nm?nm.textContent:'',color:ns&&ns.color,font:ns&&ns.fontFamily},function(){closed.hidden=true;open.hidden=false;draw();});}
   });});
   btn.addEventListener('click',function(){if(playing)stop();else{if(!hasAudio&&t>=TOTAL)t=0;play();}});
   draw();
+  var demo=document.getElementById('demo');
+  document.querySelectorAll('[data-theme-pick]').forEach(function(b){b.addEventListener('click',function(){
+    var k=b.getAttribute('data-theme-pick');
+    if(k==='classic')demo.removeAttribute('data-theme');else demo.setAttribute('data-theme',k);
+    document.querySelectorAll('[data-theme-pick]').forEach(function(o){o.setAttribute('aria-checked',o===b?'true':'false');});
+    try{window.ZARF_THEME=k;window.dispatchEvent(new CustomEvent('zarf:theme',{detail:k}));}catch(e){}
+  });});
 })();
 </script>
 <script src="zarf-config.js"></script>

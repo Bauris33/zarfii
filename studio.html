@@ -8,7 +8,7 @@
 <title>استوديو ظرف</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Amiri:wght@700&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -37,9 +37,9 @@ label{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:700}
 label small{font-weight:400;color:#9E99B3;font-size:13px}
 input,textarea{width:100%;background:#11131B;color:#F3F1EC;border:1px solid #33374A;border-radius:12px;padding:11px 13px;font-size:16px;line-height:1.5}
 input:focus,textarea:focus{outline:2px solid #EBC06B;outline-offset:1px;border-color:transparent}
-.seg{display:flex;gap:6px;background:#11131B;border:1px solid #33374A;border-radius:999px;padding:4px;align-self:flex-start}
-.seg label{all:unset;cursor:pointer}
-.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg{display:flex;gap:6px;background:#11131B;border:1px solid #33374A;border-radius:20px;padding:4px;align-self:flex-start;flex-wrap:wrap;max-width:100%}
+.seg label{all:unset;cursor:pointer;position:relative}
+.seg input{position:absolute;inset:0;opacity:0;pointer-events:none;width:1px;height:1px;min-width:0;margin:0;padding:0;border:0}
 .seg span{display:block;padding:8px 16px;border-radius:999px;font-size:15px;font-weight:700;color:#C9C5D6}
 .seg input:checked+span{background:#EBC06B;color:#11131B}
 .seg input:focus-visible+span{outline:2px solid #EBC06B;outline-offset:2px}
@@ -67,6 +67,7 @@ select{background:#11131B;color:#F3F1EC;border:1px solid #33374A;border-radius:1
 .wa{background:#1F8A4C;color:#fff;text-decoration:none}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#EBC06B;color:#11131B;font-weight:700;padding:10px 18px;border-radius:999px;font-size:15px;z-index:9}
 </style>
+<link rel="stylesheet" href="themes.css">
 </head>
 <body>
 <div class="wrap">
@@ -120,6 +121,14 @@ select{background:#11131B;color:#F3F1EC;border:1px solid #33374A;border-radius:1
             <label><input type="radio" name="seal" value="rings"><span>خاتمان · للأعراس والخطوبات</span></label>
           </div>
         </div>
+        <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:15px;font-weight:700">القالب</span>
+          <div class="seg" role="radiogroup" aria-label="القالب">
+            <label><input type="radio" name="theme" value="" checked><span>كلاسيكي ذهبي</span></label>
+            <label><input type="radio" name="theme" value="rose"><span>أنثوي وردي</span></label>
+            <label><input type="radio" name="theme" value="white"><span>عملي أبيض</span></label>
+            <label><input type="radio" name="theme" value="emerald"><span>ملكي أخضر</span></label>
+          </div>
+        </div>
         <label>سطر الدعوة<small>مثل: يتشرف آل العتيبي بدعوتكم</small><input name="family_line" maxlength="160"></label>
         <label>الأسماء<small>تظهر كبيرة في وسط البطاقة، مثل: خالد وسارة</small><input name="names" maxlength="120"></label>
         <label>يوم الحفل<small>لا يظهر للضيوف، تُحسب منه مدة الصلاحية</small><input name="event_day" type="date" dir="ltr"></label>
@@ -156,9 +165,9 @@ select{background:#11131B;color:#F3F1EC;border:1px solid #33374A;border-radius:1
           </div>
         </div>
       </form>
-      <div class="prev">
+      <div class="prev" id="prevBox">
         <p class="muted" style="margin:0 0 10px;font-size:14px">معاينة البطاقة بعد فتح الظرف</p>
-        <div class="card">
+        <div class="card"><span class="frame" aria-hidden="true"></span><span class="cdeco" aria-hidden="true"></span>
           <span class="pill" id="pFamily" hidden></span>
           <div class="names" id="pNames">الأسماء</div>
           <div class="meta" id="pMeta"></div>
@@ -242,7 +251,7 @@ select{background:#11131B;color:#F3F1EC;border:1px solid #33374A;border-radius:1
       var el=document.createElement('div');el.className='ld'+(l.status==='new'?' new':'');
       var t=document.createElement('div');t.className='t';
       var b=document.createElement('b');b.textContent='+'+l.phone;t.appendChild(b);
-      var info=[(l.page==='business'?'أعمال':'مناسبات')+(l.pkg?' · '+l.pkg:''),l.occasion,l.event_date];
+      var TN={classic:'كلاسيكي ذهبي',rose:'أنثوي وردي',white:'عملي أبيض',emerald:'ملكي أخضر'};var info=[(l.page==='business'?'أعمال':'مناسبات')+(l.pkg?' · '+l.pkg:''),l.occasion,l.theme&&TN[l.theme]?'قالب: '+TN[l.theme]:'',l.event_date];
       var sp=document.createElement('span');sp.textContent=info.filter(Boolean).join(' · ');t.appendChild(sp);
       var tm=Date.parse(l.created_at||'');if(tm){var s2=document.createElement('span');s2.style.fontSize='12px';s2.textContent=new Date(tm).toLocaleString('ar-SA-u-nu-latn',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});t.appendChild(s2);}
       el.appendChild(t);
@@ -286,7 +295,7 @@ select{background:#11131B;color:#F3F1EC;border:1px solid #33374A;border-radius:1
     $('formTitle').textContent=e?'تعديل الدعوة':'دعوة جديدة';
     FIELDS.forEach(function(f){F(f).value=e?(e[f]||''):'';});
     toInputs(e?e.ends_at:'','ends_local');toInputs(e?e.expires_at:'','expires_local');F('event_day').value=e?(e.event_day||''):'';expManual=false;
-    setType(e&&e.type==='business'?'business':'occasion');setPlan(e?(e.plan||'vip'):'featured');$('form').querySelector('input[name=seal][value='+(e&&e.seal==='rings'?'rings':'wave')+']').checked=true;
+    setType(e&&e.type==='business'?'business':'occasion');setPlan(e?(e.plan||'vip'):'featured');$('form').querySelector('input[name=seal][value='+(e&&e.seal==='rings'?'rings':'wave')+']').checked=true;$('form').querySelector('input[name=theme][value="'+(e&&['rose','white','emerald'].indexOf(e.theme)>-1?e.theme:'')+'"]').checked=true;
     $('done').hidden=true;$('saveInfo').textContent='';
     if(e)showDone(e);
     $('listView').hidden=true;$('leadsView').hidden=true;$('formView').hidden=false;preview();window.scrollTo(0,0);
@@ -295,10 +304,11 @@ select{background:#11131B;color:#F3F1EC;border:1px solid #33374A;border-radius:1
     var p=panelLink(e);$('panelLink').textContent=p;$('openPanel').href=p;$('openPreview').href=previewLink(e.id);
     $('copyPanel').onclick=function(){copy(p);};$('done').hidden=false;
   }
-  function vals(){var o={};FIELDS.forEach(function(f){o[f]=F(f).value.trim();});o.type=type();o.plan=o.type==='business'?'':plan();o.seal=o.type==='business'?'':($('form').querySelector('input[name=seal]:checked').value==='rings'?'rings':'');o.ends_at=fromInputs('ends_local');o.expires_at=fromInputs('expires_local');o.event_day=F('event_day').value;o.wa_number=o.wa_number.replace(/\D/g,'');
+  function vals(){var o={};FIELDS.forEach(function(f){o[f]=F(f).value.trim();});o.type=type();o.plan=o.type==='business'?'':plan();o.seal=o.type==='business'?'':($('form').querySelector('input[name=seal]:checked').value==='rings'?'rings':'');o.theme=($('form').querySelector('input[name=theme]:checked')||{}).value||'';o.ends_at=fromInputs('ends_local');o.expires_at=fromInputs('expires_local');o.event_day=F('event_day').value;o.wa_number=o.wa_number.replace(/\D/g,'');
     if(o.type==='business'){o.family_line='';o.names='';o.date_text='';o.event_day='';}else{o.shop='';o.offer='';o.ends_at='';o.wa_number='';}return o;}
   function preview(){
     var v=vals();
+    if(v.theme)$('prevBox').setAttribute('data-theme',v.theme);else $('prevBox').removeAttribute('data-theme');
     var biz=v.type==='business',line=biz?v.shop:v.family_line;
     $('pFamily').textContent=line;$('pFamily').hidden=!line;
     $('pNames').textContent=(biz?v.offer:v.names)||v.title||(biz?'العرض':'الأسماء');
