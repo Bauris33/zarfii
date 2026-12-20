@@ -80,7 +80,7 @@ body[data-theme="emerald"]{background:radial-gradient(ellipse at 50% 30%,rgba(46
 .sdeco{position:absolute;left:50%;width:30%;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none}
 .card .frame{position:absolute;inset:8px;border-radius:16px;outline-offset:4px;pointer-events:none}
 .card .cdeco{position:absolute;inset:0;border-radius:inherit;pointer-events:none}
-.card>*:not(.frame):not(.cdeco):not(.lock){position:relative}
+.card>*:not(.frame):not(.cdeco):not(.lock):not(.dove){position:relative}
 .env .edge{height:calc(56% + 5px);clip-path:polygon(0 0, 100% 0, 50% 100%);background:transparent}
 .flap{height:56%;clip-path:polygon(0 0, 100% 0, 50% 100%);border-bottom:none}
 .env .pat{background:none}

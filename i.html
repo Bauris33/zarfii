@@ -68,6 +68,10 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
 .err{font-size:15px;color:#FF9C8A}
 .lock{all:unset;cursor:pointer;position:absolute;top:14px;right:16px;display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;border:1px solid rgba(255,107,107,.2);color:rgba(255,120,120,.8);font-size:11px;font-weight:500}
 .card{position:relative}
+.envwrap{position:relative;width:100%;transition:margin-top .4s ease}
+.dove{position:absolute;left:2.5%;bottom:100%;width:61%;height:auto;transform:translateY(7.2%);z-index:4;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+.dove-card{left:3%;width:40%;cursor:default;pointer-events:none}
+#opened .card.has-dove{margin-top:var(--dove-h,0px)}
 #opened .card{padding-top:40px}
 .lock:focus-visible{outline:2px solid #FF6B6B;outline-offset:2px}
 .close{all:unset;cursor:pointer;font-size:15px;font-weight:700;color:#EBC06B;padding:10px}
@@ -97,6 +101,7 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   </div>
 
   <div id="closed" hidden style="width:100%;display:flex;flex-direction:column;align-items:center;gap:16px">
+    <div class="envwrap" id="envwrap">
     <button type="button" class="env" id="openEnv" aria-label="افتح الظرف">
       <span class="edge" aria-hidden="true"></span>
       <div class="flap" aria-hidden="true"></div>
@@ -105,11 +110,13 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
       <div class="seal" id="seal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
       <div class="to"><small>إلى</small><b id="toName">ضيفنا العزيز</b></div>
     </button>
+    <img class="dove" id="doveClosed" alt="" aria-hidden="true" hidden draggable="false">
+    </div>
     <span class="hint">اضغط على الظرف لفتحه</span>
   </div>
 
   <div id="opened" hidden style="width:100%;display:flex;flex-direction:column;align-items:center;gap:10px">
-    <div class="card"><span class="frame" aria-hidden="true"></span><span class="cdeco" aria-hidden="true"></span>
+    <div class="card"><img class="dove dove-card" id="doveCard" alt="" aria-hidden="true" hidden draggable="false"><span class="frame" aria-hidden="true"></span><span class="cdeco" aria-hidden="true"></span>
       <button type="button" class="lock" id="closeEnv"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#FF7878" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>أغلق</button>
       <span class="pill" id="family" hidden></span>
       <div class="names" id="names"></div>
@@ -218,6 +225,35 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
     }
     a.hidden=false;
   }
+  var DOVE={land:'dove-land.webp',idle:'dove-idle.webp',landMs:5063,ar:265/372},doveIdleURL='',doveReady=false;
+  function blobURL(u){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.blob();}).then(function(b){return URL.createObjectURL(b);});}
+  function doveSpace(img,wrap){var h=img.getBoundingClientRect().width*DOVE.ar*0.93;wrap.style.marginTop=Math.round(h)+'px';}
+  function setupDove(){
+    var dc=$('doveClosed'),wrap=$('envwrap'),seen=false;
+    try{seen=localStorage.getItem('zarf_dove_'+E)==='1';}catch(e){}
+    dc.addEventListener('click',function(){$('openEnv').click();});
+    var idleP=blobURL(DOVE.idle).then(function(u){doveIdleURL=u;return u;});
+    function show(src){dc.src=src;dc.hidden=false;doveReady=true;requestAnimationFrame(function(){doveSpace(dc,wrap);});}
+    if(seen||reduce){idleP.then(show).catch(function(){});return;}
+    blobURL(DOVE.land).then(function(lu){
+      show(lu);
+      setTimeout(function(){idleP.then(function(iu){if(!dc.hidden)dc.src=iu;});},DOVE.landMs);
+    }).catch(function(){idleP.then(show).catch(function(){});});
+    window.addEventListener('resize',function(){if(!dc.hidden)doveSpace(dc,wrap);});
+  }
+  function doveToCard(){
+    if(!doveReady)return;
+    try{localStorage.setItem('zarf_dove_'+E,'1');}catch(e){}
+    var dc=$('doveClosed'),cd=$('doveCard'),card=cd.parentNode;
+    dc.hidden=true;
+    var go=function(u){cd.src=u;cd.hidden=false;card.classList.add('has-dove');requestAnimationFrame(function(){card.style.setProperty('--dove-h',Math.round(cd.getBoundingClientRect().width*DOVE.ar*0.93)+'px');});};
+    if(doveIdleURL)go(doveIdleURL);else blobURL(DOVE.idle).then(function(u){doveIdleURL=u;go(u);}).catch(function(){});
+  }
+  function doveToEnvelope(){
+    if(!doveReady)return;
+    var dc=$('doveClosed');$('doveCard').hidden=true;
+    if(doveIdleURL){dc.src=doveIdleURL;dc.hidden=false;requestAnimationFrame(function(){doveSpace(dc,$('envwrap'));});}
+  }
   function render(ev,guest){
     setTheme(ev.theme);
     $('loading').hidden=true;$('closed').hidden=false;
@@ -233,7 +269,7 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
     if(ev.message){$('message').textContent=ev.message;$('message').hidden=false;}
     if(ev.title){document.title=ev.title+' · ظرف';}
     if(/^https:\/\//.test(ev.map_url||'')){$('map').href=ev.map_url;$('map').hidden=false;}
-    if(!biz)setupCal(ev);
+    if(!biz){setupCal(ev);setupDove();}
     var au=ev.audio_url||'';if(/^[\w.-]+\.(mp3|m4a|wav|ogg)$/i.test(au))au='audio/'+au;if(/^https:\/\//.test(au)||/^audio\//.test(au)){$('audio').src=au;$('player').hidden=false;if(ev.audio_label)$('audioLabel').textContent=' · '+ev.audio_label;}
     if(guest){setupRsvp(guest);}
     else if(!biz&&ev.plan==='featured'){setupOpenRsvp();}
@@ -257,8 +293,8 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
 
   /* الظرف */
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  $('openEnv').addEventListener('click',function(){track('InviteOpen');$('closed').hidden=true;$('opened').hidden=false;if(!$('player').hidden&&!reduce)play();});
-  $('closeEnv').addEventListener('click',function(){stop();$('opened').hidden=true;$('closed').hidden=false;});
+  $('openEnv').addEventListener('click',function(){track('InviteOpen');$('closed').hidden=true;$('opened').hidden=false;doveToCard();if(!$('player').hidden&&!reduce)play();});
+  $('closeEnv').addEventListener('click',function(){stop();$('opened').hidden=true;$('closed').hidden=false;doveToEnvelope();});
 
   /* المشغّل */
   var audio=$('audio'),bars=$('bars'),playing=false;
