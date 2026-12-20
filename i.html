@@ -12,6 +12,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="hall-door.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Amiri:wght@700&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -188,7 +189,16 @@ body.invite-scene[data-theme="white"] .arrive span,body.invite-scene[data-theme=
 body.invite-scene[data-theme="white"] .foot b{color:#22304D}
 body.scene-approach #inviteScenery .scene-photo{filter:blur(0) saturate(1);transform:scale(1)}
 body.scene-approach #inviteScenery .scene-veil,body.scene-approach #inviteScenery .scene-light{opacity:0}
-body.scene-reveal>.wrap{opacity:0;transform:translateY(6px) scale(.985);pointer-events:none}
+/* نفس المشهد منذ أول رسم للصفحة، حتى قبل استجابة الخادم. */
+body.scene-loading{background:#211b2b}
+body.invite-scene #loading{color:#fff6e6;background:rgba(21,17,28,.76);border:1px solid rgba(255,221,160,.23);padding:10px 18px;border-radius:999px;text-shadow:0 1px 3px #20171b;text-align:center}
+/* البطاقة تهبط مستقلة عن الحمامة التي تطير في طبقة منفصلة. */
+body.scene-approach #opened{pointer-events:none;animation:cardDescend 1.15s cubic-bezier(.42,0,.72,1) both}
+@keyframes cardDescend{0%{transform:translateY(0);opacity:1}25%{transform:translateY(var(--card-drop-start,9vh));opacity:1}65%{opacity:.85}100%{transform:translateY(var(--card-drop,100vh));opacity:0}}
+body.scene-approach #doveCard{visibility:hidden}
+#flightDove{position:fixed;z-index:3;pointer-events:none;user-select:none;-webkit-user-select:none;object-fit:fill;animation:flightFade 1.25s linear both}
+@keyframes flightFade{0%,72%{opacity:1}100%{opacity:0}}
+body.scene-reveal>.wrap{opacity:0;pointer-events:none}
 /* ظهور المدخل على نفس موضع الصورة تماماً، دون قطع إلى خلفية أخرى. */
 body.invite-scene .hall{transition:opacity .45s ease}
 body.scene-approach .hall .hpill{animation:none}
@@ -202,8 +212,8 @@ button.dinv:focus-visible{outline:2px solid #EBC06B;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){#inviteScenery *,body.invite-scene>.wrap,body.invite-scene .hall{transition:none!important}body.scene-reveal>.wrap{transform:none}}
 </style>
 </head>
-<body>
-<div id="inviteScenery" hidden aria-hidden="true"><div class="scene-photo"></div><div class="scene-veil"></div><div class="scene-light"></div></div>
+<body class="invite-scene scene-loading">
+<div id="inviteScenery" aria-hidden="true"><div class="scene-photo"></div><div class="scene-veil"></div><div class="scene-light"></div></div>
 <div class="wrap">
   <p id="loading" class="loading">جارٍ تجهيز دعوتك…</p>
   <p id="fail" class="err" hidden>تعذّر فتح الدعوة. تأكد من الرابط أو حاول بعد قليل.</p>
@@ -339,7 +349,12 @@ button.dinv:focus-visible{outline:2px solid #EBC06B;outline-offset:3px}
     return fetch(u.toString()).then(function(r){return r.json();});}
   function post(body){return fetch(API,{method:'POST',body:JSON.stringify(body)}).then(function(r){return r.json();});}
 
-  function fail(){$('loading').hidden=true;$('fail').hidden=false;}
+  function finishLoading(useScenery){
+    document.body.classList.remove('scene-loading');
+    document.body.classList.toggle('invite-scene',useScenery);
+    $('inviteScenery').hidden=!useScenery;
+  }
+  function fail(){finishLoading(false);$('loading').hidden=true;$('fail').hidden=false;}
   if(!E||!API||API.indexOf('http')!==0){fail();return;}
 
   get({a:'invite',e:E,g:G,preview:q.get('preview')}).then(function(d){
@@ -352,7 +367,7 @@ button.dinv:focus-visible{outline:2px solid #EBC06B;outline-offset:3px}
   var TH=['rose','white','emerald'];
   function setTheme(t){if(TH.indexOf(t)>-1)document.body.setAttribute('data-theme',t);else document.body.removeAttribute('data-theme');}
   function showExpired(ev){
-    setTheme(ev.theme);
+    setTheme(ev.theme);finishLoading(false);
     $('loading').hidden=true;$('expired').hidden=false;
     var biz=ev.type==='business';IS_BIZ=biz;
     $('expTitle').textContent=biz?'انتهى هذا العرض':'انتهت هذه المناسبة 🤍';
@@ -498,12 +513,26 @@ button.dinv:focus-visible{outline:2px solid #EBC06B;outline-offset:3px}
     inv.classList.remove('on');
     try{history.pushState({zhall:1},'');}catch(x){}
     var v=$('hvid');if(!seen&&!reduce&&!v.getAttribute('src')){v.preload='auto';v.src=HALL.vid;}
-    if(flyURL&&!reduce&&!cd.hidden)cd.src=flyURL;
-    // يبدأ كشف الخلفية مع طيران الحمامة، لا بعد اختفاء البطاقة.
+    var opened=$('opened'),rect=opened.getBoundingClientRect();
+    var drop=Math.max(100,window.innerHeight-rect.top+32);
+    opened.style.setProperty('--card-drop',drop+'px');
+    opened.style.setProperty('--card-drop-start',Math.round(drop*.09)+'px');
+    // فصل الحمامة عن البطاقة دون تغيير موضعها أو أبعادها عند بدء الطيران.
+    if(flyURL&&!reduce&&!cd.hidden){
+      var b=cd.getBoundingClientRect();
+      if(b.width&&b.height){
+        var flight=document.createElement('img');flight.id='flightDove';flight.alt='';flight.setAttribute('aria-hidden','true');flight.draggable=false;
+        flight.style.left=b.left+'px';flight.style.top=b.top+'px';flight.style.width=b.width+'px';flight.style.height=b.height+'px';
+        flight.src=flyURL;document.body.appendChild(flight);
+      }
+    }
+    wrap.inert=true;
+    // يبدأ هبوط البطاقة مع الطيران وكشف الخلفية، دون أن تسحب الحمامة معها.
     document.body.classList.add('scene-approach');
     function reveal(){
       if(!hallOn||run!==hallRun)return;
       document.body.classList.add('scene-reveal');wrap.inert=true;
+      clearFlight();
       hall.hidden=false;hall.scrollTop=0;
       $('hstage').hidden=false;$('hroom').hidden=true;$('hroom').classList.remove('on');$('hdoor').disabled=true;
       requestAnimationFrame(function(){requestAnimationFrame(function(){
@@ -519,8 +548,9 @@ button.dinv:focus-visible{outline:2px solid #EBC06B;outline-offset:3px}
       });});
     }
     function moveRsvp(){var slot=$('hRsvpSlot'),rs=$('rsvp');if(!rs.hidden&&rs.parentNode!==slot){slot.appendChild(rs);slot.hidden=false;}}
-    setTimeout(reveal,reduce?0:(flyURL&&!cd.hidden?1250:650));
+    setTimeout(reveal,reduce?0:1250);
   }
+  function clearFlight(){var flight=$('flightDove');if(flight)flight.remove();}
   function openDoor(){
     if(!hallOn||doorBusy)return;doorBusy=true;
     var run=hallRun,v=$('hvid'),done=false;$('hpill').style.opacity='0';
@@ -542,6 +572,7 @@ button.dinv:focus-visible{outline:2px solid #EBC06B;outline-offset:3px}
     if(!hallOn)return;hallOn=false;hallLeaving=true;++hallRun;
     var hall=$('hall'),wrap=document.querySelector('.wrap'),wasVisible=!hall.hidden;
     var rs=$('rsvp'),card=$('doveCard').parentNode;if(rs.parentNode!==card)card.insertBefore(rs,$('doveInv'));
+    clearFlight();
     var cd=$('doveCard');if(doveIdleURL)cd.src=doveIdleURL;
     $('opened').hidden=false;
     document.body.classList.remove('scene-approach','scene-reveal');wrap.inert=false;
@@ -554,8 +585,8 @@ button.dinv:focus-visible{outline:2px solid #EBC06B;outline-offset:3px}
   }
   function render(ev,guest){
     setTheme(ev.theme);
+    var biz=ev.type==='business';finishLoading(!biz);
     $('loading').hidden=true;$('closed').hidden=false;
-    var biz=ev.type==='business';
     if(!biz&&ev.seal==='rings')$('seal').innerHTML=RINGS;
     if(guest){$('toName').textContent=guest.name;state.guest=guest;}
     else if(biz){$('toName').textContent='زبائننا الكرام';}
@@ -567,7 +598,7 @@ button.dinv:focus-visible{outline:2px solid #EBC06B;outline-offset:3px}
     if(ev.message){$('message').textContent=ev.message;$('message').hidden=false;}
     if(ev.title){document.title=ev.title+' · ظرف';}
     if(/^https:\/\//.test(ev.map_url||'')){$('map').href=ev.map_url;$('map').hidden=false;}
-    if(!biz){document.body.classList.add('invite-scene');$('inviteScenery').hidden=false;setupCal(ev);setupDove();}
+    if(!biz){setupCal(ev);setupDove();}
     var au=ev.audio_url||'';if(/^[\w.-]+\.(mp3|m4a|wav|ogg)$/i.test(au))au='audio/'+au;if(/^https:\/\//.test(au)||/^audio\//.test(au)){$('audio').src=au;$('player').hidden=false;if(ev.audio_label)$('audioLabel').textContent=ev.audio_label;}
     if(guest){setupRsvp(guest);}
     else if(!biz&&ev.plan==='featured'){setupOpenRsvp();}
