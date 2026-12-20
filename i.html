@@ -100,6 +100,60 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
 .loading{font-size:16px;color:#B9B3D0}
 .calx{font-size:15px;padding:11px 20px;margin-top:6px;text-decoration:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* القاعة الافتراضية */
+.dove-card.tap{pointer-events:auto;cursor:pointer}
+.card>.dinv{position:absolute!important}
+.dinv{position:absolute;top:calc(var(--dove-h,90px) * -0.55);left:43%;z-index:5;background:rgba(255,251,243,.95);color:#4A3412;font-size:14px;font-weight:700;padding:7px 13px;border-radius:999px 999px 999px 4px;box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:0;transform:translateY(6px);transition:opacity .5s,transform .5s;pointer-events:auto;cursor:pointer;white-space:nowrap}
+.dinv.on{opacity:1;transform:none}
+#opened.leaving{transition:opacity .7s ease;opacity:0}
+.hall{position:fixed;inset:0;z-index:50;background:#1a1208;opacity:0;transition:opacity .8s ease}
+.hall.on{opacity:1}
+.hstage{position:absolute;inset:0;overflow:hidden;background:#1a1208 url(hall-door.jpg) center/cover no-repeat}
+.hstage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:transparent}
+.hdoor{all:unset;position:absolute;inset:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hpill{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);background:rgba(255,251,243,.92);color:#4A3412;font-size:15px;font-weight:700;padding:10px 18px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.25);white-space:nowrap;pointer-events:none;animation:hpulse 2.4s ease-in-out infinite;transition:opacity .4s}
+@keyframes hpulse{0%,100%{box-shadow:0 8px 24px rgba(0,0,0,.25),0 0 0 0 rgba(255,214,140,.55)}50%{box-shadow:0 8px 24px rgba(0,0,0,.25),0 0 0 12px rgba(255,214,140,0)}}
+.hback{all:unset;position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;z-index:3;cursor:pointer;background:rgba(30,20,8,.55);color:#FFF6E6;font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.hroom{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;opacity:0;transition:opacity .9s ease;color:#3A2A12}
+.hroom.on{opacity:1}
+.hroom::before{content:"";position:fixed;inset:0;background:url(hall-bg.jpg) center/cover no-repeat;z-index:-2}
+.hroom::after{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(38,24,6,.72) 0%,rgba(38,24,6,.45) 30%,rgba(255,248,236,.5) 62%,rgba(255,248,236,.82) 100%);z-index:-1}
+.hin{max-width:460px;margin:0 auto;padding:max(64px,calc(env(safe-area-inset-top) + 56px)) 16px 40px;display:flex;flex-direction:column;gap:16px}
+.hhero{text-align:center;padding:36px 18px 30px;color:#FFF8EA;text-shadow:0 2px 16px rgba(30,18,3,.8),0 0 2px rgba(30,18,3,.6)}
+.hhero h1{color:#F6D58E}
+.hhero small{display:block;font-size:15px;letter-spacing:.5px;opacity:.95;margin-bottom:10px}
+.hhero h1{margin:0;font-family:'Amiri',serif;font-size:44px;line-height:1.35;font-weight:700}
+.hhero p{margin:12px 0 0;font-size:16px;line-height:1.7;white-space:pre-line}
+.hcard{background:rgba(255,251,243,.9);border:1px solid rgba(184,137,58,.35);border-radius:22px;padding:22px 18px;box-shadow:0 10px 30px rgba(80,50,10,.12);display:flex;flex-direction:column;gap:12px;text-align:center}
+.hcard h2{margin:0;font-family:'Amiri',serif;font-size:25px;color:#8A6320}
+.hday{display:flex;align-items:center;justify-content:center;gap:14px;color:#4A3412}
+.hday b{font-size:52px;line-height:1;color:#B8893A;font-weight:800}
+.hday span{display:flex;flex-direction:column;font-size:15px;line-height:1.5;text-align:right}
+.hmeta{margin:0;font-size:16px;line-height:1.8;white-space:pre-line;color:#4A3412}
+.hbtn{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:13px 18px;border-radius:999px;font-size:16px;font-weight:700;background:#B8893A;color:#FFF8EA}
+.hbtn.soft{background:transparent;color:#8A6320;border:1px solid rgba(184,137,58,.55)}
+.hcard .rsvp{margin:0;padding:0;border:0;background:none;color:#3A2A12}
+.hcard .rsvp h3{color:#8A6320}
+.hcard .rsvp .name-in,.hwish textarea,.hwish input{background:#FFF;color:#3A2A12;border:1px solid rgba(184,137,58,.45)}
+.hcard .rsvp .count,.hcard .rsvp .count b{color:#4A3412}
+.hcard .rsvp .step{color:#8A6320;border-color:rgba(184,137,58,.5)}
+.hcard .rsvp .btn.gold{background:#B8893A;color:#FFF8EA}
+.hcard .rsvp .btn.ghost{color:#8A6320;border-color:rgba(184,137,58,.55)}
+.hcard .rsvp .done{color:#4A3412}
+.hwish textarea,.hwish input{box-sizing:border-box;width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;outline:none}
+.hwish textarea{min-height:92px;resize:vertical}
+.hwish .note{margin:0;font-size:13px;color:#7A6446}
+.hwl{display:flex;flex-direction:column;gap:10px;text-align:right}
+.hw{display:flex;gap:10px;align-items:flex-start;background:#FFF;border:1px solid rgba(184,137,58,.25);border-radius:16px;padding:12px}
+.hw i{flex:none;width:34px;height:34px;border-radius:50%;background:#F3E3C4;color:#8A6320;font-style:normal;font-weight:800;display:flex;align-items:center;justify-content:center}
+.hw b{display:block;font-size:14px;color:#8A6320;margin-bottom:2px}
+.hw p{margin:0;font-size:15px;line-height:1.6;color:#3A2A12;white-space:pre-line;word-break:break-word}
+.hw.mine{border-style:dashed}
+.hend{text-align:center;padding:26px 10px 10px;color:#4A3412}
+.hend h2{margin:0;font-family:'Amiri',serif;font-size:30px;color:#8A6320}
+.hend p{margin:6px 0 18px;font-size:15px}
+.hfoot{display:block;text-align:center;font-size:13px;color:#7A6446;text-decoration:none;margin-top:14px}
+@media (prefers-reduced-motion: reduce){.hpill{animation:none}}
 </style>
 <link rel="stylesheet" href="themes.css">
 </head>
@@ -181,6 +235,40 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
 
   <a class="foot" href="https://zarfii.com" target="_blank" rel="noopener">صُنعت بـ<b>ظرف</b> · zarfii.com</a>
 </div>
+<div id="hall" class="hall" hidden>
+  <div class="hstage" id="hstage">
+    <video id="hvid" muted playsinline webkit-playsinline preload="none" poster="hall-door.jpg"></video>
+    <button type="button" class="hdoor" id="hdoor" aria-label="ادخل القاعة"></button>
+    <span class="hpill" id="hpill">المس الباب لدخول القاعة ✨</span>
+  </div>
+  <div class="hroom" id="hroom" hidden>
+    <div class="hin">
+      <div class="hhero"><small id="hFamily"></small><h1 id="hNames"></h1><p id="hSub"></p></div>
+      <section class="hcard"><h2>موعد الحفل</h2>
+        <div class="hday" id="hDay" hidden><b id="hDayN"></b><span><span id="hDayW"></span><span id="hDayM"></span></span></div>
+        <p class="hmeta" id="hMeta"></p>
+        <a class="hbtn" id="hMap" target="_blank" rel="noopener" hidden>📍 الموقع على الخريطة</a>
+        <a class="hbtn soft" id="hCal" hidden>📅 احفظ الموعد في تقويمك</a>
+      </section>
+      <section class="hcard" id="hMsgBox" hidden><p class="hmeta" id="hMsg"></p></section>
+      <section class="hcard" id="hRsvpSlot" hidden></section>
+      <section class="hcard hwish" id="hWish" hidden><h2>كلمة لأصحاب الفرح 💌</h2>
+        <form id="wForm" style="display:flex;flex-direction:column;gap:10px">
+          <input id="wName" type="text" maxlength="80" placeholder="اسمك" autocomplete="name">
+          <textarea id="wText" maxlength="300" placeholder="اكتب تهنئتك…"></textarea>
+          <button type="submit" class="hbtn" id="wSend">أرسل تهنئتك</button>
+          <p class="note" id="wNote">تظهر تهنئتك هنا بعد أن يراها أصحاب الحفل.</p>
+        </form>
+        <div class="hwl" id="wList"></div>
+      </section>
+      <div class="hend"><h2>بانتظاركم</h2><p id="hEndNames"></p>
+        <button type="button" class="hbtn soft" id="hBack2">↩ الرجوع إلى الظرف</button>
+        <a class="hfoot" href="https://zarfii.com" target="_blank" rel="noopener">صُنعت بـ<b>ظرف</b> · zarfii.com</a>
+      </div>
+    </div>
+  </div>
+  <button type="button" class="hback" id="hBack">↩ الظرف</button>
+</div>
 <audio id="audio" preload="none"></audio>
 <script src="zarf-config.js"></script>
 <script>
@@ -205,7 +293,7 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
   get({a:'invite',e:E,g:G,preview:q.get('preview')}).then(function(d){
     if(d&&d.expired){showExpired(d.event||{});return;}
     if(!d||!d.event){fail();return;}
-    render(d.event,d.guest||null);
+    d.event._wishes=d.wishes||[];render(d.event,d.guest||null);
   }).catch(fail);
 
   var RINGS='<svg width="46" height="46" viewBox="0 0 32 32" fill="none" stroke="#2A1E08" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="19" r="7"/><circle cx="20" cy="19" r="7"/><path d="M10 9.5l2-3 2 3" stroke-linejoin="round"/></svg>';
@@ -294,6 +382,98 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
     var dc=$('doveClosed');$('doveCard').hidden=true;
     if(doveIdleURL){dc.src=doveIdleURL;dc.hidden=false;requestAnimationFrame(function(){doveSpace(dc,$('envwrap'));});}
   }
+  /* القاعة الافتراضية */
+  var HALL={fly:'dove-fly.webp',flyN:35,vid:'hall-open.mp4'},hallEv=null,hallOn=false,flyURL='';
+  var MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+  function wishItem(w,mine){var d=document.createElement('div');d.className='hw'+(mine?' mine':'');
+    var i=document.createElement('i');i.textContent=(w.name||'؟').trim().charAt(0)||'؟';
+    var c=document.createElement('div'),b=document.createElement('b'),p=document.createElement('p');
+    b.textContent=w.name+(mine?' · بانتظار الموافقة':'');p.textContent=w.text;c.appendChild(b);c.appendChild(p);d.appendChild(i);d.appendChild(c);return d;}
+  function drawWishes(list){var box=$('wList');box.innerHTML='';var my=ls.get('zarf_w_'+E);
+    if(my&&!(list||[]).some(function(w){return w.mine;}))box.appendChild(wishItem(my,true));
+    (list||[]).forEach(function(w){box.appendChild(wishItem(w,false));});}
+  function setupHall(ev,wishes){
+    hallEv=ev;
+    var cd=$('doveCard'),card=cd.parentNode;
+    var inv=document.createElement('span');inv.className='dinv';inv.id='doveInv';inv.textContent='تفضّل معي 🤍';card.appendChild(inv);
+    cd.classList.add('tap');cd.setAttribute('aria-hidden','false');cd.setAttribute('role','button');cd.setAttribute('aria-label','ادخل القاعة');
+    cd.addEventListener('click',enterHall);inv.addEventListener('click',enterHall);
+    // محتوى القاعة
+    $('hFamily').textContent=ev.family_line||'';$('hNames').textContent=ev.names||ev.title||'';
+    $('hSub').textContent=ev.message?'':'يتشرّفون بدعوتكم لمشاركتهم الفرحة';
+    var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(ev.event_day||'');
+    if(m){var dt=new Date(Date.UTC(+m[1],+m[2]-1,+m[3]));$('hDayN').textContent=+m[3];$('hDayW').textContent=DAYS[dt.getUTCDay()];$('hDayM').textContent=MONTHS[+m[2]-1]+' '+m[1];$('hDay').hidden=false;}
+    $('hMeta').textContent=[ev.date_text,ev.venue].filter(Boolean).join('\n');
+    if(!$('map').hidden){$('hMap').href=$('map').href;$('hMap').hidden=false;}
+    if(!$('cal').hidden){var c=$('cal');$('hCal').href=c.href;if(c.getAttribute('download'))$('hCal').setAttribute('download',c.getAttribute('download'));if(c.target)$('hCal').target=c.target;$('hCal').hidden=false;}
+    if(ev.message){$('hMsg').textContent=ev.message;$('hMsgBox').hidden=false;}
+    $('hEndNames').textContent=ev.names||'';
+    // التهاني
+    $('hWish').hidden=false;
+    var gName=state.guest&&state.guest.name;if(gName){$('wName').value=gName;$('wName').hidden=true;}
+    else{var pr=ls.get('zarf_r_'+E);if(pr&&pr.name)$('wName').value=pr.name;}
+    drawWishes(wishes);
+    $('wForm').addEventListener('submit',function(e){e.preventDefault();
+      var name=$('wName').value.trim(),text=$('wText').value.trim();
+      if(!name){$('wName').focus();return;}if(!text){$('wText').focus();return;}
+      var body={a:'wish',e:E,name:name,text:text};
+      if(G)body.g=G;else{var tk=ls.get('zarf_wt_'+E);if(!tk){tk='';var ch='abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789',r=crypto.getRandomValues(new Uint8Array(16));for(var i=0;i<16;i++)tk+=ch[r[i]%ch.length];ls.set('zarf_wt_'+E,tk);}body.t=tk;}
+      if(q.get('preview')){$('wNote').textContent='هذه معاينة: لا تُحفظ التهاني.';return;}
+      $('wSend').textContent='جارٍ الإرسال…';
+      post(body).then(function(d){
+        if(!d||!d.ok)throw 0;
+        ls.set('zarf_w_'+E,{name:name,text:text});$('wText').value='';$('wSend').textContent='أرسل تهنئتك';
+        $('wNote').textContent='وصلت تهنئتك 🤍 ستظهر للجميع بعد أن يراها أصحاب الحفل.';drawWishes(wishes);
+      }).catch(function(){$('wSend').textContent='أرسل تهنئتك';$('wNote').textContent='لم تُرسل التهنئة. تحقق من الاتصال وحاول مرة أخرى.';});
+    });
+    $('hdoor').addEventListener('click',openDoor);
+    $('hBack').addEventListener('click',function(){if(history.state&&history.state.zhall)history.back();else leaveHall();});
+    $('hBack2').addEventListener('click',function(){$('hBack').click();});
+    window.addEventListener('popstate',function(){if(hallOn)leaveHall();});
+    blobURL(HALL.fly).then(function(u){flyURL=u;}).catch(function(){});
+  }
+  function showInvite(){var inv=$('doveInv');if(inv)setTimeout(function(){inv.classList.add('on');},900);}
+  function enterHall(){
+    if(hallOn)return;hallOn=true;stop();
+    var cd=$('doveCard'),inv=$('doveInv'),hall=$('hall'),seen=ls.get('zarf_hall_'+E);
+    inv.classList.remove('on');
+    var slot=$('hRsvpSlot'),rs=$('rsvp');if(!rs.hidden){slot.appendChild(rs);slot.hidden=false;}
+    try{history.pushState({zhall:1},'');}catch(x){}
+    var v=$('hvid');if(!seen&&!reduce&&!v.src){v.preload='auto';v.src=HALL.vid;}
+    function show(){
+      $('opened').classList.add('leaving');
+      setTimeout(function(){
+        $('opened').hidden=true;$('opened').classList.remove('leaving');
+        hall.hidden=false;hall.scrollTop=0;
+        if(seen||reduce){showRoom(true);}else{$('hstage').hidden=false;$('hroom').hidden=true;}
+        requestAnimationFrame(function(){requestAnimationFrame(function(){hall.classList.add('on');});});
+        window.scrollTo(0,0);
+      },reduce?0:600);
+    }
+    if(flyURL&&!reduce){cd.src=flyURL;setTimeout(show,1500);}else show();
+  }
+  function openDoor(){
+    var v=$('hvid'),done=false;$('hpill').style.opacity='0';
+    try{ls.set('zarf_hall_'+E,1);}catch(x){}
+    function go(){if(done)return;done=true;showRoom(false);}
+    v.onended=go;v.onerror=go;setTimeout(go,6500);
+    var p=v.play();if(p&&p.catch)p.catch(go);
+  }
+  function showRoom(instant){
+    var r=$('hroom');r.hidden=false;r.scrollTop=0;
+    requestAnimationFrame(function(){requestAnimationFrame(function(){r.classList.add('on');setTimeout(function(){$('hstage').hidden=true;},instant?0:900);});});
+  }
+  function leaveHall(){
+    if(!hallOn)return;hallOn=false;
+    var hall=$('hall');hall.classList.remove('on');
+    var rs=$('rsvp'),card=$('doveCard').parentNode;if(rs.parentNode!==card)card.appendChild(rs);
+    setTimeout(function(){
+      hall.hidden=true;$('hroom').hidden=true;$('hroom').classList.remove('on');$('hstage').hidden=false;$('hpill').style.opacity='';
+      var v=$('hvid');try{v.pause();v.currentTime=0;}catch(x){}
+      $('opened').hidden=false;
+      var cd=$('doveCard');if(doveIdleURL)cd.src=doveIdleURL;showInvite();
+    },reduce?0:500);
+  }
   function render(ev,guest){
     setTheme(ev.theme);
     $('loading').hidden=true;$('closed').hidden=false;
@@ -313,6 +493,7 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
     var au=ev.audio_url||'';if(/^[\w.-]+\.(mp3|m4a|wav|ogg)$/i.test(au))au='audio/'+au;if(/^https:\/\//.test(au)||/^audio\//.test(au)){$('audio').src=au;$('player').hidden=false;if(ev.audio_label)$('audioLabel').textContent=ev.audio_label;}
     if(guest){setupRsvp(guest);}
     else if(!biz&&ev.plan==='featured'){setupOpenRsvp();}
+    if(!biz)setupHall(ev,ev._wishes);
     if(!guest&&!q.get('preview')){var k='zarf_open_'+E,seen=false;try{seen=sessionStorage.getItem(k);sessionStorage.setItem(k,'1');}catch(x){}if(!seen)hit('open');}
   }
 
@@ -333,7 +514,7 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
 
   /* الظرف */
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  $('openEnv').addEventListener('click',function(){track('InviteOpen');$('closed').hidden=true;$('opened').hidden=false;doveToCard();if(!$('player').hidden&&!reduce)play();});
+  $('openEnv').addEventListener('click',function(){track('InviteOpen');$('closed').hidden=true;$('opened').hidden=false;doveToCard();showInvite();if(!$('player').hidden&&!reduce)play();});
   $('closeEnv').addEventListener('click',function(){stop();$('opened').hidden=true;$('closed').hidden=false;doveToEnvelope();});
 
   /* المشغّل */

@@ -218,6 +218,20 @@ body{padding-top:env(safe-area-inset-top)}
       <div class="row"><button class="btn ghost small" id="tplReset" type="button">استرجاع النص الأصلي</button></div>
     </details>
     </div>
+
+    <div class="box" id="wishBox" hidden>
+      <div class="row" style="justify-content:space-between">
+        <h2>تهاني الضيوف 💌</h2>
+        <span class="muted" id="wCount" style="font-size:14px"></span>
+      </div>
+      <p class="note">تصلك التهاني التي يكتبها ضيوفك في قاعة الدعوة. لا تظهر لبقية الضيوف إلا بعد أن تضغط «إظهار».</p>
+      <div class="tabs" role="group" aria-label="تصفية التهاني">
+        <button class="tab" data-wf="pending" aria-pressed="true">جديدة</button>
+        <button class="tab" data-wf="shown" aria-pressed="false">ظاهرة</button>
+        <button class="tab" data-wf="hidden" aria-pressed="false">مخفية</button>
+      </div>
+      <div class="list" id="wList"></div>
+    </div>
   </div>
 </div>
 <div class="toast" id="toast" hidden role="status"></div>
@@ -254,6 +268,7 @@ body{padding-top:env(safe-area-inset-top)}
       $('sub').textContent=[d.event.names&&d.event.title?d.event.names:'',d.event.date_text,d.event.venue].filter(Boolean).join(' · ');
       document.title=($('title').textContent)+' · لوحة ظرف';
       setupInstall();
+      if(d.event.type!=='business')drawWishes(d);
       if(d.event.type==='business'){drawBiz(d);return;}
       if(d.event.plan==='featured'||d.event.plan==='basic'){drawReport(d);return;}
       draw();
@@ -280,6 +295,32 @@ body{padding-top:env(safe-area-inset-top)}
     var name=ev.type==='business'?(ev.shop||ev.title):(ev.names||ev.title);
     if(name)$('expTitle').textContent='انتهت صلاحية لوحة '+name;
     $('extendBtn').href='https://wa.me/12167701496?text='+encodeURIComponent('مرحباً، أريد تمديد لوحة ظرف'+(name?' ('+name+')':'')+' · رقم الدعوة: '+E);
+  }
+
+  var wFilter='pending';
+  function drawWishes(d){
+    var ws=d.wishes||[],box=$('wList');$('wishBox').hidden=false;
+    var pend=ws.filter(function(w){return w.status==='pending';}).length;
+    $('wCount').textContent=pend?pend+' بانتظار موافقتك':'';
+    document.querySelectorAll('[data-wf]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.wf===wFilter));b.onclick=function(){wFilter=b.dataset.wf;drawWishes(data);};});
+    box.innerHTML='';
+    var list=ws.filter(function(w){return w.status===wFilter;});
+    if(!list.length){var e=document.createElement('p');e.className='muted';e.style.margin='6px 0';e.textContent=wFilter==='pending'?'لا توجد تهاني جديدة.':'لا شيء هنا.';box.appendChild(e);return;}
+    list.forEach(function(w){
+      var it=document.createElement('div');it.style.cssText='background:#11131B;border:1px solid #262A3A;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px';
+      var b=document.createElement('b');b.textContent=w.name;var p=document.createElement('p');p.style.cssText='margin:0;line-height:1.7;white-space:pre-line;overflow-wrap:anywhere';p.textContent=w.text;
+      var row=document.createElement('div');row.className='row';
+      function act(label,cls,st){var x=document.createElement('button');x.type='button';x.className='btn small '+cls;x.textContent=label;
+        x.onclick=function(){if(st==='delete'&&!confirm('حذف هذه التهنئة نهائياً؟'))return;x.disabled=true;
+          post({a:'wishStatus',e:E,k:K,id:w.id,status:st}).then(function(r){if(!r||!r.ok)throw 0;
+            if(st==='delete')data.wishes=data.wishes.filter(function(o){return o.id!==w.id;});else w.status=st;
+            drawWishes(data);toast(st==='shown'?'ظهرت للضيوف':st==='hidden'?'أُخفيت':'حُذفت');}).catch(function(){x.disabled=false;toast('تعذّر الحفظ، حاول مرة أخرى');});};
+        row.appendChild(x);}
+      if(w.status!=='shown')act('إظهار','gold','shown');
+      if(w.status!=='hidden')act('إخفاء','ghost','hidden');
+      act('حذف','ghost','delete');
+      it.appendChild(b);it.appendChild(p);it.appendChild(row);box.appendChild(it);
+    });
   }
 
   var rFilter='all';
