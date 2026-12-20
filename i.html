@@ -29,6 +29,11 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
 .seal i{display:block;width:3px;border-radius:2px;background:#2A1E08}
 .seal i:nth-child(1){height:12px}.seal i:nth-child(2){height:22px}.seal i:nth-child(3){height:16px}.seal i:nth-child(4){height:26px}.seal i:nth-child(5){height:14px}
 .seal{gap:3px}
+.seal svg.dv{stroke:none!important;display:block}
+#player .bars{display:none}
+#player .play{width:40px;height:40px;box-shadow:0 0 14px rgba(255,184,77,.30);align-self:center}
+#player .play svg{width:15px;height:15px}
+#player .time{display:flex;flex-direction:column;align-items:flex-start;gap:1px;font-size:13px;line-height:1.3}
 .seal{position:absolute;top:56%;left:50%;transform:translate(-50%,-50%);width:80px;height:80px;border-radius:50%;
   background:radial-gradient(circle at 35% 30%,#FFD27A 0%,#FFB84D 55%,#F09A2A 100%);box-shadow:0 0 36px rgba(255,184,77,.40);
   color:#2A1E08;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;animation:pulse 2.4s ease-in-out infinite}
@@ -134,7 +139,7 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
       <div class="meta" id="meta"></div>
       <div class="msg" id="message" hidden></div>
 
-      <div id="player" hidden style="display:flex;flex-direction:column;gap:8px">
+      <div id="player" hidden style="display:flex;flex-direction:row;align-items:center;justify-content:center;gap:10px">
         <div class="bars" id="bars" aria-hidden="true"></div>
         <button type="button" class="play" id="playBtn" aria-label="تشغيل">
           <svg id="iPlay" width="22" height="22" viewBox="0 0 24 24" fill="#2A1E08" aria-hidden="true"><path d="M17 5v14L6 12z"/></svg>
@@ -305,7 +310,7 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
     if(ev.title){document.title=ev.title+' · ظرف';}
     if(/^https:\/\//.test(ev.map_url||'')){$('map').href=ev.map_url;$('map').hidden=false;}
     if(!biz){setupCal(ev);setupDove();}
-    var au=ev.audio_url||'';if(/^[\w.-]+\.(mp3|m4a|wav|ogg)$/i.test(au))au='audio/'+au;if(/^https:\/\//.test(au)||/^audio\//.test(au)){$('audio').src=au;$('player').hidden=false;if(ev.audio_label)$('audioLabel').textContent=' · '+ev.audio_label;}
+    var au=ev.audio_url||'';if(/^[\w.-]+\.(mp3|m4a|wav|ogg)$/i.test(au))au='audio/'+au;if(/^https:\/\//.test(au)||/^audio\//.test(au)){$('audio').src=au;$('player').hidden=false;if(ev.audio_label)$('audioLabel').textContent=ev.audio_label;}
     if(guest){setupRsvp(guest);}
     else if(!biz&&ev.plan==='featured'){setupOpenRsvp();}
     if(!guest&&!q.get('preview')){var k='zarf_open_'+E,seen=false;try{seen=sessionStorage.getItem(k);sessionStorage.setItem(k,'1');}catch(x){}if(!seen)hit('open');}

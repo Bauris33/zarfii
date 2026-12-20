@@ -148,7 +148,7 @@ select{background:#11131B;color:#F3F1EC;border:1px solid #33374A;border-radius:1
         </div>
         <label>رابط الخريطة<small>انسخه من خرائط Google ← مشاركة</small><input name="map_url" dir="ltr" inputmode="url" placeholder="https://maps.app.goo.gl/..."></label>
         <div class="two">
-          <label>ملف الصوت<small>ارفعه إلى مجلد audio في المستودع واكتب اسمه، مثل: khalid-sara.mp3</small><input name="audio_url" dir="ltr" placeholder="khalid-sara.mp3"></label>
+          <label>ملف الصوت<small>اختر zaffa.mp3 للزفّة الجاهزة، أو ارفع ملفاً إلى مجلد audio واكتب اسمه</small><input name="audio_url" dir="ltr" placeholder="zaffa.mp3" list="audioList"><datalist id="audioList"><option value="zaffa.mp3">زفّة</option></datalist></label>
           <label>وصف الصوت<small>مثل: زفّة العرسان</small><input name="audio_label" maxlength="60"></label>
         </div>
         <div class="two">
@@ -324,6 +324,7 @@ select{background:#11131B;color:#F3F1EC;border:1px solid #33374A;border-radius:1
   $('form').addEventListener('input',preview);
   $('form').querySelectorAll('input[name=type]').forEach(function(r){r.addEventListener('change',applyType);});
   $('form').querySelectorAll('input[name=plan]').forEach(function(r){r.addEventListener('change',planHint);});
+  F('audio_url').addEventListener('change',function(){if(F('audio_url').value.trim()==='zaffa.mp3'&&!F('audio_label').value.trim()){F('audio_label').value='زفّة العرسان';preview();}});
   F('event_day').addEventListener('change',autoExp);F('ends_local').addEventListener('change',autoExp);
   F('expires_local').addEventListener('input',function(){expManual=true;});
   $('form').addEventListener('submit',function(ev){
