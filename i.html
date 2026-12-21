@@ -99,7 +99,12 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
 .foot{margin-top:28px;font-size:13px;color:#6F6A86;text-decoration:none}
 .foot b{color:#B9B3D0}
 .loading{font-size:16px;color:#B9B3D0}
-.calx{font-size:15px;padding:11px 20px;margin-top:6px;text-decoration:none}
+.meta-date.with-calendar{display:flex;align-items:center;justify-content:center;gap:4px}
+.cal-icon{display:inline-flex;flex:none;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;color:inherit;text-decoration:none;opacity:.9}
+.cal-icon svg,.hcal svg{width:19px;height:19px;flex:none}
+.cal-icon:focus-visible,.hcal:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.hcal{display:inline-flex;align-items:center;justify-content:center;align-self:center;gap:7px;min-height:44px;padding:4px 10px;color:#8A6320;font-size:14px;font-weight:500;text-decoration:none}
+.hcal:hover{text-decoration:underline}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* القاعة الافتراضية */
 .dove-card.tap{pointer-events:auto;cursor:pointer}
@@ -136,11 +141,22 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
 .hornament::after{transform:scaleX(-1)}
 .hcard{background:rgba(255,251,243,.9);border:1px solid rgba(184,137,58,.35);border-radius:22px;padding:22px 18px;box-shadow:0 10px 30px rgba(80,50,10,.12);display:flex;flex-direction:column;gap:12px;text-align:center}
 .hcard h2{margin:0;font-family:'Amiri',serif;font-size:25px;color:#8A6320}
+/* بطاقة الدعوة والدعاء — داخل القاعة فقط */
+.hinvitation{text-align:center;padding:10px 12px 22px;color:#4A3412}
+.hinvitation .hornament{margin-bottom:12px}
+.hinvitation h2{margin:0 0 12px;font-family:'Amiri',serif;font-size:30px;font-weight:700;color:#8A6320}
+.hinvitation p{margin:0;font-size:17px;line-height:1.95}
+.hend .hprayer{margin:0;padding:10px 12px 0;text-align:center;font-family:'Amiri',serif;font-size:clamp(23px,6vw,28px);line-height:1.9;color:#8A6320;overflow-wrap:break-word}
+.hbtn:focus-visible{outline:2px solid #8A6320;outline-offset:4px}
 .hday{display:flex;align-items:center;justify-content:center;gap:14px;color:#4A3412}
 .hday b{font-size:52px;line-height:1;color:#B8893A;font-weight:800}
 .hday span{display:flex;flex-direction:column;font-size:15px;line-height:1.5;text-align:right}
 .hmeta{margin:0;font-size:16px;line-height:1.8;white-space:pre-line;color:#4A3412}
 .hbtn{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:13px 18px;border-radius:999px;font-size:16px;font-weight:700;background:#B8893A;color:#FFF8EA}
+.hreturn{display:flex;align-items:center;justify-content:center;gap:10px;align-self:center;width:100%;max-width:310px;min-height:52px;padding:13px 22px;background:#A77932;border:1px solid #A77932;color:#FFF8EA;font-weight:500;font-size:18px}
+.hreturn svg{width:23px;height:23px;flex:none}
+.hmusic{all:unset;box-sizing:border-box;position:absolute;top:max(14px,env(safe-area-inset-top));left:14px;z-index:3;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:rgba(30,20,8,.65);color:#FFF6E6;cursor:pointer;backdrop-filter:blur(6px)}
+.hmusic svg{width:22px;height:22px}.hmusic:focus-visible{outline:2px solid #EBC06B;outline-offset:3px}
 .hbtn.soft{background:transparent;color:#8A6320;border:1px solid rgba(184,137,58,.55)}
 .hcard .rsvp{margin:0;padding:0;border:0;background:none;color:#3A2A12}
 .hcard .rsvp h3{color:#8A6320}
@@ -182,10 +198,9 @@ body.invite-scene>.wrap{position:relative;z-index:1;transition:opacity .7s ease,
 body.invite-scene .arrive::before{inset:3%;background:radial-gradient(ellipse,rgba(255,216,148,.27),transparent 68%)}
 body.invite-scene .arrive span,body.invite-scene .hint{color:#fff6e6;background:rgba(21,17,28,.76);border:1px solid rgba(255,221,160,.23);padding:8px 15px;border-radius:999px;text-shadow:0 1px 3px #20171b}
 body.invite-scene .foot{color:#f0d8b1;background:rgba(21,17,28,.72);padding:6px 12px;border-radius:999px}body.invite-scene .foot b{color:#fff6e6}
-body.invite-scene #cal{background:rgba(21,17,28,.76);color:#fff6e6;border-color:rgba(255,221,160,.35)}
-body.invite-scene[data-theme="rose"] .arrive span,body.invite-scene[data-theme="rose"] .hint,body.invite-scene[data-theme="rose"] .foot,body.invite-scene[data-theme="rose"] #cal{background:rgba(255,247,249,.94);color:#73434F;text-shadow:none;border-color:#E8C0CA}
+body.invite-scene[data-theme="rose"] .arrive span,body.invite-scene[data-theme="rose"] .hint,body.invite-scene[data-theme="rose"] .foot{background:rgba(255,247,249,.94);color:#73434F;text-shadow:none;border-color:#E8C0CA}
 body.invite-scene[data-theme="rose"] .foot b{color:#5A2633}
-body.invite-scene[data-theme="white"] .arrive span,body.invite-scene[data-theme="white"] .hint,body.invite-scene[data-theme="white"] .foot,body.invite-scene[data-theme="white"] #cal{background:rgba(255,255,255,.94);color:#34405a;text-shadow:none;border-color:#D5DAE2}
+body.invite-scene[data-theme="white"] .arrive span,body.invite-scene[data-theme="white"] .hint,body.invite-scene[data-theme="white"] .foot{background:rgba(255,255,255,.94);color:#34405a;text-shadow:none;border-color:#D5DAE2}
 body.invite-scene[data-theme="white"] .foot b{color:#22304D}
 body.scene-approach #inviteScenery .scene-photo{filter:blur(0) saturate(1);transform:scale(1)}
 body.scene-approach #inviteScenery .scene-veil,body.scene-approach #inviteScenery .scene-light{opacity:0}
@@ -246,7 +261,7 @@ button.dinv:focus-visible{outline:2px solid #EBC06B;outline-offset:3px}
       <button type="button" class="lock" id="closeEnv"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#FF7878" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>أغلق</button>
       <span class="pill" id="family" hidden></span>
       <div class="names" id="names"></div>
-      <div class="meta" id="meta"></div>
+      <div class="meta" id="meta"><div id="metaDate" class="meta-date" hidden><span id="metaDateText"></span><a id="cal" class="cal-icon" aria-label="احفظ الموعد في تقويمك" title="احفظ الموعد في تقويمك" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18m-9 3v5m-2.5-2.5h5"/></svg></a></div><div id="metaVenue" hidden></div></div>
       <div class="msg" id="message" hidden></div>
 
       <div id="player" hidden style="display:flex;flex-direction:row;align-items:center;justify-content:center;gap:10px">
@@ -286,7 +301,6 @@ button.dinv:focus-visible{outline:2px solid #EBC06B;outline-offset:3px}
         <p class="err" id="rsvpErr" hidden style="margin:0">لم يُحفظ ردك. تحقق من الاتصال وحاول مرة أخرى.</p>
       </div>
     </div>
-    <a id="cal" class="btn ghost calx" hidden>📅 احفظ الموعد في تقويمك</a>
   </div>
 
   <a class="foot" href="https://zarfii.com" target="_blank" rel="noopener">صُنعت بـ<b>ظرف</b> · zarfii.com</a>
@@ -304,12 +318,16 @@ button.dinv:focus-visible{outline:2px solid #EBC06B;outline-offset:3px}
     </header>
     <div class="hdetails" id="hDetails" tabindex="-1">
     <div class="hin">
-      <div class="hornament" aria-hidden="true">❖</div>
+      <section class="hinvitation" aria-labelledby="hInviteTitle">
+        <div class="hornament" aria-hidden="true">◆</div>
+        <h2 id="hInviteTitle">بطاقة دعوة</h2>
+        <p>بقلوبٍ مفعمةٍ بالفرح والسرور، نتشرّف بدعوتكم لمشاركتنا أجمل لحظات حياتنا في حفل زفافنا. حضوركم شرفٌ لنا وبهجةٌ تكتمل بها فرحتنا.</p>
+      </section>
       <section class="hcard"><h2>موعد الحفل</h2>
         <div class="hday" id="hDay" hidden><b id="hDayN"></b><span><span id="hDayW"></span><span id="hDayM"></span></span></div>
         <p class="hmeta" id="hMeta"></p>
-        <a class="hbtn" id="hMap" target="_blank" rel="noopener" hidden>📍 الموقع على الخريطة</a>
-        <a class="hbtn soft" id="hCal" hidden>📅 احفظ الموعد في تقويمك</a>
+        <a id="hCal" class="hcal" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18m-9 3v5m-2.5-2.5h5"/></svg><span>احفظ الموعد في تقويمك</span></a>
+        <button type="button" class="hbtn hreturn" id="hBack2"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg><span>العودة إلى الظرف</span></button>
       </section>
       <section class="hcard" id="hMsgBox" hidden><p class="hmeta" id="hMsg"></p></section>
       <section class="hcard" id="hRsvpSlot" hidden></section>
@@ -323,15 +341,18 @@ button.dinv:focus-visible{outline:2px solid #EBC06B;outline-offset:3px}
         <div class="hwl" id="wList"></div>
       </section>
       <div class="hend"><h2>بانتظاركم</h2><p id="hEndNames"></p>
-        <button type="button" class="hbtn soft" id="hBack2">↩ الرجوع إلى الظرف</button>
+        <p class="hprayer">اللّهُمَّ بارِكْ لهُما وبارِكْ عليهِما واجمَعْ بينهُما في خير</p>
         <a class="hfoot" href="https://zarfii.com" target="_blank" rel="noopener">صُنعت بـ<b>ظرف</b> · zarfii.com</a>
       </div>
     </div>
     </div>
   </div>
   <button type="button" class="hback" id="hBack">↩ الظرف</button>
+  <button type="button" class="hmusic" id="hMusicToggle" aria-label="تشغيل موسيقى القاعة" aria-pressed="false" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13M9 8l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="17" cy="16" rx="3" ry="2"/><path id="hMusicSlash" d="M3 3l18 18"/></svg></button>
 </div>
 <audio id="audio" preload="none"></audio>
+<audio id="hallMusic" preload="none" loop></audio>
+<audio id="doorSound" preload="none"></audio>
 <script src="zarf-config.js"></script>
 <script>
 (function(){
@@ -373,7 +394,7 @@ button.dinv:focus-visible{outline:2px solid #EBC06B;outline-offset:3px}
     $('expTitle').textContent=biz?'انتهى هذا العرض':'انتهت هذه المناسبة 🤍';
     $('expSub').textContent=biz?(ev.shop?'شكراً لاهتمامك بعروض '+ev.shop:''):(ev.names?'شكراً لكل من شاركنا فرحة '+ev.names:'');
   }
-  function setupCal(ev){
+  function setupCal(ev,hasHall){
     if(!/^\d{4}-\d{2}-\d{2}$/.test(ev.event_day||''))return;
     var off=(/([+-]\d\d:\d\d)$/.exec(ev.expires_at||'')||[0,'+03:00'])[1];
     var title=ev.title||(ev.names?'حفل '+ev.names:'مناسبة'),loc=ev.venue||'',link=location.href.replace(/[?&]preview=1/,'');
@@ -383,7 +404,7 @@ button.dinv:focus-visible{outline:2px solid #EBC06B;outline-offset:3px}
     if(allDay){var n=new Date(ev.event_day+'T00:00:00Z');n.setUTCDate(n.getUTCDate()+1);start=d;end=n.toISOString().slice(0,10).replace(/-/g,'');}
     else{var t0=Date.parse(ev.event_day+'T'+ev.event_time+':00'+off);start=z(t0);end=z(t0+4*3600e3);}
     var ios=/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)&&!/Android/.test(navigator.userAgent);
-    var a=$('cal');
+    var a=$(hasHall?'hCal':'cal');
     if(ios){
       function esc(s){return String(s).replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/([,;])/g,'\\$1');}
       var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//zarfii//ar','BEGIN:VEVENT','UID:'+(ev.id||'z')+'@zarfii.com','DTSTAMP:'+z(Date.now()),
@@ -395,6 +416,11 @@ button.dinv:focus-visible{outline:2px solid #EBC06B;outline-offset:3px}
       a.target='_blank';a.rel='noopener';
     }
     a.hidden=false;
+    if(!hasHall){
+      if(!$('metaDateText').textContent)$('metaDateText').textContent=ev.event_day;
+      $('metaDate').hidden=false;
+      $('metaDate').classList.add('with-calendar');
+    }
   }
   var DOVE={carry:'dove-carry.webp',idle:'dove-idle.webp',ms:83,n:61,land:26,ar:265/372},doveIdleURL='',doveReady=false;
   var TRK=[[354.1,38.3,26.1,1.8],[366.0,15.9,27.2,10.8],[348.3,9.5,28.9,21.6],[310.7,15.2,32.5,25.2],[283.7,32.6,38.2,25.2],[271.2,67.7,48.0,25.2],[248.9,109.6,58.1,22.2],[225.4,134.8,69.8,21.0],[201.2,160.1,78.8,23.4],[194.9,190.4,87.5,25.2],[185.9,218.6,100.7,23.4],[176.2,242.1,119.0,20.4],[175.9,268.5,132.6,18.0],[179.7,293.7,141.0,17.4],[188.1,317.9,147.4,16.2],[200.0,331.8,165.1,13.8],[215.4,335.3,190.6,11.4],[232.0,332.5,213.6,8.4],[251.3,331.1,222.7,4.8],[270.8,329.1,224.3,1.8],[280.3,319.6,233.8,-1.2],[282.1,308.5,248.1,-3.0],[282.3,307.9,265.0,-3.6],[288.5,332.6,276.6,-1.8],[293.7,369.0,283.3,-0.6],[296.7,391.8,285.0,-0.0],[297.5,395.4,285.0,-0.0],[297.5,395.8,285.0,-0.0],[297.5,397.4,285.0,-0.0],[297.5,398.6,285.0,-0.0],[297.5,398.2,285.0,-0.0],[297.5,397.4,285.0,-0.0],[297.5,397.0,285.0,-0.0],[297.5,397.0,285.0,-0.0],[297.5,397.0,285.0,-0.0],[297.5,397.0,285.0,-0.0],[297.5,397.0,285.0,-0.0],[297.5,397.0,285.0,-0.0],[297.5,397.0,285.0,-0.0],[297.5,397.0,285.0,-0.0],[297.5,397.0,285.0,-0.0],[297.5,397.0,285.0,-0.0],[297.5,397.0,285.0,-0.0],[297.5,397.0,285.0,-0.0],[297.5,397.0,285.0,-0.0],[297.5,397.0,285.0,-0.0],[297.5,397.0,285.0,-0.0],[297.5,397.0,285.0,-0.0],[297.5,397.0,285.0,-0.0],[297.5,397.0,285.0,-0.0],[297.5,397.0,285.0,-0.0],[297.5,397.0,285.0,-0.0],[297.5,397.0,285.0,-0.0],[297.5,397.0,285.0,-0.0],[297.5,397.0,285.0,-0.0],[297.5,397.0,285.0,-0.0],[297.5,397.0,285.0,-0.0],[297.5,397.0,285.0,-0.0],[297.5,397.0,285.0,-0.0],[297.5,397.0,285.0,-0.0],[297.5,397.0,285.0,-0.0]];
@@ -450,7 +476,7 @@ button.dinv:focus-visible{outline:2px solid #EBC06B;outline-offset:3px}
     if(doveIdleURL){dc.src=doveIdleURL;dc.hidden=false;requestAnimationFrame(function(){doveSpace(dc,$('envwrap'));});}
   }
   /* القاعة الافتراضية */
-  var HALL={fly:'dove-fly.webp',flyN:35,vid:'hall-open.mp4'},hallEv=null,hallOn=false,flyURL='',hallRun=0,doorBusy=false,hallScroll=0,hallLeaving=false;
+  var HALL={fly:'dove-fly.webp',flyN:35,vid:'hall-open.mp4',doorSound:'audio/hall-door-open.mp3'},hallEv=null,hallOn=false,flyURL='',hallRun=0,doorBusy=false,hallScroll=0,hallLeaving=false;
   var MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
   function wishItem(w,mine){var d=document.createElement('div');d.className='hw'+(mine?' mine':'');
     var i=document.createElement('i');i.textContent=(w.name||'؟').trim().charAt(0)||'؟';
@@ -459,8 +485,25 @@ button.dinv:focus-visible{outline:2px solid #EBC06B;outline-offset:3px}
   function drawWishes(list){var box=$('wList');box.innerHTML='';var my=ls.get('zarf_w_'+E);
     if(my&&!(list||[]).some(function(w){return w.mine;}))box.appendChild(wishItem(my,true));
     (list||[]).forEach(function(w){box.appendChild(wishItem(w,false));});}
+  // مسار صوتي مستقل عن صوت الظرف. التشغيل استجابة للمس المستخدم.
+  function hallAudioSource(value){
+    var a=String(value||'').trim();
+    if(/^[\w.-]+\.(mp3|m4a|wav|ogg)$/i.test(a))return 'audio/'+a;
+    if(/^audio\/[\w.-]+\.(mp3|m4a|wav|ogg)$/i.test(a)||/^https:\/\/[^\s]+$/i.test(a))return a;
+    return '';
+  }
+  function updateHallMusic(){var a=$('hallMusic'),b=$('hMusicToggle'),on=!a.paused&&!a.ended;
+    b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',on?'إيقاف موسيقى القاعة':'تشغيل موسيقى القاعة');$('hMusicSlash').style.display=on?'none':'';}
+  function startHallMusic(){var a=$('hallMusic');if(!hallOn||!a.getAttribute('src'))return;
+    try{var p=a.play();if(p&&p.then)p.then(function(){if(!hallOn)a.pause();updateHallMusic();}).catch(updateHallMusic);}catch(x){updateHallMusic();}}
+  function stopHallAudio(){['hallMusic','doorSound'].forEach(function(id){var a=$(id);a.pause();try{a.currentTime=0;}catch(x){}});updateHallMusic();$('hMusicToggle').hidden=true;}
   function setupHall(ev,wishes){
     hallEv=ev;
+    var music=$('hallMusic'),effect=$('doorSound'),src=hallAudioSource(ev.hall_audio_url);
+    if(src){music.src=src;music.preload='auto';music.volume=.65;}
+    effect.src=HALL.doorSound;effect.preload='auto';effect.volume=.85;
+    ['play','pause','ended','error'].forEach(function(n){music.addEventListener(n,updateHallMusic);});
+    $('hMusicToggle').addEventListener('click',function(){if(music.paused)startHallMusic();else music.pause();});
     var cd=$('doveCard'),card=cd.parentNode;
     var inv=document.createElement('button');inv.type='button';inv.className='dinv';inv.id='doveInv';inv.textContent='تفضّل معي 🤍';inv.setAttribute('aria-label','تفضّل معي إلى القاعة');card.appendChild(inv);
     cd.classList.add('tap');cd.setAttribute('aria-hidden','false');cd.setAttribute('role','button');cd.setAttribute('aria-label','ادخل القاعة');
@@ -470,9 +513,7 @@ button.dinv:focus-visible{outline:2px solid #EBC06B;outline-offset:3px}
     $('hSub').textContent=ev.message?'':'يتشرّفون بدعوتكم لمشاركتهم الفرحة';
     var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(ev.event_day||'');
     if(m){var dt=new Date(Date.UTC(+m[1],+m[2]-1,+m[3]));$('hDayN').textContent=+m[3];$('hDayW').textContent=DAYS[dt.getUTCDay()];$('hDayM').textContent=MONTHS[+m[2]-1]+' '+m[1];$('hDay').hidden=false;}
-    $('hMeta').textContent=[ev.date_text,ev.venue].filter(Boolean).join('\n');
-    if(!$('map').hidden){$('hMap').href=$('map').href;$('hMap').hidden=false;}
-    if(!$('cal').hidden){var c=$('cal');$('hCal').href=c.href;if(c.getAttribute('download'))$('hCal').setAttribute('download',c.getAttribute('download'));if(c.target)$('hCal').target=c.target;$('hCal').hidden=false;}
+    $('hMeta').textContent=ev.date_text||'';
     if(ev.message){$('hMsg').textContent=ev.message;$('hMsgBox').hidden=false;}
     $('hEndNames').textContent=ev.names||'';
     // التهاني
@@ -511,6 +552,7 @@ button.dinv:focus-visible{outline:2px solid #EBC06B;outline-offset:3px}
     var run=++hallRun,cd=$('doveCard'),inv=$('doveInv'),hall=$('hall'),seen=ls.get('zarf_hall_'+E),wrap=document.querySelector('.wrap');
     hallScroll=window.scrollY||0;
     inv.classList.remove('on');
+    if(seen||reduce)startHallMusic();
     try{history.pushState({zhall:1},'');}catch(x){}
     var v=$('hvid');if(!seen&&!reduce&&!v.getAttribute('src')){v.preload='auto';v.src=HALL.vid;}
     var opened=$('opened'),rect=opened.getBoundingClientRect();
@@ -557,19 +599,23 @@ button.dinv:focus-visible{outline:2px solid #EBC06B;outline-offset:3px}
     $('hdoor').disabled=true;
     var slot=$('hRsvpSlot'),rs=$('rsvp');if(!rs.hidden&&rs.parentNode!==slot){slot.appendChild(rs);slot.hidden=false;}
     try{ls.set('zarf_hall_'+E,1);}catch(x){}
+    // الصوتان يبدأان من لمسة الباب نفسها لتوافق قيود التشغيل التلقائي على الهاتف.
+    var effect=$('doorSound');try{effect.currentTime=0;var fx=effect.play();if(fx&&fx.catch)fx.catch(function(){});}catch(x){}
+    startHallMusic();
     function go(){if(done||!hallOn||run!==hallRun)return;done=true;showRoom(false);}
     v.onended=go;v.onerror=go;setTimeout(go,6500);
     try{var p=v.play();if(p&&p.catch)p.catch(go);}catch(x){go();}
   }
   function showRoom(instant){
     var r=$('hroom'),run=hallRun;r.hidden=false;r.scrollTop=0;
+    $('hMusicToggle').hidden=!$('hallMusic').getAttribute('src');updateHallMusic();
     requestAnimationFrame(function(){requestAnimationFrame(function(){
       if(!hallOn||run!==hallRun)return;
       r.classList.add('on');setTimeout(function(){if(hallOn&&run===hallRun)$('hstage').hidden=true;},instant?0:900);
     });});
   }
   function leaveHall(){
-    if(!hallOn)return;hallOn=false;hallLeaving=true;++hallRun;
+    if(!hallOn)return;hallOn=false;hallLeaving=true;++hallRun;stopHallAudio();
     var hall=$('hall'),wrap=document.querySelector('.wrap'),wasVisible=!hall.hidden;
     var rs=$('rsvp'),card=$('doveCard').parentNode;if(rs.parentNode!==card)card.insertBefore(rs,$('doveInv'));
     clearFlight();
@@ -585,7 +631,8 @@ button.dinv:focus-visible{outline:2px solid #EBC06B;outline-offset:3px}
   }
   function render(ev,guest){
     setTheme(ev.theme);
-    var biz=ev.type==='business';finishLoading(!biz);
+    var biz=ev.type==='business',hasHall=!biz&&(ev.hall_template==null||ev.hall_template===''||ev.hall_template==='classic_wedding');
+    document.body.setAttribute('data-hall-template',hasHall?'classic_wedding':'none');finishLoading(hasHall);
     $('loading').hidden=true;$('closed').hidden=false;
     if(!biz&&ev.seal==='rings')$('seal').innerHTML=RINGS;
     if(guest){$('toName').textContent=guest.name;state.guest=guest;}
@@ -594,15 +641,16 @@ button.dinv:focus-visible{outline:2px solid #EBC06B;outline-offset:3px}
     if(line){$('family').textContent=line;$('family').hidden=false;}
     $('names').textContent=(biz?ev.offer:ev.names)||ev.title||'';
     if(biz)setupBiz(ev);
-    $('meta').textContent=[ev.date_text,ev.venue].filter(Boolean).join('\n');
+    $('metaDateText').textContent=ev.date_text||'';$('metaDate').hidden=!ev.date_text;
+    $('metaVenue').textContent=ev.venue||'';$('metaVenue').hidden=!ev.venue;
     if(ev.message){$('message').textContent=ev.message;$('message').hidden=false;}
     if(ev.title){document.title=ev.title+' · ظرف';}
     if(/^https:\/\//.test(ev.map_url||'')){$('map').href=ev.map_url;$('map').hidden=false;}
-    if(!biz){setupCal(ev);setupDove();}
+    if(!biz){setupCal(ev,hasHall);setupDove();}
     var au=ev.audio_url||'';if(/^[\w.-]+\.(mp3|m4a|wav|ogg)$/i.test(au))au='audio/'+au;if(/^https:\/\//.test(au)||/^audio\//.test(au)){$('audio').src=au;$('player').hidden=false;if(ev.audio_label)$('audioLabel').textContent=ev.audio_label;}
     if(guest){setupRsvp(guest);}
     else if(!biz&&ev.plan==='featured'){setupOpenRsvp();}
-    if(!biz)setupHall(ev,ev._wishes);
+    if(hasHall)setupHall(ev,ev._wishes);
     if(!guest&&!q.get('preview')){var k='zarf_open_'+E,seen=false;try{seen=sessionStorage.getItem(k);sessionStorage.setItem(k,'1');}catch(x){}if(!seen)hit('open');}
   }
 
