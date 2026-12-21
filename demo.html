@@ -402,6 +402,19 @@ button.dinv:focus-visible{outline:2px solid var(--bubble-ink);outline-offset:3px
     $('expTitle').textContent=biz?'انتهى هذا العرض':'انتهت هذه المناسبة 🤍';
     $('expSub').textContent=biz?(ev.shop?'شكراً لاهتمامك بعروض '+ev.shop:''):(ev.names?'شكراً لكل من شاركنا فرحة '+ev.names:'');
   }
+  // Display-only date: retain the full stored date for the hall and calendar.
+  function envelopeDate(value){
+    var s=String(value||'');
+    var digit='[0-9٠-٩۰-۹]', y='(?:[12١٢۱۲][0-9٠-٩۰-۹]{3})';
+    function ascii(t){return t.replace(/[٠-٩۰-۹]/g,function(c){return String(c.charCodeAt(0)-(c.charCodeAt(0)<1776?1632:1776));});}
+    function year(t){var n=+ascii(t);return (n>=1900&&n<=2199)||(n>=1300&&n<=1599);}
+    // Numeric year-first and year-last dates: preserve day/month without a trailing separator.
+    s=s.replace(new RegExp('(^|[^'+digit.slice(1,-1)+'])('+y+')([-/.])('+digit+'{1,2})\\3('+digit+'{1,2})(?!'+digit+')','g'),function(all,pre,yr,sep,mo,day){return year(yr)?pre+day+'/'+mo:all;});
+    s=s.replace(new RegExp('(^|[^'+digit.slice(1,-1)+'])('+digit+'{1,2})([-/.])('+digit+'{1,2})\\3('+y+')(?!'+digit+')','g'),function(all,pre,day,sep,mo,yr){return year(yr)?pre+day+'/'+mo:all;});
+    // Written dates, with optional Arabic year labels and era suffixes.
+    s=s.replace(new RegExp('(^|[^'+digit.slice(1,-1)+'])(?:(?:عام|سنة)\\s+)?('+y+')(?!'+digit+')(?:\\s*(?:هـ|هجرية|هجري|ميلادية|ميلادي|م)(?=\\s|[،,·|./-]|$))?','g'),function(all,pre,yr){return year(yr)?pre:all;});
+    return s.replace(/\s{2,}/g,' ').replace(/\s+([،,])/g,'$1').replace(/^[\s،,·|/-]+|[\s،,·|/-]+$/g,'').trim();
+  }
   function setupCal(ev,hasHall){
     if(!/^\d{4}-\d{2}-\d{2}$/.test(ev.event_day||''))return;
     var off=(/([+-]\d\d:\d\d)$/.exec(ev.expires_at||'')||[0,'+03:00'])[1];
@@ -425,7 +438,7 @@ button.dinv:focus-visible{outline:2px solid var(--bubble-ink);outline-offset:3px
     }
     a.hidden=false;
     if(!hasHall){
-      if(!$('metaDateText').textContent)$('metaDateText').textContent=ev.event_day;
+      if(!$('metaDateText').textContent)$('metaDateText').textContent=envelopeDate(ev.event_day);
       $('metaDate').hidden=false;
       $('metaDate').classList.add('with-calendar');
     }
@@ -673,7 +686,7 @@ button.dinv:focus-visible{outline:2px solid var(--bubble-ink);outline-offset:3px
     if(line){$('family').textContent=line;$('family').hidden=false;}
     $('names').textContent=(biz?ev.offer:ev.names)||ev.title||'';
     if(biz)setupBiz(ev);
-    $('metaDateText').textContent=ev.date_text||'';$('metaDate').hidden=!ev.date_text;
+    var shownDate=biz?(ev.date_text||''):envelopeDate(ev.date_text);$('metaDateText').textContent=shownDate;$('metaDate').hidden=!shownDate;
     $('metaVenue').textContent=ev.venue||'';$('metaVenue').hidden=!ev.venue;
     if(ev.message){$('message').textContent=ev.message;$('message').hidden=false;}
     if(ev.title){document.title=ev.title+' · ظرف';}
