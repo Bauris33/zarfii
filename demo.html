@@ -181,6 +181,9 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
 .hfoot{display:block;text-align:center;font-size:13px;color:#7A6446;text-decoration:none;margin-top:14px}
 @media (prefers-reduced-motion: reduce){.hpill{animation:none}}
 .demo-order{display:block;width:100%;max-width:310px;margin:20px auto 0;background:#A77932;color:#FFF8EA;text-decoration:none;font-weight:700;min-height:52px;line-height:26px}
+.demo-order-mid{padding:8px 0 12px;display:flex;justify-content:center}
+.demo-order-mid .demo-order{display:flex;align-items:center;justify-content:center;gap:10px;margin:0;width:100%;max-width:360px;min-height:60px;background:linear-gradient(135deg,#9B702D,#80571E);color:#FFF8EA;font-size:20px;font-weight:800;border:1px solid #80571E;box-shadow:0 8px 22px rgba(128,87,30,.23)}
+.demo-order-mid svg{width:23px;height:23px;flex:none}
 .demo-order:focus-visible{outline:2px solid #8A6320;outline-offset:4px}
 .demo-disclaimer{font-size:12px;color:#B9B3D0;text-align:center;margin:0}
 </style>
@@ -335,6 +338,9 @@ button.dinv:focus-visible{outline:2px solid #EBC06B;outline-offset:3px}
       </section>
       <section class="hcard" id="hMsgBox" hidden><p class="hmeta" id="hMsg"></p></section>
       <section class="hcard" id="hRsvpSlot" hidden></section>
+      <div class="demo-order-mid">
+        <a class="hbtn demo-order" href="index.html#pricing"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg><span>اطلب ظرفك الآن</span></a>
+      </div>
       <section class="hcard hwish" id="hWish" hidden><h2>كلمة لأصحاب الفرح 💌</h2>
         <form id="wForm" style="display:flex;flex-direction:column;gap:10px">
           <input id="wName" type="text" maxlength="80" placeholder="اسمك" autocomplete="name">
@@ -362,14 +368,14 @@ button.dinv:focus-visible{outline:2px solid #EBC06B;outline-offset:3px}
 (function(){
   var $=function(id){return document.getElementById(id);};
   // عرض تجريبي مستقل: لا اتصال بالخادم ولا حفظ لبيانات الزوار.
-  var E='full-demo',G=null,IS_BIZ=false,state={guest:null,count:1};
+  var E='full-demo',G='demo-vip-guest',IS_BIZ=false,state={guest:null,count:1};
   function track(){} // لا تُحتسب تفاعلات العرض ضمن الدعوات الحقيقية.
   function post(body){
     if(body.a==='openRsvp'||body.a==='rsvp')return Promise.resolve({ok:true,status:body.status,attending:body.status==='yes'?body.count:0});
     if(body.a==='wish')return Promise.resolve({ok:true});
     return Promise.resolve({ok:false});
   }
-  var demoEvent={id:E,type:'occasion',title:'دعوة زفاف تجريبية',theme:'',seal:'',plan:'featured',hall_template:'classic_wedding',
+  var demoEvent={id:E,type:'occasion',title:'دعوة زفاف تجريبية',theme:'',seal:'',plan:'vip',hall_template:'classic_wedding',
     names:'أحمد وسارة',family_line:'نتشرّف بدعوتكم لمشاركتنا فرحة زفافنا',
     date_text:'الجمعة 18 يونيو 2027 · الساعة 8 مساءً',event_day:'2027-06-18',event_time:'20:00',expires_at:'2027-06-20T23:59:00+03:00',
     venue:'قاعة الياسمين · الرياض (مثال تجريبي)',map_url:'https://www.google.com/maps/search/?api=1&query=Riyadh%2C%20Saudi%20Arabia',
@@ -732,7 +738,7 @@ button.dinv:focus-visible{outline:2px solid #EBC06B;outline-offset:3px}
   $('openName').addEventListener('input',function(){this.style.borderColor='';});
   $('yes').addEventListener('click',function(){send('yes');});
   $('no').addEventListener('click',function(){send('no');});
-  render(demoEvent,null);
+  render(demoEvent,{id:G,name:'عبدالله',allowed:2,status:'',attending:0});
 })();
 </script>
 </body>
