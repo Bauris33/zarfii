@@ -109,7 +109,11 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
 /* القاعة الافتراضية */
 .dove-card.tap{pointer-events:auto;cursor:pointer}
 .card>.dinv{position:absolute!important}
-.dinv{position:absolute;top:calc(var(--dove-h,90px) * -0.55);left:43%;z-index:5;background:rgba(255,251,243,.95);color:#4A3412;font-size:14px;font-weight:700;padding:7px 13px;border-radius:999px 999px 999px 4px;box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:0;transform:translateY(6px);transition:opacity .5s,transform .5s;pointer-events:auto;cursor:pointer;white-space:nowrap}
+.dinv{position:absolute;top:calc(var(--dove-h,90px) * -0.88);left:35%;z-index:5;--bubble-top:#342D5C;--bubble-bottom:#262142;--bubble-ink:#FFB84D;--bubble-border:rgba(255,184,77,.65);--bubble-glow:rgba(255,184,77,.14);background:linear-gradient(180deg,var(--bubble-top),var(--bubble-bottom));color:var(--bubble-ink);font-size:15px;font-weight:700;line-height:1.4;min-height:40px;padding:9px 16px;border-radius:18px;box-shadow:0 5px 16px rgba(0,0,0,.24),0 0 18px var(--bubble-glow);opacity:0;transform:translateY(4px) scale(.97);transform-origin:left center;transition:opacity .65s ease,transform .65s ease,visibility 0s linear .65s;pointer-events:none;cursor:pointer;white-space:nowrap}
+[data-theme="rose"] .dinv{--bubble-top:#FBE6EA;--bubble-bottom:#F3D0D8;--bubble-ink:#A3455E;--bubble-border:#D98AA0;--bubble-glow:rgba(201,123,107,.16)}
+[data-theme="white"] .dinv{--bubble-top:#FFFFFF;--bubble-bottom:#EDF0F4;--bubble-ink:#22304D;--bubble-border:#8997B1;--bubble-glow:rgba(34,48,77,.10)}
+[data-theme="emerald"] .dinv{--bubble-top:#25574A;--bubble-bottom:#153529;--bubble-ink:#E9C46A;--bubble-border:rgba(233,196,106,.65);--bubble-glow:rgba(233,196,106,.14)}
+#opened .card.has-dove>.dinv::after{content:"";position:absolute;left:-7px;top:50%;width:12px;height:12px;background:var(--bubble-bottom);border-left:1px solid var(--bubble-border);border-bottom:1px solid var(--bubble-border);transform:translateY(-50%) rotate(45deg);pointer-events:none}
 .dinv.on{opacity:1;transform:none}
 #opened.leaving{transition:opacity .7s ease;opacity:0}
 .hall{position:fixed;inset:0;z-index:50;background:#1a1208;opacity:0;transition:opacity .8s ease}
@@ -226,10 +230,11 @@ body.scene-approach .hall .hpill{animation:none}
 body.scene-approach .hall.on .hpill{animation:hpulse 2.4s ease-in-out infinite}
 .hroom{isolation:isolate}
 /* تبقى الدعوة إلى القاعة قابلة للاستخدام حتى إن لم تُحمّل صورة الحمامة. */
-button.dinv{border:0;font-family:inherit;-webkit-tap-highlight-color:transparent;visibility:hidden}
-button.dinv.on{visibility:visible}
-button.dinv:focus-visible{outline:2px solid #EBC06B;outline-offset:3px}
+button.dinv{border:1px solid var(--bubble-border);font-family:inherit;-webkit-tap-highlight-color:transparent;visibility:hidden}
+button.dinv.on{visibility:visible;pointer-events:auto;transition-delay:0s}
+button.dinv:focus-visible{outline:2px solid var(--bubble-ink);outline-offset:3px}
 #opened .card:not(.has-dove)>button.dinv{position:static!important;align-self:center;margin-top:4px}
+.dove-card.tap:focus-visible{outline:2px solid var(--tAccent,#FFB84D);outline-offset:3px;border-radius:18px}
 @media(prefers-reduced-motion:reduce){#inviteScenery *,body.invite-scene>.wrap,body.invite-scene .hall{transition:none!important}body.scene-reveal>.wrap{transform:none}}
 </style>
 </head>
@@ -470,7 +475,7 @@ button.dinv:focus-visible{outline:2px solid #EBC06B;outline-offset:3px}
     // لا نخزن حالة الحمامة خارج هذه الصفحة.
     var dc=$('doveClosed'),cd=$('doveCard'),card=cd.parentNode;
     dc.hidden=true;
-    var go=function(u){cd.src=u;cd.hidden=false;card.classList.add('has-dove');requestAnimationFrame(function(){card.style.setProperty('--dove-h',Math.round(cd.getBoundingClientRect().width*DOVE.ar*0.93)+'px');});};
+    var go=function(u){cd.src=u;cd.hidden=false;card.classList.add('has-dove');var inv=$('doveInv');if(inv&&inv.classList.contains('on')&&inv.textContent==='ادخل القاعة')showInvite();requestAnimationFrame(function(){card.style.setProperty('--dove-h',Math.round(cd.getBoundingClientRect().width*DOVE.ar*0.93)+'px');});};
     if(doveIdleURL)go(doveIdleURL);else blobURL(DOVE.idle).then(function(u){doveIdleURL=u;go(u);}).catch(function(){});
   }
   function doveToEnvelope(){
@@ -508,9 +513,9 @@ button.dinv:focus-visible{outline:2px solid #EBC06B;outline-offset:3px}
     ['play','pause','ended','error'].forEach(function(n){music.addEventListener(n,updateHallMusic);});
     $('hMusicToggle').addEventListener('click',function(){if(music.paused)startHallMusic();else music.pause();});
     var cd=$('doveCard'),card=cd.parentNode;
-    var inv=document.createElement('button');inv.type='button';inv.className='dinv';inv.id='doveInv';inv.textContent='تفضّل معي 🤍';inv.setAttribute('aria-label','تفضّل معي إلى القاعة');card.appendChild(inv);
+    var inv=document.createElement('button');inv.type='button';inv.className='dinv';inv.id='doveInv';inv.textContent='المس الحمامة';inv.tabIndex=-1;inv.setAttribute('aria-label','المس الحمامة للدخول إلى القاعة');card.appendChild(inv);
     cd.classList.add('tap');cd.setAttribute('aria-hidden','false');cd.setAttribute('role','button');cd.setAttribute('aria-label','ادخل القاعة');
-    cd.addEventListener('click',enterHall);inv.addEventListener('click',enterHall);
+    cd.tabIndex=0;cd.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();enterHall();}});cd.addEventListener('click',enterHall);inv.addEventListener('click',enterHall);
     // محتوى القاعة
     $('hFamily').textContent=ev.family_line||'';$('hNames').textContent=ev.names||ev.title||'';
     $('hSub').textContent=ev.message?'':'يتشرّفون بدعوتكم لمشاركتهم الفرحة';
@@ -549,12 +554,36 @@ button.dinv:focus-visible{outline:2px solid #EBC06B;outline-offset:3px}
     window.addEventListener('popstate',function(){if(hallOn)leaveHall();});
     blobURL(HALL.fly).then(function(u){flyURL=u;}).catch(function(){});
   }
-  function showInvite(){var inv=$('doveInv');if(inv)setTimeout(function(){if(!hallOn&&!$('opened').hidden)inv.classList.add('on');},900);}
+  // فقاعة كلام الحمامة: مهلة للقراءة ثم تلميح متقطع بلا إزعاج.
+  var inviteTimer=null;
+  function hideInvite(){
+    clearTimeout(inviteTimer);inviteTimer=null;
+    var inv=$('doveInv');if(inv){inv.classList.remove('on');inv.tabIndex=-1;}
+  }
+  function showInvite(){
+    hideInvite();var inv=$('doveInv');if(!inv)return;
+    function active(){return !hallOn&&!hallLeaving&&!$('opened').hidden;}
+    function appear(){
+      if(!active())return;
+      var hasDove=!$('doveCard').hidden;
+      inv.textContent=hasDove?'المس الحمامة':'ادخل القاعة';
+      inv.classList.add('on');inv.tabIndex=0;
+      // في حال تعذر تحميل الحمامة أو تفضيل تقليل الحركة، يبقى مدخل القاعة ظاهراً.
+      if(hasDove&&!reduce)inviteTimer=setTimeout(disappear,4000);
+    }
+    function disappear(){
+      if(!active())return;
+      if(document.activeElement===inv){inviteTimer=setTimeout(disappear,1000);return;}
+      inv.classList.remove('on');inv.tabIndex=-1;
+      inviteTimer=setTimeout(appear,4500);
+    }
+    inviteTimer=setTimeout(appear,4500);
+  }
   function enterHall(){
     if(hallOn||hallLeaving)return;hallOn=true;doorBusy=false;stop();
     var run=++hallRun,cd=$('doveCard'),inv=$('doveInv'),hall=$('hall'),seen=ls.get('zarf_hall_'+E),wrap=document.querySelector('.wrap');
     hallScroll=window.scrollY||0;
-    inv.classList.remove('on');
+    hideInvite();
     if(seen||reduce)startHallMusic();
     try{history.pushState({zhall:1},'');}catch(x){}
     var v=$('hvid');if(!seen&&!reduce&&!v.getAttribute('src')){v.preload='auto';v.src=HALL.vid;}
@@ -675,7 +704,7 @@ button.dinv:focus-visible{outline:2px solid #EBC06B;outline-offset:3px}
   /* الظرف */
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   $('openEnv').addEventListener('click',function(){track('InviteOpen');$('closed').hidden=true;$('opened').hidden=false;doveToCard();showInvite();if(!$('player').hidden&&!reduce)play();});
-  $('closeEnv').addEventListener('click',function(){stop();$('opened').hidden=true;$('closed').hidden=false;doveToEnvelope();});
+  $('closeEnv').addEventListener('click',function(){hideInvite();stop();$('opened').hidden=true;$('closed').hidden=false;doveToEnvelope();});
 
   /* المشغّل */
   var audio=$('audio'),bars=$('bars'),playing=false;
