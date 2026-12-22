@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>وصل طلبك | ظرف</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#11131B;color:#F3F1EC;font-family:'Readex Pro',system-ui,sans-serif}
+main{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 20px}
+.card{max-width:460px;width:100%;background:#1A1D29;border:1px solid #262A3A;border-radius:24px;padding:40px 28px;text-align:center;display:flex;flex-direction:column;gap:16px;align-items:center}
+.icon{width:72px;height:72px;border-radius:20px;border:2px solid #EBC06B;display:flex;align-items:center;justify-content:center;font-size:34px}
+h1{margin:0;font-size:28px;font-weight:800}
+p{margin:0;font-size:17px;line-height:1.8;color:#B4B0C2}
+.pill{font-size:14px;color:#EBC06B;border:1px solid #4A4566;border-radius:999px;padding:6px 14px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+a.b{text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:700;font-size:16px}
+a.p{background:#EBC06B;color:#11131B}a.s{color:#F3F1EC;border:1px solid #4A4566}
+</style>
+<!-- Zarf tracking: Google Analytics, Meta Pixel, TikTok Pixel -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-E3THXGSPKY"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-E3THXGSPKY');
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1942928783787739');fbq('track','PageView');
+!function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=d.createElement("script");n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=d.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
+(function(){
+  var CUR='SAR';
+  function safe(f){try{f();}catch(e){}}
+  window.zarfTrack=function(name,d){
+    d=d||{};var v=d.value,id=d.pkg||'',c={currency:CUR};if(v)c.value=v;
+    var tt={currency:CUR,contents:[{content_id:id,content_type:'product',content_name:id}]};if(v)tt.value=v;
+    if(name==='checkout'){safe(function(){gtag('event','begin_checkout',c);});safe(function(){fbq('track','InitiateCheckout',c);});safe(function(){ttq.track('InitiateCheckout',tt);});}
+    if(name==='cart'){safe(function(){gtag('event','add_to_cart',c);});safe(function(){fbq('track','AddToCart',c);});safe(function(){ttq.track('AddToCart',tt);});}
+    if(name==='lead'){safe(function(){gtag('event','generate_lead',c);});safe(function(){fbq('track','Lead',c);});safe(function(){ttq.track('SubmitForm',tt);});}
+    if(name==='contact'){safe(function(){gtag('event','contact_whatsapp');});safe(function(){fbq('track','Contact');});safe(function(){ttq.track('Contact');});}
+    if(name==='purchase'){var g={currency:CUR,value:v,transaction_id:d.tx||undefined};safe(function(){gtag('event','purchase',g);});safe(function(){fbq('track','Purchase',c,d.tx?{eventID:d.tx}:undefined);});safe(function(){ttq.track('CompletePayment',tt,d.tx?{event_id:d.tx}:undefined);});}
+  };
+  window.addEventListener('zarf:order_open',function(e){zarfTrack('checkout',e.detail);});
+  window.addEventListener('zarf:add_to_cart',function(e){zarfTrack('cart',e.detail);});
+  window.addEventListener('zarf:lead',function(e){zarfTrack('lead',e.detail);});
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(a)zarfTrack('contact');},true);
+})();
+</script>
+</head>
+<body>
+<main><div class="card">
+<div class="icon">💌</div>
+<h1>تم الدفع، ووصل طلبك</h1>
+<span class="pill" id="pkg" hidden></span>
+<p>نراسلك على واتساب خلال دقائق لنأخذ بقية التفاصيل، ونبدأ في تنفيذ طلبك. ظرفك جاهز في نفس اليوم.</p>
+<div class="btns"><a class="b p" href="https://wa.me/12167701496?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%AF%D9%81%D8%B9%D8%AA%20%D8%B7%D9%84%D8%A8%D9%8A%20%D9%81%D9%8A%20%D8%B8%D8%B1%D9%81">راسلنا الآن</a><a class="b s" href="index.html">العودة للرئيسية</a></div>
+</div></main>
+<script>
+(function(){
+  var M={'occ-1':['الأساسية',45],'occ-2':['المميزة',99],'occ-3':['الفاخرة',349],'biz-1':['الأساسية · للأعمال',79],'biz-2':['المميزة · للأعمال',139],'biz-3':['الفاخرة · للأعمال',329]};
+  var q=new URLSearchParams(location.search),k=q.get('p'),sid=q.get('session_id')||'',m=M[k];
+  if(m){var el=document.getElementById('pkg');el.textContent='الباقة '+m[0];el.hidden=false;}
+  if(!m)return;
+  var key='zarf_paid_'+(sid||k);
+  try{if(localStorage.getItem(key))return;localStorage.setItem(key,'1');}catch(e){}
+  if(window.zarfTrack)zarfTrack('purchase',{pkg:m[0],value:m[1],tx:sid||undefined});
+})();
+</script>
+</body>
+</html>
