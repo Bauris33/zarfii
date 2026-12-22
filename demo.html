@@ -239,6 +239,35 @@ button.dinv:focus-visible{outline:2px solid var(--bubble-ink);outline-offset:3px
 .dove-card.tap:focus-visible{outline:2px solid var(--tAccent,#FFB84D);outline-offset:3px;border-radius:18px}
 @media(prefers-reduced-motion:reduce){#inviteScenery *,body.invite-scene>.wrap,body.invite-scene .hall{transition:none!important}body.scene-reveal>.wrap{transform:none}}
 </style>
+<!-- Zarf tracking: Google Analytics, Meta Pixel, TikTok Pixel -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-E3THXGSPKY"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-E3THXGSPKY');
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1942928783787739');fbq('track','PageView');
+!function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=d.createElement("script");n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=d.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
+(function(){
+  var CUR='SAR';
+  function safe(f){try{f();}catch(e){}}
+  window.zarfTrack=function(name,d){
+    d=d||{};var v=d.value,id=d.pkg||'',c={currency:CUR};if(v)c.value=v;
+    var tt={currency:CUR,contents:[{content_id:id,content_type:'product',content_name:id}]};if(v)tt.value=v;
+    if(name==='checkout'){safe(function(){gtag('event','begin_checkout',c);});safe(function(){fbq('track','InitiateCheckout',c);});safe(function(){ttq.track('InitiateCheckout',tt);});}
+    if(name==='cart'){safe(function(){gtag('event','add_to_cart',c);});safe(function(){fbq('track','AddToCart',c);});safe(function(){ttq.track('AddToCart',tt);});}
+    if(name==='lead'){safe(function(){gtag('event','generate_lead',c);});safe(function(){fbq('track','Lead',c);});safe(function(){ttq.track('SubmitForm',tt);});}
+    if(name==='contact'){safe(function(){gtag('event','contact_whatsapp');});safe(function(){fbq('track','Contact');});safe(function(){ttq.track('Contact');});}
+    if(name==='purchase'){var g={currency:CUR,value:v,transaction_id:d.tx||undefined};safe(function(){gtag('event','purchase',g);});safe(function(){fbq('track','Purchase',c,d.tx?{eventID:d.tx}:undefined);});safe(function(){ttq.track('CompletePayment',tt,d.tx?{event_id:d.tx}:undefined);});}
+  };
+  window.addEventListener('zarf:order_open',function(e){zarfTrack('checkout',e.detail);});
+  window.addEventListener('zarf:add_to_cart',function(e){zarfTrack('cart',e.detail);});
+  window.addEventListener('zarf:lead',function(e){zarfTrack('lead',e.detail);});
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(a)zarfTrack('contact');},true);
+  window.zarfEvent=function(n,p){p=p||{};safe(function(){gtag('event',n,p);});safe(function(){fbq('trackCustom',n,p);});safe(function(){ttq.track(n,p);});};
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="demo.html"]');if(a)zarfEvent('demo_cta_click');},true);
+})();
+</script>
 </head>
 <body class="invite-scene scene-loading">
 <div id="inviteScenery" aria-hidden="true"><div class="scene-photo"></div><div class="scene-veil"></div><div class="scene-light"></div></div>
@@ -346,7 +375,7 @@ button.dinv:focus-visible{outline:2px solid var(--bubble-ink);outline-offset:3px
       <section class="hcard" id="hMsgBox" hidden><p class="hmeta" id="hMsg"></p></section>
       <section class="hcard" id="hRsvpSlot" hidden></section>
       <div class="demo-order-mid">
-        <a class="hbtn demo-order" href="index.html#pricing"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg><span>اطلب ظرفك الآن</span></a>
+        <a class="hbtn demo-order" data-pos="mid" href="index.html#pricing"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg><span>اطلب ظرفك الآن</span></a>
       </div>
       <section class="hcard hwish" id="hWish" hidden><h2>كلمة لأصحاب الفرح 💌</h2>
         <form id="wForm" style="display:flex;flex-direction:column;gap:10px">
@@ -359,7 +388,7 @@ button.dinv:focus-visible{outline:2px solid var(--bubble-ink);outline-offset:3px
       </section>
       <div class="hend"><h2>بانتظاركم</h2><p id="hEndNames"></p>
         <p class="hprayer">اللّهُمَّ بارِكْ لهُما وبارِكْ عليهِما واجمَعْ بينهُما في خير</p>
-        <a class="hbtn demo-order" href="index.html#pricing">اطلب ظرفك الآن</a>
+        <a class="hbtn demo-order" data-pos="end" href="index.html#pricing">اطلب ظرفك الآن</a>
         <a class="hfoot" href="https://zarfii.com" target="_blank" rel="noopener">صُنعت بـ<b>ظرف</b> · zarfii.com</a>
       </div>
     </div>
@@ -545,7 +574,7 @@ button.dinv:focus-visible{outline:2px solid var(--bubble-ink);outline-offset:3px
     var gName=state.guest&&state.guest.name;if(gName){$('wName').value=gName;$('wName').hidden=true;}
     else{var pr=ls.get('zarf_r_'+E);if(pr&&pr.name)$('wName').value=pr.name;}
     drawWishes(wishes);
-    $('wForm').addEventListener('submit',function(e){e.preventDefault();
+    $('wForm').addEventListener('submit',function(e){e.preventDefault();dEv('demo_wish');
       var name=$('wName').value.trim(),text=$('wText').value.trim();
       if(!name){$('wName').focus();return;}if(!text){$('wText').focus();return;}
       var body={a:'wish',e:E,name:name,text:text};
@@ -594,8 +623,9 @@ button.dinv:focus-visible{outline:2px solid var(--bubble-ink);outline-offset:3px
     }
     inviteTimer=setTimeout(appear,4500);
   }
+  var demoSent={};function dEv(n,p){if(demoSent[n])return;demoSent[n]=1;if(window.zarfEvent)zarfEvent(n,p);}
   function enterHall(){
-    if(hallOn||hallLeaving)return;hallOn=true;doorBusy=false;stop();
+    if(hallOn||hallLeaving)return;hallOn=true;dEv('demo_hall_enter');doorBusy=false;stop();
     var run=++hallRun,cd=$('doveCard'),inv=$('doveInv'),hall=$('hall'),seen=ls.get('zarf_hall_'+E),wrap=document.querySelector('.wrap');
     hallScroll=window.scrollY||0;
     hideInvite();
@@ -641,7 +671,7 @@ button.dinv:focus-visible{outline:2px solid var(--bubble-ink);outline-offset:3px
   }
   function clearFlight(){var flight=$('flightDove');if(flight)flight.remove();}
   function openDoor(){
-    if(!hallOn||doorBusy)return;doorBusy=true;
+    if(!hallOn||doorBusy)return;doorBusy=true;dEv('demo_door_open');
     var run=hallRun,v=$('hvid'),done=false;$('hpill').style.opacity='0';
     $('hdoor').disabled=true;
     var slot=$('hRsvpSlot'),rs=$('rsvp');if(!rs.hidden&&rs.parentNode!==slot){slot.appendChild(rs);slot.hidden=false;}
@@ -718,7 +748,8 @@ button.dinv:focus-visible{outline:2px solid var(--bubble-ink);outline-offset:3px
 
   /* الظرف */
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  $('openEnv').addEventListener('click',function(){track('InviteOpen');$('closed').hidden=true;$('opened').hidden=false;doveToCard();showInvite();if(!$('player').hidden&&!reduce)play();});
+  document.querySelectorAll('.demo-order').forEach(function(a){a.addEventListener('click',function(e){if(!window.zarfEvent)return;e.preventDefault();zarfEvent('demo_order_click',{position:a.getAttribute('data-pos')||''});var h=a.href;setTimeout(function(){location.href=h;},350);});});
+  $('openEnv').addEventListener('click',function(){track('InviteOpen');dEv('demo_envelope_open');$('closed').hidden=true;$('opened').hidden=false;doveToCard();showInvite();if(!$('player').hidden&&!reduce)play();});
   $('closeEnv').addEventListener('click',function(){hideInvite();stop();$('opened').hidden=true;$('closed').hidden=false;doveToEnvelope();});
 
   /* المشغّل */

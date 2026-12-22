@@ -62,6 +62,8 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
   window.addEventListener('zarf:add_to_cart',function(e){zarfTrack('cart',e.detail);});
   window.addEventListener('zarf:lead',function(e){zarfTrack('lead',e.detail);});
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(a)zarfTrack('contact');},true);
+  window.zarfEvent=function(n,p){p=p||{};safe(function(){gtag('event',n,p);});safe(function(){fbq('trackCustom',n,p);});safe(function(){ttq.track(n,p);});};
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="demo.html"]');if(a)zarfEvent('demo_cta_click');},true);
 })();
 </script>
 </head>
