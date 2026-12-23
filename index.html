@@ -59,7 +59,7 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
     if(name==='purchase'){var g={currency:CUR,value:v,transaction_id:d.tx||undefined};safe(function(){gtag('event','purchase',g);});safe(function(){fbq('track','Purchase',c,d.tx?{eventID:d.tx}:undefined);});safe(function(){ttq.track('CompletePayment',tt,d.tx?{event_id:d.tx}:undefined);});}
   };
   window.addEventListener('zarf:order_open',function(e){zarfTrack('checkout',e.detail);});
-  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.demo-order,a[href="#pricing"],a[href="index.html#pricing"]');if(a&&/\u0627\u0637\u0644\u0628/.test(a.textContent))zarfTrack('checkout',{});},true);
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.pk-go');if(a){var p=a.getAttribute('data-pkg')||'',V={'\u0627\u0644\u0623\u0633\u0627\u0633\u064a\u0629':45,'\u0627\u0644\u0645\u0645\u064a\u0632\u0629':99,'\u0627\u0644\u0641\u0627\u062e\u0631\u0629':349};zarfTrack('checkout',{pkg:p,value:V[p]});}},true);
   window.addEventListener('zarf:add_to_cart',function(e){zarfTrack('cart',e.detail);});
   window.addEventListener('zarf:lead',function(e){zarfTrack('lead',e.detail);});
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(a)zarfTrack('contact');},true);

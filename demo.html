@@ -130,6 +130,8 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
 .hhero{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:24px;text-align:center;padding:max(80px,calc(env(safe-area-inset-top) + 56px)) 22px max(30px,calc(env(safe-area-inset-bottom) + 20px));color:#FFF8EA;background:#392514 url(hall-bg.jpg) center/cover no-repeat;text-shadow:0 2px 16px rgba(30,18,3,.8),0 1px 3px rgba(30,18,3,.7)}
 .hhero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(30,18,6,.18) 0%,transparent 26%,transparent 45%,rgba(30,18,6,.20) 60%,rgba(30,18,6,.78) 100%)}
 a.demo-order.demo-order-top{display:flex;align-items:center;justify-content:center;width:100%;max-width:300px;min-height:54px;margin:auto 0;border-radius:999px;background:#11131B;color:#EBC06B;border:1.5px solid #EBC06B;box-sizing:border-box;font:700 19px 'Tajawal',sans-serif;text-decoration:none;text-shadow:none;box-shadow:0 10px 28px rgba(0,0,0,.4)}
+a.demo-order.demo-order-top{opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .8s ease,transform .8s ease,visibility 0s linear .8s}
+a.demo-order.demo-order-top.on{opacity:1;visibility:visible;transform:none;transition:opacity .8s ease,transform .8s ease,visibility 0s}
 a.demo-order.demo-order-top:focus-visible{outline:2px solid #FFF8EA;outline-offset:4px}
 .hhero-copy{width:100%;max-width:460px;overflow-wrap:anywhere}
 .hhero h1{margin:0;font-family:'Amiri',serif;font-size:clamp(34px,10vw,52px);line-height:1.35;font-weight:700;color:#F6D58E}
@@ -283,7 +285,7 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
     if(name==='purchase'){var g={currency:CUR,value:v,transaction_id:d.tx||undefined};safe(function(){gtag('event','purchase',g);});safe(function(){fbq('track','Purchase',c,d.tx?{eventID:d.tx}:undefined);});safe(function(){ttq.track('CompletePayment',tt,d.tx?{event_id:d.tx}:undefined);});}
   };
   window.addEventListener('zarf:order_open',function(e){zarfTrack('checkout',e.detail);});
-  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.demo-order,a[href="#pricing"],a[href="index.html#pricing"]');if(a&&/\u0627\u0637\u0644\u0628/.test(a.textContent))zarfTrack('checkout',{});},true);
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.pk-go');if(a){var p=a.getAttribute('data-pkg')||'',V={'\u0627\u0644\u0623\u0633\u0627\u0633\u064a\u0629':45,'\u0627\u0644\u0645\u0645\u064a\u0632\u0629':99,'\u0627\u0644\u0641\u0627\u062e\u0631\u0629':349};zarfTrack('checkout',{pkg:p,value:V[p]});}},true);
   window.addEventListener('zarf:add_to_cart',function(e){zarfTrack('cart',e.detail);});
   window.addEventListener('zarf:lead',function(e){zarfTrack('lead',e.detail);});
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(a)zarfTrack('contact');},true);
@@ -708,6 +710,7 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
     try{var p=v.play();if(p&&p.catch)p.catch(go);}catch(x){go();}
   }
   function showRoom(instant){
+    var tb=document.querySelector('.demo-order-top');if(tb){tb.classList.remove('on');clearTimeout(window.__tbT);window.__tbT=setTimeout(function(){tb.classList.add('on');},2500);}
     var r=$('hroom'),run=hallRun;r.hidden=false;r.scrollTop=0;
     $('hMusicToggle').hidden=!$('hallMusic').getAttribute('src');updateHallMusic();
     requestAnimationFrame(function(){requestAnimationFrame(function(){
