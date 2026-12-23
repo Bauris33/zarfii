@@ -52,13 +52,14 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
   window.zarfTrack=function(name,d){
     d=d||{};var v=d.value,id=d.pkg||'',c={currency:CUR};if(v)c.value=v;
     var tt={currency:CUR,contents:[{content_id:id,content_type:'product',content_name:id}]};if(v)tt.value=v;
-    if(name==='checkout'){safe(function(){gtag('event','begin_checkout',c);});safe(function(){fbq('track','InitiateCheckout',c);});safe(function(){ttq.track('InitiateCheckout',tt);});}
+    if(name==='checkout'){var ss=null;try{ss=sessionStorage;}catch(e){}if(ss&&ss.getItem('zic'))return;safe(function(){ss&&ss.setItem('zic','1');});safe(function(){gtag('event','begin_checkout',c);});safe(function(){fbq('track','InitiateCheckout',c);});safe(function(){ttq.track('InitiateCheckout',tt);});}
     if(name==='cart'){safe(function(){gtag('event','add_to_cart',c);});safe(function(){fbq('track','AddToCart',c);});safe(function(){ttq.track('AddToCart',tt);});}
     if(name==='lead'){safe(function(){gtag('event','generate_lead',c);});safe(function(){fbq('track','Lead',c);});safe(function(){ttq.track('SubmitForm',tt);});}
     if(name==='contact'){safe(function(){gtag('event','contact_whatsapp');});safe(function(){fbq('track','Contact');});safe(function(){ttq.track('Contact');});}
     if(name==='purchase'){var g={currency:CUR,value:v,transaction_id:d.tx||undefined};safe(function(){gtag('event','purchase',g);});safe(function(){fbq('track','Purchase',c,d.tx?{eventID:d.tx}:undefined);});safe(function(){ttq.track('CompletePayment',tt,d.tx?{event_id:d.tx}:undefined);});}
   };
   window.addEventListener('zarf:order_open',function(e){zarfTrack('checkout',e.detail);});
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.demo-order,a[href="#pricing"],a[href="index.html#pricing"]');if(a&&/\u0627\u0637\u0644\u0628/.test(a.textContent))zarfTrack('checkout',{});},true);
   window.addEventListener('zarf:add_to_cart',function(e){zarfTrack('cart',e.detail);});
   window.addEventListener('zarf:lead',function(e){zarfTrack('lead',e.detail);});
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(a)zarfTrack('contact');},true);
@@ -545,6 +546,7 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
       .catch(function(){$('zmErr').textContent='تعذّر الإرسال، حاول مرة أخرى أو راسلنا مباشرة عبر واتساب.';$('zmErr').hidden=false;$('zmWa').hidden=false;})
       .then(function(){$('zmSend').disabled=false;$('zmSend').textContent=btnLabel();});
   });
+  try{var q=new URLSearchParams(location.search).get('pkg');if(q&&PRICES[q]){var b=document.querySelector('[data-action="order"][data-pkg="'+q+'"]'),cd=b&&b.parentElement&&b.parentElement.parentElement;history.replaceState(null,'',location.pathname+'#pricing');if(cd){var st=document.createElement('style');st.textContent='@keyframes zpk{0%,100%{box-shadow:0 0 0 2px #EBC06B,0 0 0 0 rgba(235,192,107,.5)}50%{box-shadow:0 0 0 2px #EBC06B,0 0 0 14px rgba(235,192,107,0)}}.zpk-hl{animation:zpk 1.6s ease-in-out 3;box-shadow:0 0 0 2px #EBC06B}';document.head.appendChild(st);setTimeout(function(){cd.scrollIntoView({block:'center'});cd.classList.add('zpk-hl');},150);}}}catch(e){}
 })();
 </script>
 
