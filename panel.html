@@ -184,7 +184,19 @@ body{padding-top:env(safe-area-inset-top)}
       </div>
     </details>
 
-
+    <div class="box" id="gateBox" hidden>
+      <h2>بوابة الدخول</h2>
+      <div class="stats two-up" style="margin:4px 0 2px">
+        <div class="stat yes"><b id="gIn">0</b><span>دعوات دخلت</span></div>
+        <div class="stat"><b id="gPeople">0</b><span>أشخاص دخلوا</span></div>
+      </div>
+      <p class="note">أرسل هذا الرابط للمشرفة على باب القاعة. تفتحه من جوالها، وتمسح باركود كل ضيف، أو تبحث باسمه. الرابط لا يفتح لوحتك.</p>
+      <code id="gLink" style="direction:ltr;text-align:left;display:block;background:#11131B;border-radius:10px;padding:10px;font-size:14px;overflow-wrap:anywhere;color:#C9C5D6"></code>
+      <div class="row">
+        <button class="btn gold small" id="gCopy" type="button">نسخ رابط المشرفة</button>
+        <a class="btn wa small" id="gShare" target="_blank" rel="noopener">إرسال للمشرفة عبر واتساب</a>
+      </div>
+    </div>
 
     <div class="box">
       <div class="row" style="justify-content:space-between">
@@ -271,7 +283,7 @@ body{padding-top:env(safe-area-inset-top)}
       if(d.event.type!=='business')drawWishes(d);
       if(d.event.type==='business'){drawBiz(d);return;}
       if(d.event.plan==='featured'||d.event.plan==='basic'){drawReport(d);return;}
-      draw();
+      draw();drawGate(d);
     }).catch(fail);
   }
 
@@ -371,6 +383,14 @@ body{padding-top:env(safe-area-inset-top)}
     $('bRefresh').onclick=function(){load().then(function(){toast('حُدّثت');});};
   }
 
+  function drawGate(d){
+    if(!d.gate){$('gateBox').hidden=true;return;}
+    var u=new URL('scan.html',location.href);u.search='?e='+encodeURIComponent(E)+'&k='+encodeURIComponent(d.gate);var link=u.href;
+    $('gLink').textContent=link;$('gateBox').hidden=false;
+    $('gShare').href='https://wa.me/?text='+encodeURIComponent('رابط بوابة الدخول لحفل '+(d.event.names||d.event.title||'')+':\n'+link+'\nافتحيه من جوالك، وامسحي باركود كل ضيف عند الباب.');
+    $('gCopy').onclick=function(){var b=$('gCopy');(navigator.clipboard?navigator.clipboard.writeText(link):Promise.reject()).then(function(){b.textContent='نُسخ ✓';setTimeout(function(){b.textContent='نسخ رابط المشرفة';},1500);}).catch(function(){window.prompt('انسخ الرابط:',link);});};
+    var gi=0,gp=0;d.guests.forEach(function(g){if(g.checked_in_at){gi++;gp+=g.checked_count||0;}});$('gIn').textContent=gi;$('gPeople').textContent=gp;
+  }
   function draw(){
     var gs=data.guests;
     $('sInvited').textContent=gs.length;
@@ -402,6 +422,7 @@ body{padding-top:env(safe-area-inset-top)}
     else if(g.status==='no'){b.classList.add('no');b.textContent='اعتذر';}
     else if(g.opened){b.classList.add('seen');b.textContent='فتح الدعوة · لم يرد'+(g.allowed>1?' · حتى '+g.allowed:'');}
     else{b.textContent='لم يفتح بعد'+(g.allowed>1?' · حتى '+g.allowed:'');}
+    if(g.checked_in_at){b.className='badge yes';b.textContent='دخل القاعة ✓ · '+people(g.checked_count||1);}
     who.appendChild(b);el.appendChild(who);
 
     var acts=document.createElement('div');acts.className='row acts';

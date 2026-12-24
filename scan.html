@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>بوابة الدخول · ظرف</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#11131B;color:#F3F1EC;font-family:'Tajawal',sans-serif;-webkit-text-size-adjust:100%}
+body{min-height:100svh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:480px;margin:0 auto;padding:16px 16px 40px;display:flex;flex-direction:column;gap:14px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header b{font-size:18px;color:#EBC06B}
+header span{font-size:14px;color:#9E99B3}
+h1{margin:0;font-size:22px;line-height:1.4}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#1B1E2A;border:1px solid #2B2F40;border-radius:14px;padding:12px;text-align:center}
+.stat b{display:block;font-size:26px;font-weight:800;color:#EBC06B;font-variant-numeric:tabular-nums}
+.stat small{font-size:13px;color:#C9C5D6}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:#1B1E2A;border-radius:999px;padding:4px}
+.tabs button{all:unset;cursor:pointer;text-align:center;padding:10px;border-radius:999px;font-size:16px;font-weight:700;color:#C9C5D6}
+.tabs button[aria-selected="true"]{background:#EBC06B;color:#11131B}
+.cam{position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:1/1}
+.cam video{width:100%;height:100%;object-fit:cover;display:block}
+.cam .frame{position:absolute;inset:16%;border:3px solid rgba(235,192,107,.9);border-radius:16px;box-shadow:0 0 0 999px rgba(0,0,0,.35)}
+.cam .msg{position:absolute;inset:auto 0 12px;text-align:center;font-size:15px;color:#fff;text-shadow:0 1px 4px #000}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:block;text-align:center;width:100%;padding:15px;border-radius:999px;background:#EBC06B;color:#11131B;font-size:17px;font-weight:800}
+.btn.ghost{background:transparent;color:#EBC06B;border:1.5px solid #EBC06B}
+.btn.small{padding:10px 14px;font-size:15px;width:auto;display:inline-block}
+.btn[disabled]{opacity:.55;cursor:default}
+:focus-visible{outline:2px solid #FFF0C9;outline-offset:3px}
+.card{border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px;text-align:center;border:2px solid}
+.card.ok{background:#12261C;border-color:#3FBF7F}
+.card.warn{background:#2B2212;border-color:#E3A53A}
+.card.bad{background:#2B1416;border-color:#E0605A}
+.card .k{font-size:15px;font-weight:700}
+.card.ok .k{color:#7FE0AE}.card.warn .k{color:#F3C470}.card.bad .k{color:#FF9C8A}
+.card .nm{font-size:26px;font-weight:800;line-height:1.35}
+.card .sub{font-size:15px;color:#C9C5D6;line-height:1.7}
+.step{display:flex;align-items:center;justify-content:center;gap:16px}
+.step button{all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;border:1.5px solid #EBC06B;color:#EBC06B;font-size:24px;display:grid;place-items:center}
+.step b{font-size:28px;min-width:48px;font-variant-numeric:tabular-nums}
+input.q{all:unset;box-sizing:border-box;width:100%;background:#1B1E2A;border:1px solid #2B2F40;border-radius:12px;padding:13px 14px;font-size:17px;color:#F3F1EC}
+input.q:focus{border-color:#EBC06B}
+.list{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#1B1E2A;border:1px solid #2B2F40;border-radius:12px;padding:12px}
+.row div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.row b{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row small{font-size:13px;color:#9E99B3}
+.row .in{color:#7FE0AE;font-weight:700;font-size:14px;white-space:nowrap}
+.note{font-size:14px;color:#9E99B3;text-align:center;line-height:1.8;margin:0}
+.err{font-size:16px;color:#FF9C8A;text-align:center;margin:40px 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><b>ظرف</b><span>بوابة الدخول</span></header>
+  <p class="err" id="err" hidden></p>
+  <div id="app" hidden>
+    <h1 id="evNames"></h1>
+    <div class="stats" style="margin-top:12px">
+      <div class="stat"><b id="sGuests">0</b><small>دعوات دخلت من <span id="sGuestsT">0</span></small></div>
+      <div class="stat"><b id="sPeople">0</b><small>أشخاص دخلوا من <span id="sPeopleT">0</span></small></div>
+    </div>
+    <div class="tabs" role="tablist" style="margin-top:14px">
+      <button type="button" role="tab" id="tScan" aria-selected="true">مسح الباركود</button>
+      <button type="button" role="tab" id="tFind" aria-selected="false">بحث بالاسم</button>
+    </div>
+    <section id="vScan" style="margin-top:14px;display:flex;flex-direction:column;gap:12px">
+      <div class="cam" id="cam" hidden><video id="video" playsinline muted></video><div class="frame"></div><p class="msg">وجّهي الكاميرا إلى باركود الضيف</p></div>
+      <button type="button" class="btn" id="startCam">تشغيل الكاميرا</button>
+      <p class="note" id="camNote" hidden></p>
+    </section>
+    <section id="vFind" hidden style="margin-top:14px;display:flex;flex-direction:column;gap:10px">
+      <input class="q" id="q" type="search" placeholder="اكتبي اسم الضيف" autocomplete="off" aria-label="بحث بالاسم">
+      <div class="list" id="list"></div>
+    </section>
+    <div id="result" style="margin-top:14px" hidden></div>
+  </div>
+</div>
+<script src="zarf-config.js"></script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var q=new URLSearchParams(location.search),E=q.get('e')||'',K=q.get('k')||'',API=window.ZARF_API;
+  var guests=[],stream=null,scanning=false,busy=false,detector=null,canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true}),current=null,count=1;
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function norm(s){return String(s||'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[\u064B-\u0652\u0640]/g,'');}
+  function fail(m){$('err').textContent=m;$('err').hidden=false;$('app').hidden=true;}
+  if(!E||!K||!API){fail('رابط البوابة غير مكتمل. اطلبي الرابط الصحيح من صاحب المناسبة.');return;}
+  function get(){return fetch(API+'?a=gate&e='+encodeURIComponent(E)+'&k='+encodeURIComponent(K),{cache:'no-store'}).then(function(r){return r.json();});}
+  function post(b){b.e=E;b.k=K;return fetch(API,{method:'POST',body:JSON.stringify(b)}).then(function(r){return r.json();});}
+  function time(iso){try{var d=new Date(iso);return d.toLocaleTimeString('ar-SA',{hour:'numeric',minute:'2-digit'});}catch(e){return '';}}
+  function stats(){var g=0,p=0,pt=0;guests.forEach(function(x){pt+=x.allowed||1;if(x.checked_in_at){g++;p+=x.checked_count||0;}});$('sGuests').textContent=g;$('sGuestsT').textContent=guests.length;$('sPeople').textContent=p;$('sPeopleT').textContent=pt;}
+  function upd(g){for(var i=0;i<guests.length;i++)if(guests[i].id===g.id){guests[i]=g;break;}stats();renderList();}
+  function load(){return get().then(function(d){if(!d||!d.ok){fail(d&&d.error==='forbidden'?'هذا الرابط غير صالح أو أن التذاكر غير مفعّلة لهذه الدعوة.':'تعذّر تحميل البيانات. تأكدي من الإنترنت.');return;}
+    guests=d.guests||[];$('evNames').textContent=d.event.names||d.event.title||'';$('app').hidden=false;stats();renderList();}).catch(function(){fail('تعذّر الاتصال. تأكدي من الإنترنت ثم أعيدي فتح الرابط.');});}
+  function renderList(){
+    var v=norm(($('q').value||'').trim()),L=$('list');if($('vFind').hidden)return;
+    var r=guests.filter(function(g){return !v||norm(g.name).indexOf(v)>=0;}).slice(0,60);
+    L.innerHTML=r.length?r.map(function(g){return '<div class="row"><div><b>'+esc(g.name)+'</b><small>'+(g.allowed||1)+' مسموح'+(g.status==='yes'?' · أكّد الحضور':g.status==='no'?' · اعتذر':'')+'</small></div>'+(g.checked_in_at?'<span class="in">دخل ✓</span>':'<button type="button" class="btn small" data-g="'+esc(g.id)+'">اختيار</button>')+'</div>';}).join(''):'<p class="note">لا يوجد ضيف بهذا الاسم.</p>';
+  }
+  $('list').addEventListener('click',function(e){var b=e.target.closest('[data-g]');if(b)lookup(b.getAttribute('data-g'));});
+  $('q').addEventListener('input',renderList);
+  function tab(scan){$('tScan').setAttribute('aria-selected',scan);$('tFind').setAttribute('aria-selected',!scan);$('vScan').hidden=!scan;$('vFind').hidden=scan;if(!scan){stopCam();renderList();$('q').focus();}}
+  $('tScan').onclick=function(){tab(true);};$('tFind').onclick=function(){tab(false);};
+  function beep(ok){try{if(navigator.vibrate)navigator.vibrate(ok?80:[60,60,60]);}catch(e){}}
+  function show(html){$('result').innerHTML=html;$('result').hidden=false;$('result').scrollIntoView({behavior:'smooth',block:'nearest'});}
+  function lookup(g){
+    busy=true;show('<p class="note">لحظة…</p>');
+    post({a:'checkin',g:g}).then(function(d){
+      if(!d||!d.ok){beep(false);card('bad','الباركود غير معروف','','هذا الضيف غير موجود في قائمة هذه المناسبة.',false);return;}
+      current=d.guest;upd(d.guest);
+      if(d.already){beep(false);card('warn','دخل مسبقاً',d.guest.name,'سُجّل دخوله الساعة '+time(d.guest.checked_in_at)+' · '+(d.guest.checked_count||1)+' أشخاص',true);return;}
+      beep(true);count=d.guest.allowed||1;
+      card('ok','دعوة صحيحة',d.guest.name,'مسموح لـ '+(d.guest.allowed||1)+(d.guest.status==='yes'?' · أكّد حضوره':''),false,true);
+    }).catch(function(){card('bad','تعذّر الاتصال','','تأكدي من الإنترنت وحاولي مرة أخرى.',false);});
+  }
+  function card(kind,k,nm,sub,again,enter){
+    var h='<div class="card '+kind+'"><p class="k" style="margin:0">'+esc(k)+'</p>'+(nm?'<p class="nm" style="margin:0">'+esc(nm)+'</p>':'')+'<p class="sub" style="margin:0">'+esc(sub)+'</p>';
+    if(enter&&current&&(current.allowed||1)>1)h+='<div class="step"><button type="button" id="cMinus" aria-label="أقل">−</button><b id="cNum">'+count+'</b><button type="button" id="cPlus" aria-label="أكثر">+</button></div>';
+    if(enter)h+='<button type="button" class="btn" id="cGo">تسجيل الدخول</button>';
+    if(again)h+='<button type="button" class="btn ghost" id="cForce">تسجيل الدخول مرة أخرى</button>';
+    h+='<button type="button" class="btn ghost" id="cNext">'+(scanning||!$('vScan').hidden?'مسح التالي':'رجوع')+'</button></div>';
+    show(h);
+    var m=$('cMinus'),p=$('cPlus');if(m){m.onclick=function(){count=Math.max(1,count-1);$('cNum').textContent=count;};p.onclick=function(){count=Math.min(current.allowed||1,count+1);$('cNum').textContent=count;};}
+    if($('cGo'))$('cGo').onclick=function(){confirm(false);};
+    if($('cForce'))$('cForce').onclick=function(){count=current.allowed||1;confirm(true);};
+    $('cNext').onclick=next;
+    if($('cGo'))$('cGo').focus();else $('cNext').focus();
+  }
+  function confirm(force){
+    var b=$('cGo')||$('cForce');if(b)b.disabled=true;
+    post({a:'checkin',g:current.id,confirm:1,force:force?1:0,count:count}).then(function(d){
+      if(!d||!d.ok)throw 0;upd(d.guest);
+      if(d.already&&!d.checked){card('warn','دخل مسبقاً',d.guest.name,'سُجّل دخوله الساعة '+time(d.guest.checked_in_at),true);return;}
+      beep(true);card('ok','أهلاً وسهلاً، تفضّلوا',d.guest.name,'سُجّل دخول '+(d.guest.checked_count||1)+' · الساعة '+time(d.guest.checked_in_at),false);
+    }).catch(function(){if(b)b.disabled=false;card('bad','تعذّر التسجيل','','تأكدي من الإنترنت وحاولي مرة أخرى.',false);});
+  }
+  function next(){$('result').hidden=true;current=null;busy=false;if(!$('vScan').hidden&&stream)scanning=true;else if(!$('vFind').hidden){$('q').focus();}}
+  function handle(text){
+    var m=/^ZARF\|([^|]+)\|([^|]+)$/.exec(String(text||'').trim());
+    scanning=false;
+    if(!m){beep(false);card('bad','باركود غير معروف','','هذا ليس باركود دعوة من ظرف.',false);busy=true;return;}
+    if(m[1]!==E){beep(false);card('bad','دعوة لمناسبة أخرى','','هذا الباركود ليس لهذه المناسبة.',false);busy=true;return;}
+    lookup(m[2]);
+  }
+  function loadJsQR(){return new Promise(function(res,rej){if(window.jsQR)return res();var s=document.createElement('script');s.src='jsqr.js';s.onload=res;s.onerror=rej;document.head.appendChild(s);});}
+  function tick(){
+    if(!stream)return;
+    var v=$('video');
+    if(scanning&&!busy&&v.readyState>=2){
+      if(detector){detector.detect(v).then(function(c){if(c&&c.length&&scanning&&!busy)handle(c[0].rawValue);}).catch(function(){});}
+      else if(window.jsQR){var w=v.videoWidth,h=v.videoHeight,s=Math.min(1,640/Math.max(w,h));canvas.width=w*s|0;canvas.height=h*s|0;ctx.drawImage(v,0,0,canvas.width,canvas.height);var img=ctx.getImageData(0,0,canvas.width,canvas.height),c=jsQR(img.data,img.width,img.height,{inversionAttempts:'dontInvert'});if(c&&c.data)handle(c.data);}
+    }
+    setTimeout(tick,220);
+  }
+  function stopCam(){scanning=false;if(stream){stream.getTracks().forEach(function(t){t.stop();});stream=null;}$('cam').hidden=true;$('startCam').hidden=false;}
+  $('startCam').onclick=function(){
+    $('camNote').hidden=true;
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$('camNote').textContent='الكاميرا غير متاحة في هذا المتصفح. افتحي الرابط في Safari أو Chrome، أو استخدمي البحث بالاسم.';$('camNote').hidden=false;return;}
+    var ready=('BarcodeDetector' in window)?Promise.resolve().then(function(){try{detector=new BarcodeDetector({formats:['qr_code']});}catch(e){detector=null;return loadJsQR();}}):loadJsQR();
+    ready.then(function(){return navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});}).then(function(s){
+      stream=s;var v=$('video');v.srcObject=s;v.play();$('cam').hidden=false;$('startCam').hidden=true;scanning=true;busy=false;tick();
+    }).catch(function(){$('camNote').textContent='لم نتمكن من تشغيل الكاميرا. اسمحي للمتصفح باستخدامها، أو استخدمي البحث بالاسم.';$('camNote').hidden=false;});
+  };
+  load();setInterval(function(){if(!busy)get().then(function(d){if(d&&d.ok){guests=d.guests||[];stats();renderList();}}).catch(function(){});},30000);
+})();
+</script>
+</body>
+</html>

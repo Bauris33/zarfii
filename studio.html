@@ -115,6 +115,13 @@ select{background:#11131B;color:#F3F1EC;border:1px solid #33374A;border-radius:1
           </div>
           <small class="muted" id="hPlan" style="font-size:13px"></small>
         </div>
+        <div style="display:flex;flex-direction:column;gap:6px" id="ticketsBox"><span style="font-size:15px;font-weight:700">تذاكر الدخول بالباركود</span>
+          <div class="seg" role="radiogroup" aria-label="تذاكر الدخول">
+            <label><input type="radio" name="tickets" value="" checked><span>بدون</span></label>
+            <label><input type="radio" name="tickets" value="1"><span>مفعّلة · باركود لكل ضيف ومسح عند الباب</span></label>
+          </div>
+          <small class="muted" style="font-size:13px">للفاخرة: يظهر لكل ضيف باسمه باركود دخول، ورابط المشرفة يظهر في لوحة صاحب المناسبة.</small>
+        </div>
         <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:15px;font-weight:700">رمز الختم</span>
           <div class="seg" role="radiogroup" aria-label="رمز الختم">
             <label><input type="radio" name="seal" value="wave" checked><span>موجة صوت</span></label>
@@ -316,6 +323,7 @@ select{background:#11131B;color:#F3F1EC;border:1px solid #33374A;border-radius:1
     toInputs(e?e.ends_at:'','ends_local');toInputs(e?e.expires_at:'','expires_local');F('event_day').value=e?(e.event_day||''):'';F('event_time').value=e?(e.event_time||''):'';expManual=false;
     setType(e&&e.type==='business'?'business':'occasion');setPlan(e?(e.plan||'vip'):'featured');$('form').querySelector('input[name=seal][value='+(e&&e.seal==='rings'?'rings':'wave')+']').checked=true;$('form').querySelector('input[name=theme][value="'+(e&&['rose','white','emerald'].indexOf(e.theme)>-1?e.theme:'')+'"]').checked=true;
     F('hall_template').value=hallTemplate(e&&e.hall_template);
+    $('form').querySelector('input[name=tickets][value="'+(e&&e.tickets==='1'?'1':'')+'"]').checked=true;
     $('done').hidden=true;$('saveInfo').textContent='';
     if(e)showDone(e);
     $('listView').hidden=true;$('leadsView').hidden=true;$('formView').hidden=false;preview();window.scrollTo(0,0);
@@ -324,7 +332,7 @@ select{background:#11131B;color:#F3F1EC;border:1px solid #33374A;border-radius:1
     var p=panelLink(e);$('panelLink').textContent=p;$('openPanel').href=p;$('openPreview').href=previewLink(e.id);
     $('copyPanel').onclick=function(){copy(p);};$('done').hidden=false;
   }
-  function vals(){var o={};FIELDS.forEach(function(f){o[f]=F(f).value.trim();});o.type=type();o.hall_template=o.type==='business'?'none':hallTemplate(F('hall_template').value);o.plan=o.type==='business'?'':plan();o.seal=o.type==='business'?'':($('form').querySelector('input[name=seal]:checked').value==='rings'?'rings':'');o.theme=($('form').querySelector('input[name=theme]:checked')||{}).value||'';o.ends_at=fromInputs('ends_local');o.expires_at=fromInputs('expires_local');o.event_day=F('event_day').value;o.event_time=F('event_time').value;o.wa_number=o.wa_number.replace(/\D/g,'');
+  function vals(){var o={};FIELDS.forEach(function(f){o[f]=F(f).value.trim();});o.type=type();o.hall_template=o.type==='business'?'none':hallTemplate(F('hall_template').value);o.plan=o.type==='business'?'':plan();o.seal=o.type==='business'?'':($('form').querySelector('input[name=seal]:checked').value==='rings'?'rings':'');o.theme=($('form').querySelector('input[name=theme]:checked')||{}).value||'';o.ends_at=fromInputs('ends_local');o.expires_at=fromInputs('expires_local');o.event_day=F('event_day').value;o.event_time=F('event_time').value;o.tickets=(o.type!=='business'&&o.plan==='vip'&&(($('form').querySelector('input[name=tickets]:checked')||{}).value==='1'))?'1':'';o.wa_number=o.wa_number.replace(/\D/g,'');
     if(o.type==='business'){o.hall_audio_url='';o.family_line='';o.names='';o.date_text='';o.event_day='';o.event_time='';}else{o.shop='';o.offer='';o.ends_at='';o.wa_number='';}return o;}
   function preview(){
     var v=vals();

@@ -186,6 +186,19 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
 @media (prefers-reduced-motion: reduce){.hpill{animation:none}}
 .hvenue{margin:-4px 0 0;font-size:16px;font-weight:700;line-height:1.7;color:#8A6320}
 .hvenue::before{content:"";display:block;width:36px;height:1px;margin:0 auto 10px;background:rgba(184,137,58,.45)}
+.ticket{position:fixed;inset:0;z-index:400;background:rgba(5,6,12,.85);display:flex;align-items:center;justify-content:center;padding:20px}
+.ticket[hidden]{display:none}
+.tk{width:100%;max-width:360px;background:#FFFDF8;color:#2A1A08;border-radius:22px;padding:22px 20px;text-align:center;font-family:'Tajawal',sans-serif;direction:rtl;display:flex;flex-direction:column;gap:8px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.tk p{margin:0}
+.tk-k{font-size:14px;font-weight:700;color:#A77932;letter-spacing:.5px}
+.tk-names{font-family:'Aref Ruqaa','Amiri',serif;font-size:26px;line-height:1.4;color:#2A1A08}
+.tk-qr{background:#fff;border-radius:12px;padding:6px;margin:6px auto;width:100%;max-width:260px}
+.tk-qr svg{display:block;width:100%;height:auto}
+.tk-name{font-size:20px;font-weight:800}
+.tk-count{font-size:16px;font-weight:700;color:#8A6320}
+.tk-hint{font-size:13px;color:#7A6A55;line-height:1.7}
+.tk-x{all:unset;cursor:pointer;margin-top:6px;padding:12px;border-radius:999px;background:#2A1A08;color:#FFF8EA;font-size:16px;font-weight:700}
+.tk-x:focus-visible{outline:2px solid #A77932;outline-offset:3px}
 </style>
 <link rel="stylesheet" href="themes.css">
 <style>
@@ -286,6 +299,7 @@ button.dinv:focus-visible{outline:2px solid var(--bubble-ink);outline-offset:3px
       </div>
       <a id="wa" class="btn wa" target="_blank" rel="noopener" hidden>تواصل معنا عبر واتساب</a>
       <a id="map" class="btn soft" target="_blank" rel="noopener" hidden>📍 الموقع على الخريطة</a>
+      <button type="button" id="ticketBtn" class="btn gold" hidden>🎟️ تذكرة الدخول</button>
 
       <div class="rsvp" id="rsvp" hidden>
         <div id="ask">
@@ -362,6 +376,7 @@ button.dinv:focus-visible{outline:2px solid var(--bubble-ink);outline-offset:3px
 <audio id="hallMusic" preload="none" loop></audio>
 <audio id="doorSound" preload="none"></audio>
 <script src="zarf-config.js"></script>
+<script src="qr.js"></script>
 <script>
 (function(){
   var $=function(id){return document.getElementById(id);};
@@ -675,6 +690,20 @@ button.dinv:focus-visible{outline:2px solid var(--bubble-ink);outline-offset:3px
       showInvite();
     },reduce||!wasVisible?0:810);
   }
+  function setupTicket(ev,guest){
+    var b=$('ticketBtn');if(!b||!window.qrcodegen)return;b.hidden=false;
+    b.addEventListener('click',function(){
+      var qr=qrcodegen.QrCode.encodeText('ZARF|'+E+'|'+guest.id,qrcodegen.QrCode.Ecc.MEDIUM),n=qr.size,border=3,s=n+border*2,p='';
+      for(var y=0;y<n;y++)for(var x=0;x<n;x++)if(qr.getModule(x,y))p+='M'+(x+border)+','+(y+border)+'h1v1h-1z';
+      $('tkQr').innerHTML='<svg viewBox="0 0 '+s+' '+s+'" role="img" aria-label="باركود الدخول" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="'+p+'" fill="#000"/></svg>';
+      $('tkName').textContent=guest.name;
+      var a=guest.allowed||1;$('tkCount').textContent=a>1?('الدخول لـ '+a+' أشخاص'):'الدخول لشخص واحد';
+      $('tkNames').textContent=ev.names||ev.title||'';
+      $('ticket').hidden=false;$('tkClose').focus();
+    });
+    $('tkClose').addEventListener('click',function(){$('ticket').hidden=true;b.focus();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('ticket').hidden){$('ticket').hidden=true;b.focus();}});
+  }
   function render(ev,guest){
     setTheme(ev.theme);
     var biz=ev.type==='business',hasHall=!biz&&(ev.hall_template==null||ev.hall_template===''||ev.hall_template==='classic_wedding');
@@ -694,7 +723,7 @@ button.dinv:focus-visible{outline:2px solid var(--bubble-ink);outline-offset:3px
     if(/^https:\/\//.test(ev.map_url||'')){$('map').href=ev.map_url;$('map').hidden=false;}
     if(!biz){setupCal(ev,hasHall);setupDove();}
     var au=ev.audio_url||'';if(/^[\w.-]+\.(mp3|m4a|wav|ogg)$/i.test(au))au='audio/'+au;if(/^https:\/\//.test(au)||/^audio\//.test(au)){$('audio').src=au;$('player').hidden=false;if(ev.audio_label)$('audioLabel').textContent=ev.audio_label;}
-    if(guest){setupRsvp(guest);}
+    if(guest){setupRsvp(guest);if(ev.tickets==='1'&&!biz)setupTicket(ev,guest);}
     else if(!biz&&ev.plan==='featured'){setupOpenRsvp();}
     if(hasHall)setupHall(ev,ev._wishes);
     if(!guest&&!q.get('preview')){var k='zarf_open_'+E,seen=false;try{seen=sessionStorage.getItem(k);sessionStorage.setItem(k,'1');}catch(x){}if(!seen)hit('open');}
@@ -782,5 +811,16 @@ button.dinv:focus-visible{outline:2px solid var(--bubble-ink);outline-offset:3px
   $('no').addEventListener('click',function(){send('no');});
 })();
 </script>
+<div class="ticket" id="ticket" hidden role="dialog" aria-modal="true" aria-labelledby="tkTitle">
+  <div class="tk">
+    <p class="tk-k" id="tkTitle">تذكرة دخول</p>
+    <p class="tk-names" id="tkNames"></p>
+    <div class="tk-qr" id="tkQr"></div>
+    <p class="tk-name" id="tkName"></p>
+    <p class="tk-count" id="tkCount"></p>
+    <p class="tk-hint">اعرض هذا الباركود على المشرفة عند باب القاعة، وارفع سطوع الشاشة.</p>
+    <button type="button" class="tk-x" id="tkClose">إغلاق</button>
+  </div>
+</div>
 </body>
 </html>
