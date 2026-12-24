@@ -226,6 +226,7 @@ a.demo-order.demo-order-top:focus-visible{outline:2px solid #FFF8EA;outline-offs
 .pv-bar .pv-bar-go{all:unset;box-sizing:border-box;cursor:pointer;flex:none;padding:12px 22px;border-radius:999px;background:#EBC06B;color:#11131B;font-size:16px;font-weight:800;text-align:center}
 .pv-bar .pv-bar-go:focus-visible{outline:2px solid #FFF8EA;outline-offset:3px}
 body.pv-on{padding-bottom:76px}
+body.pv-on #hroom{padding-bottom:96px}
 </style>
 <link rel="stylesheet" href="themes.css">
 <style>
@@ -861,7 +862,7 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
   $('openName').addEventListener('input',function(){this.style.borderColor='';});
   $('yes').addEventListener('click',function(){send('yes');});
   $('no').addEventListener('click',function(){send('no');});
-  render(demoEvent,{id:G,name:'عبدالله',allowed:2,status:'',attending:0});
+  render(demoEvent,{id:G,name:PREVIEW?'ضيفكم الكريم':'عبدالله',allowed:2,status:'',attending:0});
 })();
 </script>
 <div class="pk-back" id="pkBack" hidden role="dialog" aria-modal="true" aria-labelledby="pkTitle">
@@ -871,13 +872,13 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
     <p class="pk-sub">جاهزة في نفس اليوم، أو تسترد مالك خلال 24 ساعة.</p>
     <div class="pk-c">
       <div class="pk-h"><b>الأساسية</b><span>45 ريال</span></div>
-      <p>الظرف والحمامة</p>
+      <p>الظرف والحمامة وحدهما</p>
       <a class="pk-go" href="index.html?pkg=الأساسية" data-pkg="الأساسية">اختر الباقة</a>
     </div>
     <div class="pk-c hl">
       <span class="pk-tag">مثل القاعة التي جرّبتها</span>
       <div class="pk-h"><b>المميزة</b><span>99 ريال</span></div>
-      <p>الظرف والحمامة وقاعة الترحيب الافتراضية</p>
+      <p>الظرف والحمامة وقاعة الترحيب الافتراضية، وتأكيد الحضور والتهاني</p>
       <a class="pk-go" href="index.html?pkg=المميزة" data-pkg="المميزة">اختر الباقة</a>
     </div>
     <div class="pk-c">
@@ -909,11 +910,14 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
   var q=new URLSearchParams(location.search),n=(q.get('n')||'').replace(/[<>]/g,'').trim().slice(0,40);
   if(n.length<2)return;
   document.getElementById('pvRibbon').hidden=false;
-  document.getElementById('pvBar').hidden=false;document.body.classList.add('pv-on');
+  var pvShow=function(){var b=document.getElementById('pvBar');if(!b.hidden)return;b.hidden=false;document.body.classList.add('pv-on');};
+  var oe=document.getElementById('openEnv');if(oe)oe.addEventListener('click',function(){setTimeout(pvShow,1800);});
   var bg=document.querySelector('.pv-bar-go');bg.addEventListener('click',function(){if(window.zarfEvent)zarfEvent('demo_order_click',{position:'bar'});if(window.pkOpen)pkOpen(bg);});
-  document.querySelectorAll('.demo-disclaimer').forEach(function(p){p.textContent='معاينة ظرفكم · تُفعَّل وتُرسَل لضيوفكم بعد اختيار الباقة';});
+  document.querySelectorAll('.demo-disclaimer').forEach(function(p){p.textContent='معاينة ظرفكم · '+(q.get('d')?'القاعة والوقت':'التاريخ والقاعة والوقت')+' أمثلة تُعدَّل بعد التفعيل';});
   var tb=document.querySelector('.demo-order-top');if(tb)tb.textContent='فعّل ظرفك';
   document.querySelectorAll('.demo-order:not(.demo-order-top):not(.pv-bar-go)').forEach(function(a){a.textContent='فعّل ظرفك وأرسله لضيوفك';});
+  document.querySelectorAll('.pk-go').forEach(function(g){g.href='index.html?order='+encodeURIComponent(g.getAttribute('data-pkg')||'');g.textContent='فعّل بهذه الباقة';});
+  var st=document.querySelector('.pk-site');if(st){st.href='index.html#pricing';st.textContent='قارن الباقات بالتفصيل';}
   var pt=document.getElementById('pkTitle');if(pt)pt.textContent='فعّل ظرف '+n;
   var ps=document.querySelector('.pk-sub');if(ps)ps.textContent='اختر باقتك، وأرسل دعوتك لضيوفك في نفس اليوم.';
   try{sessionStorage.setItem('zprev',JSON.stringify({n:n,d:q.get('d')||''}));}catch(e){}

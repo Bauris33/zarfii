@@ -58,6 +58,9 @@ a{color:#EBC06B}a:hover{color:#F5D58F}
 .demo-alt:focus-visible{outline:2px solid #FFF0C9;outline-offset:4px}
 button.demo-full-cta{border:0;cursor:pointer;font-family:'Tajawal',sans-serif}
 .pv .pv-row{display:flex;gap:10px}.pv .pv-row label{flex:1;min-width:0}
+.zm-pay{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:-4px;font-family:'Tajawal',sans-serif}
+.zm-pay span{font-size:13px;color:#9E99B3}
+.zm-pay b{font:700 12px -apple-system,'Segoe UI',sans-serif;direction:ltr;color:#F3F1EC;background:#11131B;border:1px solid #33374A;border-radius:6px;padding:4px 8px}
 </style>
 <!-- Zarf tracking: Google Analytics, Meta Pixel, TikTok Pixel -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-E3THXGSPKY"></script>
@@ -106,7 +109,7 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
 <a href="business.html" style="color: #F3F1EC; text-decoration: none">للأعمال</a>
 <a href="#pricing" style="color: #F3F1EC; text-decoration: none">الباقات</a>
 <a href="gifts.html" style="color: #F3F1EC; text-decoration: none">هدايا</a>
-<a href="#pricing" style="background: #EBC06B; color: #11131B; text-decoration: none; padding: 12px 22px; border-radius: 999px; font-weight: 700">اطلب دعوتك</a>
+<a href="#" class="js-prev" style="background: #EBC06B; color: #11131B; text-decoration: none; padding: 12px 22px; border-radius: 999px; font-weight: 700">شوف ظرفك</a>
 </nav>
 </div>
 </header>
@@ -201,7 +204,7 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
 </div>
 </div>
 <div style="background: linear-gradient(180deg, #2C2650 0%, #211D3A 100%); border: 1px solid #EBC06B; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 16px; position: relative">
-<span style="position: absolute; top: -14px; right: 32px; background: #EBC06B; color: #11131B; font-size: 14px; font-weight: 700; padding: 6px 14px; border-radius: 999px">الأكثر طلباً</span>
+<span style="position: absolute; top: -14px; right: 32px; background: #EBC06B; color: #11131B; font-size: 14px; font-weight: 700; padding: 6px 14px; border-radius: 999px">الأنسب للأعراس</span>
 <span style="font-size: 22px; font-weight: 700">المميزة</span>
 <span style="font-size: 15px; line-height: 1.6; color: #EBC06B">تناسب: الأعراس والخطوبات والتخرج والمناسبات العامة</span>
 <div><span style="font-size: 44px; font-weight: 800">99</span> <span style="font-size: 18px; color: #C9C5D6">ريال</span></div>
@@ -517,7 +520,8 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
       </label>
       <p class="zm-err" id="zmErr" hidden></p>
       <button class="zm-btn" type="submit" id="zmSend">🔒 ادفع الآن بأمان</button>
-      <p class="zm-note">نراسلك على واتساب خلال دقائق من استلام الطلب لنأخذ بقية التفاصيل، ونبدأ في تنفيذ طلبك.</p>
+      <div class="zm-pay" aria-label="وسائل الدفع: Apple Pay وفيزا وماستركارد"><span>دفع آمن عبر</span><b>Apple Pay</b><b>Visa</b><b>Mastercard</b></div>
+      <p class="zm-note">بعد الدفع نراسلك فورًا على واتساب لإكمال التفاصيل، ونبدأ في تجهيز ظرفك.</p>
       <a class="zm-wa" id="zmWa" target="_blank" rel="noopener" hidden>راسلنا مباشرة عبر واتساب</a>
     </div>
     <div class="zm-done" id="zmDone" hidden>
@@ -570,6 +574,7 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
       .catch(function(){$('zmErr').textContent='تعذّر الإرسال، حاول مرة أخرى أو راسلنا مباشرة عبر واتساب.';$('zmErr').hidden=false;$('zmWa').hidden=false;})
       .then(function(){$('zmSend').disabled=false;$('zmSend').textContent=btnLabel();});
   });
+  try{var qo=new URLSearchParams(location.search).get('order');if(qo&&PRICES[qo]){history.replaceState(null,'',location.pathname+'#pricing');var pr0=document.getElementById('pricing');if(pr0)pr0.scrollIntoView();setTimeout(function(){open(qo,null);},250);}}catch(e){}
   try{var q=new URLSearchParams(location.search).get('pkg');if(q&&PRICES[q]){var b=document.querySelector('[data-action="order"][data-pkg="'+q+'"]'),cd=b&&b.parentElement&&b.parentElement.parentElement;history.replaceState(null,'',location.pathname+'#pricing');if(cd){var st=document.createElement('style');st.textContent='@keyframes zpk{0%,100%{box-shadow:0 0 0 2px #EBC06B,0 0 0 0 rgba(235,192,107,.5)}50%{box-shadow:0 0 0 2px #EBC06B,0 0 0 14px rgba(235,192,107,0)}}.zpk-hl{animation:zpk 1.6s ease-in-out 3;box-shadow:0 0 0 2px #EBC06B}';document.head.appendChild(st);setTimeout(function(){cd.scrollIntoView({block:'center'});cd.classList.add('zpk-hl');},150);}}}catch(e){}
 })();
 </script>
@@ -590,7 +595,8 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
   var $=function(id){return document.getElementById(id);},last=null;
   function open(){last=document.activeElement;$('pvBack').hidden=false;setTimeout(function(){$('pvG').focus();},30);if(window.zarfEvent)zarfEvent('preview_open',{});}
   function close(){$('pvBack').hidden=true;if(last&&last.focus)last.focus();}
-  $('prevOpen').addEventListener('click',open);$('pvX').onclick=close;
+  $('prevOpen').addEventListener('click',open);
+  document.querySelectorAll('.js-prev').forEach(function(x){x.addEventListener('click',function(e){e.preventDefault();open();});});$('pvX').onclick=close;
   $('pvBack').addEventListener('click',function(e){if(e.target===$('pvBack'))close();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('pvBack').hidden)close();});
   $('pvForm').addEventListener('submit',function(e){
