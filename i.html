@@ -188,6 +188,8 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
 .hvenue::before{content:"";display:block;width:36px;height:1px;margin:0 auto 10px;background:rgba(184,137,58,.45)}
 .ticket{--tk-bg:rgba(10,9,24,.88);--tk-card:#FFF9EE;--tk-ink:#2A1A08;--tk-acc:#A77932;--tk-line:#D4AF6A;--tk-btn:#2A2440;--tk-btn-ink:#FFF8EA;--tk-muted:#7A6A55;position:fixed;inset:0;z-index:400;background:var(--tk-bg);display:flex;align-items:center;justify-content:center;padding:20px}
 .ticket[hidden]{display:none}
+.ticket-soon{margin:4px 0 0;font-size:14px;opacity:.75;text-align:center}
+.ticket-soon[hidden]{display:none}
 [data-theme="white"] .ticket{--tk-bg:rgba(28,35,51,.62);--tk-card:#FFFFFF;--tk-ink:#22304D;--tk-acc:#A88446;--tk-line:#C9A45C;--tk-btn:#22304D;--tk-btn-ink:#FFFFFF;--tk-muted:#5E6A80}
 [data-theme="rose"] .ticket{--tk-bg:rgba(58,22,32,.72);--tk-card:#FFF7F8;--tk-ink:#5A2A36;--tk-acc:#A3455E;--tk-line:#D98AA0;--tk-btn:#A3455E;--tk-btn-ink:#FFFFFF;--tk-muted:#8A5E68}
 [data-theme="emerald"] .ticket{--tk-bg:rgba(8,26,20,.9);--tk-card:#FFFCF2;--tk-ink:#153529;--tk-acc:#A9852F;--tk-line:#E9C46A;--tk-btn:#153529;--tk-btn-ink:#F7EBC9;--tk-muted:#5C6E63}
@@ -304,6 +306,7 @@ button.dinv:focus-visible{outline:2px solid var(--bubble-ink);outline-offset:3px
       <a id="wa" class="btn wa" target="_blank" rel="noopener" hidden>تواصل معنا عبر واتساب</a>
       <a id="map" class="btn soft" target="_blank" rel="noopener" hidden>📍 الموقع على الخريطة</a>
       <button type="button" id="ticketBtn" class="btn gold" hidden>🎟️ تذكرة الدخول</button>
+      <p class="ticket-soon" id="ticketSoon" hidden>🎟️ تذكرة دخولك تظهر هنا قبل الحفل بيوم</p>
 
       <div class="rsvp" id="rsvp" hidden>
         <div id="ask">
@@ -695,7 +698,13 @@ button.dinv:focus-visible{outline:2px solid var(--bubble-ink);outline-offset:3px
     },reduce||!wasVisible?0:810);
   }
   function setupTicket(ev,guest){
-    var b=$('ticketBtn');if(!b||!window.qrcodegen)return;b.hidden=false;
+    var b=$('ticketBtn');if(!b||!window.qrcodegen)return;
+    var day=ev.event_day||'';
+    if(/^\d{4}-\d{2}-\d{2}$/.test(day)){
+      var today=new Date(Date.now()+3*36e5).toISOString().slice(0,10),open=new Date(Date.parse(day+'T00:00:00Z')-864e5).toISOString().slice(0,10);
+      if(today<open){var n=$('ticketSoon');if(n)n.hidden=false;return;}
+    }
+    b.hidden=false;
     b.addEventListener('click',function(){
       var qr=qrcodegen.QrCode.encodeText('ZARF|'+E+'|'+guest.id,qrcodegen.QrCode.Ecc.MEDIUM),n=qr.size,border=3,s=n+border*2,p='';
       for(var y=0;y<n;y++)for(var x=0;x<n;x++)if(qr.getModule(x,y))p+='M'+(x+border)+','+(y+border)+'h1v1h-1z';
