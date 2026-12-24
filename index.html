@@ -36,6 +36,28 @@ body{margin:0;background:#11131B}
 a{color:#EBC06B}a:hover{color:#F5D58F}
 @keyframes rise{from{transform:translateY(16px);opacity:0}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important}}
+
+.prev-cta{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;width:100%;max-width:340px;min-height:52px;margin:12px auto 0;padding:12px 18px;border:1.5px solid #EBC06B;border-radius:999px;color:#EBC06B;font:700 17px 'Tajawal',sans-serif;text-align:center}
+.prev-cta:focus-visible{outline:2px solid #FFF0C9;outline-offset:4px}
+.pv-back{position:fixed;inset:0;z-index:300;background:rgba(5,6,12,.72);display:flex;align-items:flex-end;justify-content:center}
+.pv-back[hidden]{display:none}
+.pv{position:relative;width:100%;max-width:440px;background:linear-gradient(180deg,#221E3A,#171527);border:1px solid #3A3550;border-radius:24px 24px 0 0;padding:24px 20px calc(20px + env(safe-area-inset-bottom));box-sizing:border-box;font-family:'Tajawal',sans-serif;color:#F3F1EC;direction:rtl;text-align:right;display:flex;flex-direction:column;gap:14px}
+@media(min-width:600px){.pv-back{align-items:center;padding:20px}.pv{border-radius:24px}}
+.pv h3{margin:0;font-size:22px;font-weight:800}
+.pv p{margin:-6px 0 0;font-size:15px;color:#C9C5D6;line-height:1.7}
+.pv label{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:700}
+.pv input{all:unset;box-sizing:border-box;width:100%;background:#11131B;border:1px solid #33374A;border-radius:12px;padding:12px 14px;font-size:16px;color:#F3F1EC;font-family:inherit;min-height:48px}
+.pv input:focus{border-color:#EBC06B}
+.pv input[type=date]{color-scheme:dark;text-align:right}
+.pv .pv-go{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:15px 20px;border-radius:999px;background:#EBC06B;color:#11131B;font-size:17px;font-weight:800}
+.pv .pv-x{all:unset;cursor:pointer;position:absolute;left:16px;top:14px;color:#9E99B3;font-size:24px;line-height:1;padding:6px}
+.pv .pv-err{margin:0;font-size:14px;color:#FF9C8A}
+.pv :focus-visible{outline:2px solid #EBC06B;outline-offset:2px}
+
+.demo-alt{display:block;margin:14px auto 0;color:#C9C5D6;font:700 16px 'Tajawal',sans-serif;text-decoration:underline;text-underline-offset:5px;text-align:center}
+.demo-alt:focus-visible{outline:2px solid #FFF0C9;outline-offset:4px}
+button.demo-full-cta{border:0;cursor:pointer;font-family:'Tajawal',sans-serif}
+.pv .pv-row{display:flex;gap:10px}.pv .pv-row label{flex:1;min-width:0}
 </style>
 <!-- Zarf tracking: Google Analytics, Meta Pixel, TikTok Pixel -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-E3THXGSPKY"></script>
@@ -64,7 +86,7 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
   window.addEventListener('zarf:lead',function(e){zarfTrack('lead',e.detail);});
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(a)zarfTrack('contact');},true);
   window.zarfEvent=function(n,p){p=p||{};safe(function(){gtag('event',n,p);});safe(function(){fbq('trackCustom',n,p);});safe(function(){ttq.track(n,p);});};
-  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="demo.html"]');if(a)zarfEvent('demo_cta_click');},true);
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.demo-alt');if(a)zarfEvent('demo_cta_click');},true);
 })();
 </script>
 </head>
@@ -133,7 +155,8 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
 <span style="background: var(--tChip); color: var(--tText); padding: 10px 16px; border-radius: 999px; font-size: 15px; font-weight: 700">📍 الموقع على الخريطة</span></div>
 </div>
 </div>
-<a href="demo.html" class="demo-full-cta"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>اضغط هنا لتجربة كاملة</span><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7-7-7 7 7 7"/></svg></a>
+<button type="button" class="demo-full-cta" id="prevOpen">شوف ظرفك بأسمائكم، مجاناً</button>
+<a href="demo.html" class="demo-alt">أو جرّب دعوة جاهزة</a>
 </div>
 </div>
 </section>
@@ -511,7 +534,7 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
   var biz=/business/.test(location.pathname),pkg='',lastFocus=null,WA='https://wa.me/12167701496?text=';
   var PRICES=biz?{'الأساسية':79,'المميزة':139,'الفاخرة':329}:{'الأساسية':45,'المميزة':99,'الفاخرة':349};
   if(biz){$('zmOccWrap').hidden=true;$('zmShopWrap').hidden=false;$('zmSub').textContent='نعدك بعرض أنيق ومنظّم يصل إلى زبائنك';}
-  function btnLabel(){var pr=PRICES[pkg];return '🔒 ادفع الآن'+(pr?' '+pr+' ريال':'')+' بأمان';}
+  function btnLabel(){var pr=PRICES[pkg],zp=null;try{zp=JSON.parse(sessionStorage.getItem('zprev')||'null');}catch(e){}if(zp&&zp.n&&!biz)return '🔒 فعّل ظرف '+zp.n+(pr?' · '+pr+' ريال':'');return '🔒 ادفع الآن'+(pr?' '+pr+' ريال':'')+' بأمان';}
   var carted=false;
   function cart(){if(carted)return;carted=true;try{window.dispatchEvent(new CustomEvent('zarf:add_to_cart',{detail:{pkg:pkg,value:PRICES[pkg]}}));}catch(e){}}
   function open(p,btn){pkg=p;carted=false;lastFocus=btn;$('zmPkg').textContent='الباقة '+p+(biz?' · للأعمال':'');
@@ -536,6 +559,7 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
     if(biz&&!occ){$('zmErr').textContent='اكتب اسم المحل أو النشاط.';$('zmErr').hidden=false;$('zmShop').focus();return;}
     $('zmErr').hidden=true;$('zmSend').disabled=true;$('zmSend').textContent='لحظة…';
     var body={a:'lead',page:biz?'business':'occasions',pkg:pkg,phone:phone,occasion:occ};
+    try{var zp=JSON.parse(sessionStorage.getItem('zprev')||'null');if(zp&&!biz){body.name=zp.n||'';body.event_date=zp.d||'';body.page='preview';}}catch(e){}
     var api=window.ZARF_API;
     (api&&api.indexOf('http')===0?fetch(api,{method:'POST',body:JSON.stringify(body)}).then(function(r){return r.json();}):Promise.reject())
       .then(function(d){if(!d||!d.ok)throw 0;
@@ -550,5 +574,35 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
 })();
 </script>
 
+<div class="pv-back" id="pvBack" hidden role="dialog" aria-modal="true" aria-labelledby="pvTitle">
+  <form class="pv" id="pvForm" novalidate>
+    <button type="button" class="pv-x" id="pvX" aria-label="إغلاق">×</button>
+    <h3 id="pvTitle">شوف ظرفك بأسمائكم</h3>
+    <p>خلال ثوانٍ، بدون دفع وبدون رقم جوال.</p>
+    <div class="pv-row"><label>اسم العريس<input id="pvG" maxlength="20" placeholder="مثال: فيصل" autocomplete="off" required></label><label>اسم العروس<input id="pvB" maxlength="20" placeholder="مثال: نوف" autocomplete="off" required></label></div>
+    <label><span>تاريخ الحفل <span style="font-weight:400;color:#9E99B3">(اختياري)</span></span><input id="pvDate" type="date"></label>
+    <p class="pv-err" id="pvErr" hidden></p>
+    <button type="submit" class="pv-go">شوف ظرفي</button>
+  </form>
+</div>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);},last=null;
+  function open(){last=document.activeElement;$('pvBack').hidden=false;setTimeout(function(){$('pvG').focus();},30);if(window.zarfEvent)zarfEvent('preview_open',{});}
+  function close(){$('pvBack').hidden=true;if(last&&last.focus)last.focus();}
+  $('prevOpen').addEventListener('click',open);$('pvX').onclick=close;
+  $('pvBack').addEventListener('click',function(e){if(e.target===$('pvBack'))close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('pvBack').hidden)close();});
+  $('pvForm').addEventListener('submit',function(e){
+    e.preventDefault();var g=$('pvG').value.replace(/[<>]/g,'').trim(),br=$('pvB').value.replace(/[<>]/g,'').trim(),d=$('pvDate').value;
+    if(!g){$('pvErr').textContent='اكتب اسم العريس.';$('pvErr').hidden=false;$('pvG').focus();return;}
+    if(!br){$('pvErr').textContent='اكتب اسم العروس.';$('pvErr').hidden=false;$('pvB').focus();return;}
+    var n=g+' و'+br;
+    var u='demo.html?n='+encodeURIComponent(n)+(d?'&d='+d:'');
+    if(window.zarfEvent)zarfEvent('preview_create',{});
+    setTimeout(function(){location.href=u;},300);
+  });
+})();
+</script>
 </body>
 </html>

@@ -216,6 +216,16 @@ a.demo-order.demo-order-top:focus-visible{outline:2px solid #FFF8EA;outline-offs
 .pk .pk-c:not(.hl) .pk-go{background:transparent;color:#EBC06B;border:1.5px solid #EBC06B}
 .pk .pk-site{display:block;text-align:center;color:#C9C5D6;font-size:15px;padding:8px;text-decoration:underline;text-underline-offset:4px}
 .pk :focus-visible{outline:2px solid #EBC06B;outline-offset:2px}
+
+.pv-ribbon{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:120;pointer-events:none;background:rgba(17,19,27,.82);color:#EBC06B;border:1px solid rgba(235,192,107,.6);border-radius:999px;padding:6px 14px;font:700 13px 'Tajawal',sans-serif;white-space:nowrap}
+.pv-ribbon[hidden]{display:none}
+
+.pv-bar{position:fixed;left:0;right:0;bottom:0;z-index:110;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(17,19,27,.94);border-top:1px solid rgba(235,192,107,.45);font-family:'Tajawal',sans-serif;direction:rtl}
+.pv-bar[hidden]{display:none}
+.pv-bar span{color:#F3F1EC;font-size:16px;font-weight:700}
+.pv-bar .pv-bar-go{all:unset;box-sizing:border-box;cursor:pointer;flex:none;padding:12px 22px;border-radius:999px;background:#EBC06B;color:#11131B;font-size:16px;font-weight:800;text-align:center}
+.pv-bar .pv-bar-go:focus-visible{outline:2px solid #FFF8EA;outline-offset:3px}
+body.pv-on{padding-bottom:76px}
 </style>
 <link rel="stylesheet" href="themes.css">
 <style>
@@ -443,6 +453,17 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
     venue:'قاعة الياسمين · الرياض (مثال تجريبي)',map_url:'https://www.google.com/maps/search/?api=1&query=Riyadh%2C%20Saudi%20Arabia',
     audio_url:'intro-demo.mp3',audio_label:'ترحيب صوتي',hall_audio_url:'Qaa-dikr.mp3',message:'',
     _wishes:[{name:'نورة',text:'ألف مبروك، بارك الله لكما وجمع بينكما في خير 🤍'},{name:'محمد',text:'أجمل الأمنيات بحياة مليئة بالمودة والرحمة.'}]};
+  var PREVIEW=null;
+  (function(){try{
+    var q=new URLSearchParams(location.search),n=(q.get('n')||'').replace(/[<>]/g,'').trim().slice(0,40),d=(q.get('d')||'').trim();
+    if(n.length<2)return;
+    PREVIEW={n:n};demoEvent.names=n;demoEvent.title='معاينة ظرف '+n;demoEvent.audio_url='zaffa.mp3';demoEvent.audio_label='زفّة العرسان';
+    demoEvent.venue='قاعتكم · تُضاف عند التفعيل';
+    if(/^\d{4}-\d{2}-\d{2}$/.test(d)){var dt=new Date(d+'T12:00:00');if(!isNaN(dt)){
+      var D=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],M=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+      demoEvent.date_text=D[dt.getDay()]+' '+dt.getDate()+' '+M[dt.getMonth()]+' '+dt.getFullYear()+' · الساعة 8 مساءً';
+      demoEvent.event_day=d;var ex=new Date(dt.getTime()+2*864e5);demoEvent.expires_at=ex.toISOString().slice(0,10)+'T23:59:00+03:00';PREVIEW.d=d;}}
+  }catch(e){PREVIEW=null;}})();
   function finishLoading(useScenery){
     document.body.classList.remove('scene-loading');
     document.body.classList.toggle('invite-scene',useScenery);
@@ -879,6 +900,24 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
     if(!window.zarfEvent)return;e.preventDefault();
     zarfEvent(a.classList.contains('pk-go')?'demo_pkg_click':'demo_site_click',{pkg:a.getAttribute('data-pkg')||''});
     var h=a.href;setTimeout(function(){location.href=h;},300);});});
+})();
+</script>
+<div class="pv-bar" id="pvBar" hidden><span>عجبك ظرفك؟</span><button type="button" class="demo-order pv-bar-go" data-pos="bar">فعّله الآن</button></div>
+<div class="pv-ribbon" id="pvRibbon" hidden>معاينة ظرفكم</div>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search),n=(q.get('n')||'').replace(/[<>]/g,'').trim().slice(0,40);
+  if(n.length<2)return;
+  document.getElementById('pvRibbon').hidden=false;
+  document.getElementById('pvBar').hidden=false;document.body.classList.add('pv-on');
+  var bg=document.querySelector('.pv-bar-go');bg.addEventListener('click',function(){if(window.zarfEvent)zarfEvent('demo_order_click',{position:'bar'});if(window.pkOpen)pkOpen(bg);});
+  document.querySelectorAll('.demo-disclaimer').forEach(function(p){p.textContent='معاينة ظرفكم · تُفعَّل وتُرسَل لضيوفكم بعد اختيار الباقة';});
+  var tb=document.querySelector('.demo-order-top');if(tb)tb.textContent='فعّل ظرفك';
+  document.querySelectorAll('.demo-order:not(.demo-order-top):not(.pv-bar-go)').forEach(function(a){a.textContent='فعّل ظرفك وأرسله لضيوفك';});
+  var pt=document.getElementById('pkTitle');if(pt)pt.textContent='فعّل ظرف '+n;
+  var ps=document.querySelector('.pk-sub');if(ps)ps.textContent='اختر باقتك، وأرسل دعوتك لضيوفك في نفس اليوم.';
+  try{sessionStorage.setItem('zprev',JSON.stringify({n:n,d:q.get('d')||''}));}catch(e){}
+  if(window.zarfEvent)zarfEvent('preview_view',{});
 })();
 </script>
 </body>
