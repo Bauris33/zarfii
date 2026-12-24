@@ -186,19 +186,23 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
 @media (prefers-reduced-motion: reduce){.hpill{animation:none}}
 .hvenue{margin:-4px 0 0;font-size:16px;font-weight:700;line-height:1.7;color:#8A6320}
 .hvenue::before{content:"";display:block;width:36px;height:1px;margin:0 auto 10px;background:rgba(184,137,58,.45)}
-.ticket{position:fixed;inset:0;z-index:400;background:rgba(5,6,12,.85);display:flex;align-items:center;justify-content:center;padding:20px}
+.ticket{--tk-bg:rgba(10,9,24,.88);--tk-card:#FFF9EE;--tk-ink:#2A1A08;--tk-acc:#A77932;--tk-line:#D4AF6A;--tk-btn:#2A2440;--tk-btn-ink:#FFF8EA;--tk-muted:#7A6A55;position:fixed;inset:0;z-index:400;background:var(--tk-bg);display:flex;align-items:center;justify-content:center;padding:20px}
 .ticket[hidden]{display:none}
-.tk{width:100%;max-width:360px;background:#FFFDF8;color:#2A1A08;border-radius:22px;padding:22px 20px;text-align:center;font-family:'Tajawal',sans-serif;direction:rtl;display:flex;flex-direction:column;gap:8px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+[data-theme="white"] .ticket{--tk-bg:rgba(28,35,51,.62);--tk-card:#FFFFFF;--tk-ink:#22304D;--tk-acc:#A88446;--tk-line:#C9A45C;--tk-btn:#22304D;--tk-btn-ink:#FFFFFF;--tk-muted:#5E6A80}
+[data-theme="rose"] .ticket{--tk-bg:rgba(58,22,32,.72);--tk-card:#FFF7F8;--tk-ink:#5A2A36;--tk-acc:#A3455E;--tk-line:#D98AA0;--tk-btn:#A3455E;--tk-btn-ink:#FFFFFF;--tk-muted:#8A5E68}
+[data-theme="emerald"] .ticket{--tk-bg:rgba(8,26,20,.9);--tk-card:#FFFCF2;--tk-ink:#153529;--tk-acc:#A9852F;--tk-line:#E9C46A;--tk-btn:#153529;--tk-btn-ink:#F7EBC9;--tk-muted:#5C6E63}
+.tk{width:100%;max-width:360px;background:var(--tk-card);color:var(--tk-ink);border:1px solid var(--tk-line);outline:1px solid var(--tk-line);outline-offset:-8px;border-radius:22px;padding:24px 22px 22px;text-align:center;font-family:'Tajawal',sans-serif;direction:rtl;display:flex;flex-direction:column;gap:8px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
 .tk p{margin:0}
-.tk-k{font-size:14px;font-weight:700;color:#A77932;letter-spacing:.5px}
-.tk-names{font-family:'Aref Ruqaa','Amiri',serif;font-size:26px;line-height:1.4;color:#2A1A08}
-.tk-qr{background:#fff;border-radius:12px;padding:6px;margin:6px auto;width:100%;max-width:260px}
+.tk-dove{display:block;width:56px;height:auto;margin:-4px auto -2px}
+.tk-k{font-size:14px;font-weight:700;color:var(--tk-acc);letter-spacing:.5px}
+.tk-names{font-family:'Aref Ruqaa','Amiri',serif;font-size:26px;line-height:1.4;color:var(--tk-ink)}
+.tk-qr{background:#FFFFFF;border:1px solid rgba(0,0,0,.08);border-radius:12px;padding:12px;margin:6px auto;width:100%;max-width:260px}
 .tk-qr svg{display:block;width:100%;height:auto}
 .tk-name{font-size:20px;font-weight:800}
-.tk-count{font-size:16px;font-weight:700;color:#8A6320}
-.tk-hint{font-size:13px;color:#7A6A55;line-height:1.7}
-.tk-x{all:unset;cursor:pointer;margin-top:6px;padding:12px;border-radius:999px;background:#2A1A08;color:#FFF8EA;font-size:16px;font-weight:700}
-.tk-x:focus-visible{outline:2px solid #A77932;outline-offset:3px}
+.tk-count{font-size:16px;font-weight:700;color:var(--tk-acc)}
+.tk-hint{font-size:13px;color:var(--tk-muted);line-height:1.7}
+.tk-x{all:unset;cursor:pointer;margin-top:6px;padding:12px;border-radius:999px;background:var(--tk-btn);color:var(--tk-btn-ink);font-size:16px;font-weight:700}
+.tk-x:focus-visible{outline:2px solid var(--tk-acc);outline-offset:3px}
 </style>
 <link rel="stylesheet" href="themes.css">
 <style>
@@ -813,6 +817,7 @@ button.dinv:focus-visible{outline:2px solid var(--bubble-ink);outline-offset:3px
 </script>
 <div class="ticket" id="ticket" hidden role="dialog" aria-modal="true" aria-labelledby="tkTitle">
   <div class="tk">
+    <img class="tk-dove" src="dove-idle.webp" alt="" width="56" height="40">
     <p class="tk-k" id="tkTitle">تذكرة دخول</p>
     <p class="tk-names" id="tkNames"></p>
     <div class="tk-qr" id="tkQr"></div>
