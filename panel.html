@@ -84,6 +84,37 @@ textarea:focus,input:focus{outline:2px solid #EBC06B;outline-offset:1px;border-c
 .install p{margin:0;font-size:14px;line-height:1.7;color:#C9C5D6}
 .install .x{all:unset;cursor:pointer;color:#9E99B3;font-size:20px;line-height:1;padding:2px 6px}
 body{padding-top:env(safe-area-inset-top)}
+
+/* ---- تطبيق: الواجهة الجديدة ---- */
+.tab-off{display:none!important}
+.hero{position:relative;padding-top:46px;margin-bottom:-4px}
+.hero-dove{position:absolute;top:0;left:50%;transform:translateX(-50%);width:84px;height:auto;z-index:2;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.hero-env{position:relative;background:linear-gradient(180deg,#5B4396,#3F2C72);border:1px solid #6E58AE;border-radius:22px;padding:30px 18px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:0 18px 40px rgba(0,0,0,.35);overflow:hidden}
+.hero-env::before{content:"";position:absolute;inset:0 0 auto 0;height:60%;background:linear-gradient(160deg,transparent 49.5%,rgba(255,255,255,.07) 50%) left/50% 100% no-repeat,linear-gradient(200deg,transparent 49.5%,rgba(255,255,255,.07) 50%) right/50% 100% no-repeat;pointer-events:none}
+.hero-seal{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F6D88E,#D9A846);display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.3);margin-bottom:6px;position:relative}
+.hero-env small{font-size:14px;color:#D9D2F0;position:relative}
+.hero-env b{font-size:28px;font-weight:800;line-height:1.35;position:relative}
+.hero-line{display:flex;align-items:center;gap:8px;color:#EBC06B;font-size:13px;position:relative}
+.hero-line i{display:block;width:28px;height:1px;background:#EBC06B}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kpi{background:#1A1D2E;border:1px solid #2E3247;border-radius:18px;padding:16px 10px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;color:#D9D2F0}
+.kpi b{font-size:34px;font-weight:800;color:#F3F1EC;font-variant-numeric:tabular-nums;line-height:1.2}
+.kpi span{font-size:14px;color:#B4B0C2}
+.kpi.gold{border-color:#EBC06B;color:#EBC06B;box-shadow:0 0 0 1px rgba(235,192,107,.15),0 10px 30px rgba(235,192,107,.08)}
+.kpi.gold b{color:#EBC06B}
+.linkbtn{all:unset;cursor:pointer;color:#C9C5D6;font-size:14px;padding:4px 2px}
+.linkbtn:focus-visible{outline:2px solid #EBC06B;border-radius:6px}
+.recent{display:flex;flex-direction:column;gap:8px}
+.rc{display:flex;align-items:center;gap:10px;background:#11131B;border:1px solid #262A3A;border-radius:14px;padding:12px 14px}
+.rc .ck{flex:none;width:26px;height:26px;border-radius:50%;background:#7FD99A;color:#11131B;display:grid;place-items:center;font-size:15px;font-weight:800}
+.rc b{flex:1;min-width:0;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rc small{flex:none;font-size:13px;color:#9E99B3}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;justify-content:space-around;gap:4px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:rgba(17,19,27,.96);border-top:1px solid #262A3A;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.tabbar button{all:unset;cursor:pointer;flex:1;max-width:96px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 4px;border-radius:14px;color:#9E99B3;font-size:12px;font-weight:700}
+.tabbar button[aria-current="page"]{background:rgba(235,192,107,.16);color:#EBC06B}
+.tabbar button:focus-visible{outline:2px solid #EBC06B}
+body.has-tabs .wrap{padding-bottom:110px}
+body.has-tabs .toast{bottom:90px}
 </style>
 </head>
 <body>
@@ -102,12 +133,34 @@ body{padding-top:env(safe-area-inset-top)}
   </div>
 
   <div id="app" hidden style="display:flex;flex-direction:column;gap:20px">
-    <div>
+    <div id="headTxt">
       <h1 id="title"></h1>
       <p class="sub" id="sub"></p>
     </div>
 
-    <div class="install" id="install" hidden>
+    <div class="hero" id="hero" hidden data-tab="home">
+      <img class="hero-dove" src="dove-idle.webp" alt="" width="84" height="60">
+      <div class="hero-env">
+        <span class="hero-seal" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><g fill="#2A1A08"><rect x="3" y="9" width="2.2" height="6" rx="1.1"/><rect x="7.2" y="6" width="2.2" height="12" rx="1.1"/><rect x="11.4" y="3.5" width="2.2" height="17" rx="1.1"/><rect x="15.6" y="6" width="2.2" height="12" rx="1.1"/><rect x="19.8" y="9" width="2.2" height="6" rx="1.1"/></g></svg></span>
+        <small id="hKind">دعوة</small>
+        <b id="hNames"></b>
+        <span class="hero-line" aria-hidden="true"><i></i>♥<i></i></span>
+        <small id="hDate"></small>
+      </div>
+    </div>
+    <div class="kpis" id="kpis" hidden data-tab="home">
+      <div class="kpi"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm7 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM2 20c0-3.3 3.1-6 7-6s7 2.7 7 6v1H2v-1Zm15.5 1v-1c0-1.8-.7-3.4-1.9-4.6.5-.1 1-.2 1.4-.2 3 0 5 2 5 4.8v1h-4.5Z"/></svg><b id="kA">0</b><span id="kAl">إجمالي المدعوين</span></div>
+      <div class="kpi gold"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm-4-9 3 3 5-6"/></svg><b id="kB">0</b><span id="kBl">أكدوا الحضور</span></div>
+    </div>
+    <div class="box" id="recentBox" hidden data-tab="home">
+      <div class="row" style="justify-content:space-between">
+        <h2>آخر التأكيدات</h2>
+        <button class="linkbtn" type="button" id="recentAll">عرض الكل ‹</button>
+      </div>
+      <div id="recent" class="recent"></div>
+    </div>
+
+    <div class="install" id="install" hidden data-tab="home">
       <img src="apple-touch-icon.png" alt="">
       <div style="flex:1;min-width:0">
         <b>ثبّت لوحتك على هاتفك</b>
@@ -137,13 +190,13 @@ body{padding-top:env(safe-area-inset-top)}
     </div>
 
     <div id="repView" hidden style="display:flex;flex-direction:column;gap:20px">
-      <div class="stats">
+      <div class="stats" data-tab="home">
         <div class="stat"><b id="rOpens">0</b><span>فتحوا الدعوة</span></div>
         <div class="stat yes" data-rsvp><b id="rPeople">0</b><span>شخصاً سيحضرون</span></div>
         <div class="stat no" data-rsvp><b id="rNo">0</b><span>اعتذروا</span></div>
         <div class="stat wait" data-rsvp><b id="rCount">0</b><span>ردود</span></div>
       </div>
-      <div class="box">
+      <div class="box" data-tab="invite">
         <h2>رابط دعوتك</h2>
         <p class="note" id="rNote">أرسل هذا الرابط لكل ضيوفك. من يفتحه يكتب اسمه ويؤكد حضوره، فيظهر هنا.</p>
         <code id="rLink" style="direction:ltr;text-align:left;display:block;background:#11131B;border-radius:10px;padding:10px;font-size:14px;overflow-wrap:anywhere;color:#C9C5D6"></code>
@@ -153,7 +206,7 @@ body{padding-top:env(safe-area-inset-top)}
           <a class="btn ghost small" id="rOpen" target="_blank" rel="noopener">معاينة الدعوة</a>
         </div>
       </div>
-      <div class="box" data-rsvp>
+      <div class="box" data-rsvp data-tab="guests">
         <div class="row" style="justify-content:space-between">
           <h2>الردود</h2>
           <div class="row">
@@ -171,11 +224,11 @@ body{padding-top:env(safe-area-inset-top)}
     </div>
 
     <div id="occView" style="display:flex;flex-direction:column;gap:20px">
-    <div class="stats two-up">
+    <div class="stats two-up" data-tab="home" id="occStats">
       <div class="stat"><b id="sInvited">0</b><span>دعوة</span></div>
       <div class="stat"><b id="sOpened">0</b><span>فتحوا الدعوة</span></div>
     </div>
-    <details class="more">
+    <details class="more" data-tab="home">
       <summary id="moreLbl">عرض تفاصيل الحضور</summary>
       <div class="stats" style="margin-top:10px;grid-template-columns:repeat(3,1fr)">
         <div class="stat yes"><b id="sPeople">0</b><span>شخصاً سيحضرون</span></div>
@@ -184,21 +237,21 @@ body{padding-top:env(safe-area-inset-top)}
       </div>
     </details>
 
-    <div class="box" id="gateBox" hidden>
+    <div class="box" id="gateBox" hidden data-tab="gate">
       <h2>بوابة الدخول</h2>
       <div class="stats two-up" style="margin:4px 0 2px">
         <div class="stat yes"><b id="gIn">0</b><span>دعوات دخلت</span></div>
         <div class="stat"><b id="gPeople">0</b><span>أشخاص دخلوا</span></div>
       </div>
-      <p class="note">أرسل هذا الرابط للمشرفة على باب القاعة. تفتحه من جوالها، وتمسح باركود كل ضيف، أو تبحث باسمه. الرابط لا يفتح لوحتك.</p>
-      <code id="gLink" style="direction:ltr;text-align:left;display:block;background:#11131B;border-radius:10px;padding:10px;font-size:14px;overflow-wrap:anywhere;color:#C9C5D6"></code>
+      <p class="note">انسخ رابط المشرفة وأرسله لها. تفتحه من جوالها، وتمسح باركود كل ضيف، أو تبحث باسمه. الرابط لا يفتح لوحتك.</p>
+      <code id="gLink" hidden style="direction:ltr;text-align:left;display:block;background:#11131B;border-radius:10px;padding:10px;font-size:14px;overflow-wrap:anywhere;color:#C9C5D6"></code>
       <div class="row">
         <button class="btn gold small" id="gCopy" type="button">نسخ رابط المشرفة</button>
         <a class="btn wa small" id="gShare" target="_blank" rel="noopener">إرسال للمشرفة عبر واتساب</a>
       </div>
     </div>
 
-    <div class="box">
+    <div class="box" data-tab="guests">
       <div class="row" style="justify-content:space-between">
         <h2>المدعوون</h2>
         <div class="row">
@@ -223,7 +276,7 @@ body{padding-top:env(safe-area-inset-top)}
       <div class="list" id="list"></div>
     </div>
 
-    <details class="box">
+    <details class="box" data-tab="guests">
       <summary>نص رسالة الواتساب</summary>
       <p class="note">يُستبدل {الاسم} باسم المدعو، و{الرابط} برابط دعوته الخاصة.</p>
       <textarea id="tpl" rows="4"></textarea>
@@ -231,7 +284,7 @@ body{padding-top:env(safe-area-inset-top)}
     </details>
     </div>
 
-    <div class="box" id="wishBox" hidden>
+    <div class="box" id="wishBox" hidden data-tab="wishes">
       <div class="row" style="justify-content:space-between">
         <h2>تهاني الضيوف 💌</h2>
         <span class="muted" id="wCount" style="font-size:14px"></span>
@@ -246,6 +299,8 @@ body{padding-top:env(safe-area-inset-top)}
     </div>
   </div>
 </div>
+
+<nav class="tabbar" id="tabbar" hidden aria-label="أقسام اللوحة"><button type="button" data-go="home" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg><span>الرئيسية</span></button><button type="button" data-go="guests" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm-6 9c0-3 2.7-5 6-5s6 2 6 5M16 11a3 3 0 1 0 0-6M18 15c2 .5 3.5 2.2 3.5 5"/></svg><span>المدعوون</span></button><button type="button" data-go="wishes" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 5h16v11H9l-5 4z"/></svg><span>التهاني</span></button><button type="button" data-go="gate" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/></svg><span>البوابة</span></button><button type="button" data-go="invite" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>رابط الدعوة</span></button></nav>
 <div class="toast" id="toast" hidden role="status"></div>
 <script src="zarf-config.js"></script>
 <script>
@@ -271,6 +326,45 @@ body{padding-top:env(safe-area-inset-top)}
   }
   function people(n){return n===1?'شخص':n===2?'شخصان':n<=10?n+' أشخاص':n+' شخصاً';}
 
+  var curTab=null;
+  function appShell(d){
+    var ev=d.event,plan=ev.plan||'vip',gs=d.guests||[];
+    var tabs=plan==='basic'?['home','invite']:plan==='featured'?['home','guests','wishes','invite']:['home','guests','wishes'].concat(d.gate?['gate']:[]);
+    $('headTxt').hidden=true;$('hero').hidden=false;$('kpis').hidden=false;
+    $('hNames').textContent=ev.names||ev.title||'مناسبتك';
+    $('hKind').textContent=ev.title&&ev.names?ev.title:'دعوة';
+    $('hDate').textContent=[ev.date_text,ev.venue].filter(Boolean).join(' · ');
+    var yes=gs.filter(function(g){return g.status==='yes';}),ppl=yes.reduce(function(s,g){return s+(g.attending||0);},0);
+    if(plan==='vip'){
+      $('kA').textContent=gs.reduce(function(s,g){return s+(g.allowed||1);},0);$('kAl').textContent='إجمالي المدعوين';
+      $('kB').textContent=ppl;$('kBl').textContent='أكدوا الحضور';$('occStats').hidden=true;
+      var more=document.querySelector('#occView .more');if(more)more.open=true;
+    }else if(plan==='featured'){
+      $('kA').textContent=(d.stats&&d.stats.opens)||0;$('kAl').textContent='فتحوا الدعوة';
+      $('kB').textContent=ppl;$('kBl').textContent='أكدوا الحضور';
+    }else{
+      $('kA').textContent=(d.stats&&d.stats.opens)||0;$('kAl').textContent='فتحوا الدعوة';
+      $('kB').textContent=(d.stats&&d.stats.map_clicks)||0;$('kBl').textContent='فتحوا الخريطة';
+    }
+    var rc=$('recent');rc.innerHTML='';
+    var last=yes.slice().sort(function(a,b){return (b.responded_at||'').localeCompare(a.responded_at||'');}).slice(0,5);
+    $('recentBox').hidden=plan==='basic';
+    if(!last.length){var e=document.createElement('p');e.className='muted';e.style.margin='4px 0';e.textContent='لا توجد تأكيدات بعد. ستظهر هنا أول ما يؤكد ضيوفك حضورهم.';rc.appendChild(e);}
+    last.forEach(function(g){var r=document.createElement('div');r.className='rc';var c=document.createElement('span');c.className='ck';c.textContent='✓';c.setAttribute('aria-hidden','true');var b=document.createElement('b');b.textContent=g.name;var s=document.createElement('small');s.textContent=people(g.attending||1);r.appendChild(c);r.appendChild(b);r.appendChild(s);rc.appendChild(r);});
+    $('recentAll').onclick=function(){showTab('guests');};
+    document.querySelectorAll('#tabbar [data-go]').forEach(function(b){b.hidden=tabs.indexOf(b.dataset.go)<0;b.onclick=function(){showTab(b.dataset.go);};});
+    $('tabbar').hidden=false;document.body.classList.add('has-tabs');
+    var want=curTab||(location.hash||'').slice(1);if(tabs.indexOf(want)<0)want='home';
+    showTab(want,true);
+  }
+  function showTab(name,quiet){
+    curTab=name;
+    document.querySelectorAll('#app [data-tab]').forEach(function(el){el.classList.toggle('tab-off',el.dataset.tab!==name);});
+    document.querySelectorAll('#tabbar [data-go]').forEach(function(b){if(b.dataset.go===name)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
+    try{history.replaceState(null,'',location.pathname+location.search+'#'+name);}catch(e){}
+    if(!quiet)window.scrollTo(0,0);
+  }
+
   function load(){
     return get({a:'panel',e:E,k:K}).then(function(d){
       if(d&&d.error==='expired'){showExpired(d.event||{});return;}
@@ -282,8 +376,9 @@ body{padding-top:env(safe-area-inset-top)}
       setupInstall();
       if(d.event.type!=='business')drawWishes(d);
       if(d.event.type==='business'){drawBiz(d);return;}
-      if(d.event.plan==='featured'||d.event.plan==='basic'){drawReport(d);return;}
+      if(d.event.plan==='featured'||d.event.plan==='basic'){drawReport(d);appShell(d);return;}
       draw();drawGate(d);
+      appShell(d);
     }).catch(fail);
   }
 
