@@ -526,7 +526,9 @@ button.dinv:focus-visible{outline:2px solid var(--bubble-ink);outline-offset:3px
     var c=document.createElement('div'),b=document.createElement('b'),p=document.createElement('p');
     b.textContent=w.name+(mine?' · بانتظار الموافقة':'');p.textContent=w.text;c.appendChild(b);c.appendChild(p);d.appendChild(i);d.appendChild(c);return d;}
   function drawWishes(list){var box=$('wList');box.innerHTML='';var my=ls.get('zarf_w_'+E);
-    if(my&&!(list||[]).some(function(w){return w.mine;}))box.appendChild(wishItem(my,true));
+    var nz=function(s){return String(s||'').replace(/\s+/g,' ').trim();};
+    if(my&&(list||[]).some(function(w){return w.mine||(nz(w.name)===nz(my.name)&&nz(w.text)===nz(my.text));})){ls.set('zarf_w_'+E,null);my=null;}
+    if(my)box.appendChild(wishItem(my,true));
     (list||[]).forEach(function(w){box.appendChild(wishItem(w,false));});}
   // مسار صوتي مستقل عن صوت الظرف. التشغيل استجابة للمس المستخدم.
   function hallAudioSource(value){
