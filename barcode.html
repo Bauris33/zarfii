@@ -384,6 +384,7 @@ html[data-mode="light"] .msw-k{background:#16171C;color:#FFFFFF}
 html[data-mode="light"] .msw-moon{display:none}html[data-mode="light"] .msw-sun{display:block}
 html[data-mode="light"] .msw-t::after{content:"فاتح"}
 .msw:focus-visible{outline:2px solid #EBC06B;outline-offset:3px}
+.top nav .msw{margin:0;align-self:center}
 .mrow{display:flex;justify-content:flex-end;margin:4px 0 2px}
 </style>
 </head>
@@ -699,5 +700,6 @@ if(en)new IntersectionObserver(function(e){ev=e[0].isIntersecting;up();}).observ
 document.getElementById('sbarGo').addEventListener('click',function(){if(window.zarfEvent)zarfEvent('tickets_tool_click',{from:'sticky'});});})();
 </script>
 <script>(function(){var b=document.getElementById('mtog');if(!b)return;var h=document.documentElement;function sync(){var l=h.getAttribute('data-mode')==='light';b.setAttribute('aria-checked',l?'true':'false');b.setAttribute('aria-label',l?'لون الصفحة داكن':'لون الصفحة فاتح');}sync();b.addEventListener('click',function(){var l=h.getAttribute('data-mode')==='light';if(l)h.removeAttribute('data-mode');else h.setAttribute('data-mode','light');try{localStorage.setItem('zarf_mode',l?'dark':'light')}catch(e){}sync();if(window.zarfEvent)try{zarfEvent('mode_toggle',{mode:l?'dark':'light'})}catch(e){}});})();</script>
+<script>(function(){var b=document.getElementById('mtog'),nav=document.querySelector('.top nav');if(!b||!nav||!window.matchMedia)return;var home=b.parentNode,next=b.nextSibling,mq=matchMedia('(min-width:900px)');function place(){if(mq.matches){if(b.parentNode!==nav)nav.appendChild(b)}else if(b.parentNode!==home)home.insertBefore(b,next)}place();mq.addEventListener?mq.addEventListener('change',place):mq.addListener(place)})();</script>
 </body>
 </html>
