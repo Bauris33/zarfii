@@ -96,6 +96,14 @@ main>section+section{margin-top:14px}
 .band{background:linear-gradient(135deg,#231E40,#171A25);border:1px solid rgba(235,192,107,.35);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:6px;text-align:center}
 .band b{font-size:18px}.band span{color:#B4B0C2;font-size:15px}
 .band a{align-self:center;margin-top:6px;border:1px solid #EBC06B;color:#EBC06B;border-radius:999px;padding:10px 20px;text-decoration:none;font-weight:700}
+.plans{display:grid;gap:10px;margin-bottom:14px}
+.plan{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid #2E3245;background:#11131B;border-radius:16px;padding:14px;display:grid;grid-template-columns:1fr auto;gap:4px 10px;text-align:right}
+.plan .pt{display:flex;align-items:center;gap:8px}.plan .pt b{font-size:17px}
+.plan .pt em{font-style:normal;font-size:12px;font-weight:800;background:#EBC06B;color:#16112A;border-radius:999px;padding:2px 10px}
+.plan .pd{grid-column:1;font-size:13px;color:#9E99B3;line-height:1.6}
+.plan .pp{grid-column:2;grid-row:1/3;align-self:center;font-weight:800;font-size:17px;color:#EBC06B;white-space:nowrap}
+.plan[aria-checked="true"]{border-color:#EBC06B;background:rgba(235,192,107,.08)}
+.plan:focus-visible{outline:2px solid #FFF0C9;outline-offset:3px}
 .wa{display:block;text-align:center;margin-top:14px;font-size:14px;color:#C9C5D6}
 </style>
 <!-- Zarf tracking: Google Analytics, Meta Pixel, TikTok Pixel -->
@@ -178,16 +186,19 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
   </section>
 
   <section class="card" data-s="4" id="s4">
-    <h2><span class="num">4</span>الباقة الفاخرة</h2><p class="sub" id="sumSub">كل ما تحتاجه من الدعوة إلى باب القاعة.</p>
+    <h2><span class="num">4</span>من يرسل الدعوات؟</h2><p class="sub" id="sumSub">نفس الدعوة والتذاكر، والفرق في الإرسال.</p>
+    <div class="plans" role="radiogroup" aria-label="طريقة الإرسال">
+      <button type="button" class="plan" role="radio" data-p="managed" data-v="349" aria-checked="true"><span class="pt"><b>نرسل عنك</b><em>الأريح</em></span><span class="pd">نرسل الدعوات من رقم ظرف حتى 300 دعوة، ولك لوحة متابعة.</span><span class="pp">349 ريال</span></button>
+      <button type="button" class="plan" role="radio" data-p="self" data-v="249" aria-checked="false"><span class="pt"><b>أرسل بنفسك</b></span><span class="pd">ترسل كل دعوة بضغطة واتساب من لوحتك.</span><span class="pp">249 ريال</span></button>
+    </div>
     <ul class="inc">
       <li id="incT">دعوة باسم كل ضيف، وتذكرة باركود لكل دعوة</li>
-      <li>الظرف التفاعلي مع الحمامة، والقاعة الافتراضية</li>
-      <li>تأكيد الحضور والتهاني، والموقع على الخريطة</li>
-      <li>رابط مستقل للمشرفة: مسح عند الباب أو بحث بالاسم</li>
-      <li>لوحة تحكم: من فتح، ومن أكد، ومن دخل فعلًا</li>
-      <li>إرسال كل دعوة بضغطة من لوحتك، أو نرسلها عنك</li>
+      <li>الظرف التفاعلي والقاعة الافتراضية وتأكيد الحضور</li>
+      <li>رابط المسح للمشرفة عند الباب، والمشرفة من طرفكم</li>
+      <li id="incS">نرسل الدعوات عنك من رقم ظرف</li>
     </ul>
-    <div class="sum"><span>الإجمالي</span><b>349 ريال</b></div>
+    <p class="note" id="xtra" hidden></p>
+    <div class="sum"><span>الإجمالي</span><b id="tot">349 ريال</b></div>
     <label style="margin-top:14px">رقم واتساب للتواصل معك<input id="ph" type="tel" inputmode="tel" maxlength="16" placeholder="05xxxxxxxx" dir="ltr"></label>
     <p class="err" id="err" hidden></p>
     <button type="button" class="go" id="go">جهّز التذاكر · 349 ريال</button>
@@ -195,14 +206,14 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
     <p class="note">جاهزة في نفس اليوم، أو تسترد مالك.</p>
   </section>
   <section class="band">
-    <b>قائمتك كبيرة أو ما عندك وقت؟</b>
-    <span>أرسل لنا الملف، ونرسل الدعوات لضيوفك عنك.</span>
+    <b>عندك سؤال قبل الطلب؟</b>
+    <span>نرد عليك على واتساب خلال دقائق.</span>
     <a href="https://wa.me/12167701496?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%D9%83%D9%85%20%D8%AA%D8%B1%D8%B3%D9%84%D9%88%D9%86%20%D8%AF%D8%B9%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A8%D8%A7%D8%B1%D9%83%D9%88%D8%AF%20%D8%B9%D9%86%D9%8A">راسلنا على واتساب</a>
   </section>
 </main>
 
 <div class="bar"><div class="bar-in">
-  <div class="info"><b id="bI">0 تذكرة</b><span>الباقة الفاخرة · 349 ريال</span></div>
+  <div class="info"><b id="bI">0 تذكرة</b><span id="bP">نرسل عنك · 349 ريال</span></div>
   <button type="button" class="nx" id="nx">جهّز التذاكر</button>
 </div></div>
 
@@ -286,7 +297,9 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
     }).filter(function(g){return g.name;});
   }
 
-  var guests=[],theme='classic',seen={};
+  var guests=[],theme='classic',seen={},plan=/plan=self/.test(location.search)?'self':'managed';
+  var PL={managed:{v:349,n:'نرسل عنك',pk:'باركود · نرسل عنك'},self:{v:249,n:'أرسل بنفسك',pk:'باركود · أرسل بنفسك'}};
+  function price(){var p=PL[plan].v;if(plan==='managed'&&guests.length>300)p+=Math.ceil((guests.length-300)*0.5);return p;}
   function ev(n,p){try{if(window.zarfEvent)zarfEvent(n,p||{});}catch(e){}}
   function ppl(n){return n===1?'لشخص واحد':n===2?'لشخصين':n<=10?'لـ'+n+' أشخاص':'لـ'+n+' شخصًا';}
   function couple(){var g=$('g').value.trim(),b=$('br').value.trim();return g&&b?g+' و'+b:(g||b||'فيصل ونوف');}
@@ -300,7 +313,10 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
     $('tE').textContent='زواج '+couple();
     var v=[$('vn').value.trim(),fmtDate($('dt').value),$('tm').value].filter(Boolean).join(' · ');$('tV').textContent=v||'القاعة والموعد';
     $('incT').textContent=n?n+' دعوة باسم كل ضيف، مع تذكرة باركود لكل دعوة':'دعوة باسم كل ضيف، وتذكرة باركود لكل دعوة';
-    $('sumSub').textContent='زواج '+couple()+($('vn').value.trim()?' · '+$('vn').value.trim():'');
+    var p=price();$('tot').textContent=p+' ريال';$('bP').textContent=PL[plan].n+' · '+p+' ريال';
+    if($('go').getAttribute('aria-disabled')!=='true')$('go').textContent='جهّز التذاكر · '+p+' ريال';
+    $('incS').textContent=plan==='managed'?'نرسل الدعوات عنك من رقم ظرف':'زر واتساب بجانب كل اسم في لوحتك';
+    var ex=plan==='managed'&&guests.length>300;$('xtra').hidden=!ex;if(ex)$('xtra').textContent='قائمتك '+guests.length+' دعوة: يشمل السعر 300، والباقي '+(guests.length-300)+' دعوة × 50 هللة.';
   }
   function parse(){
     guests=$('nm').value.split(/\n/).map(function(l){return l.trim();}).filter(Boolean).map(function(l){var p=l.split(/[|｜]/);var n=parseInt(digits(p[1]||''),10);return {name:p[0].trim().slice(0,80),allowed:n>0&&n<=50?n:1,phone:normPhone(p[2]||'')};}).filter(function(g){return g.name;}).slice(0,500);
@@ -319,8 +335,9 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
     }).catch(function(){$('xMsg').textContent='تعذّرت قراءة الملف. احفظه بصيغة xlsx أو csv وحاول مجددًا.';});
   };
   document.querySelectorAll('.way[for]').forEach(function(l){l.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();$('xf').click();}});});
+  document.querySelectorAll('.plan').forEach(function(b){b.onclick=function(){plan=b.dataset.p;document.querySelectorAll('.plan').forEach(function(x){x.setAttribute('aria-checked',String(x===b));});ev('tickets_plan',{plan:plan});render();};b.setAttribute('aria-checked',String(b.dataset.p===plan));});
   document.querySelectorAll('.th').forEach(function(b){b.onclick=function(){theme=b.dataset.t;document.querySelectorAll('.th').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});$('tk').dataset.t=theme;};});
-  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var s=e.target.dataset.s;if(!seen[s]){seen[s]=1;ev('tickets_step',{step:+s});if(s==='4'){try{window.dispatchEvent(new CustomEvent('zarf:order_open',{detail:{pkg:'الفاخرة',value:349}}));}catch(x){}}}}});},{threshold:.4});document.querySelectorAll('[data-s]').forEach(function(s){io.observe(s);});}
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var s=e.target.dataset.s;if(!seen[s]){seen[s]=1;ev('tickets_step',{step:+s});if(s==='4'){try{window.dispatchEvent(new CustomEvent('zarf:order_open',{detail:{pkg:PL[plan].pk,value:price()}}));}catch(x){}}}}});},{threshold:.4});document.querySelectorAll('[data-s]').forEach(function(s){io.observe(s);});}
   function bad(id,m,el){var e=$(id);e.textContent=m;e.hidden=false;if(el){el.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){el.focus();},300);}return false;}
   function submit(){
     if($('go').getAttribute('aria-disabled')==='true')return;
@@ -330,15 +347,15 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
     if(!phone)return bad('err','اكتب رقم واتساب صحيحًا.',$('ph'));
     $('err').hidden=true;$('go').setAttribute('aria-disabled','true');$('go').textContent='لحظة…';
     var occ='زواج'+($('vn').value.trim()?' · '+$('vn').value.trim():'')+($('tm').value?' · '+$('tm').value:'');
-    var body={a:'lead',page:'tickets',pkg:'الفاخرة',phone:phone,name:couple(),event_date:$('dt').value||'',occasion:occ,theme:theme,guests:guests};
+    var body={a:'lead',page:'tickets',pkg:PL[plan].pk,phone:phone,name:couple(),event_date:$('dt').value||'',occasion:occ,theme:theme,guests:guests};
     var api=window.ZARF_API;
     (api&&api.indexOf('http')===0?fetch(api,{method:'POST',body:JSON.stringify(body)}).then(function(r){return r.json();}):Promise.reject())
       .then(function(d){if(!d||!d.ok)throw 0;
-        try{window.dispatchEvent(new CustomEvent('zarf:lead',{detail:{pkg:'الفاخرة',value:349}}));}catch(x){}
-        var pay=(window.ZARF_PAY||{})['occ:الفاخرة'];
+        try{window.dispatchEvent(new CustomEvent('zarf:lead',{detail:{pkg:PL[plan].pk,value:price()}}));}catch(x){}
+        var PY=window.ZARF_PAY||{},pay=guests.length>300&&plan==='managed'?'':(plan==='self'?PY['tk:self']:(PY['tk:managed']||PY['occ:الفاخرة']));
         if(pay&&pay.indexOf('https://')===0){var go=pay+(pay.indexOf('?')<0?'?':'&')+'client_reference_id='+encodeURIComponent(d.id);setTimeout(function(){location.href=go;},600);return;}
         $('s4').innerHTML='<h2>وصلنا طلبك ✓</h2><p class="sub">سنراسلك على واتساب خلال دقائق لإكمال الدفع وتجهيز تذاكرك.</p>';document.querySelector('.bar').hidden=true;})
-      .catch(function(){bad('err','تعذّر الإرسال، حاول مرة أخرى أو راسلنا عبر واتساب.');$('go').removeAttribute('aria-disabled');$('go').textContent='جهّز التذاكر · 349 ريال';});
+      .catch(function(){bad('err','تعذّر الإرسال، حاول مرة أخرى أو راسلنا عبر واتساب.');$('go').removeAttribute('aria-disabled');render();});
   }
   $('go').onclick=submit;
   $('nx').onclick=function(){var s4=$('s4'),r=s4.getBoundingClientRect();if(r.top<innerHeight*.5&&r.bottom>0){submit();}else{s4.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(function(){if(!$('g').value.trim()){$('g').scrollIntoView({behavior:'smooth',block:'center'});}else $('ph').focus({preventScroll:true});},500);}};

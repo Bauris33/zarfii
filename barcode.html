@@ -77,6 +77,7 @@ a{color:inherit}
 .tks-tabs button[aria-selected="true"]{background:#EBC06B;color:#11131B}
 .tks-cap{margin:0;font-size:13px;color:#7E7A90;text-align:center}
 .tks-tool{display:flex;align-items:center;gap:10px;align-self:flex-start;font-size:16px;font-weight:700;color:#F3F1EC;text-decoration:none;border-bottom:1px solid rgba(235,192,107,.6);padding:4px 0}.tks-tool b{color:#EBC06B;font-size:22px;line-height:1}
+.tks-trust{margin:2px 0 0;font-size:14px;color:#B4B0C2;text-align:center}
 .tks-faq{display:grid;grid-template-columns:1fr;gap:10px}
 @media(min-width:900px){.tks-faq{grid-template-columns:repeat(2,1fr)}}
 .tks-faq>div{background:#171A25;border:1px solid #262A3A;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
@@ -166,6 +167,7 @@ a{color:inherit}
 .pr-btn{display:block;text-align:center;padding:15px;border-radius:999px;background:#EBC06B;color:#11131B;font-size:17px;font-weight:800;text-decoration:none}
 .pr-btn.ghost{background:transparent;color:#EBC06B;border:1.5px solid #EBC06B}
 .pr-btn:focus-visible{outline:2px solid #FFF0C9;outline-offset:3px}
+.pr-alt{margin:0;text-align:center;font-size:14px;color:#9E99B3}.pr-alt a{color:#EBC06B}
 .pr-pay{margin:6px 0 0;text-align:center;font-size:14px;color:#9E99B3;line-height:2}
 .pr-pay b{font:700 12px -apple-system,'Segoe UI',sans-serif;direction:ltr;display:inline-block;color:#F3F1EC;background:#11131B;border:1px solid #33374A;border-radius:6px;padding:3px 7px;margin:0 2px}
 .end-b2{cursor:pointer;background:transparent;font-family:inherit;width:100%}
@@ -222,10 +224,10 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
       <li>ارفع قائمة ضيوفك بملف إكسل</li>
     </ul>
     <div class="tks-btns">
-      <button type="button" class="tks-b1" id="tksShow">شاهد كيف تعمل التذكرة</button>
-      <button type="button" class="tks-b2 js-prev" id="tksPrev">جرّب ظرفك بأسمائكم مجانًا</button>
+      <a class="tks-b1" href="tickets.html" id="tksGo">اصنع تذاكر الباركود · من 249 ريال</a>
+      <button type="button" class="tks-b2" id="tksShow">شاهد كيف تعمل التذكرة</button>
     </div>
-    <a class="tks-tool" href="tickets.html"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM18 18h3v3h-3zM14 19h2v2h-2zM19 14h2v2h-2z" fill="#EBC06B"/></svg><span>اصنع تذاكر الباركود من هنا</span><b aria-hidden="true">‹</b></a>
+    <p class="tks-trust">جاهزة في نفس اليوم أو تسترد مالك · تعاين التذكرة قبل الدفع</p>
   </div>
   <div class="tks-vis">
     <div class="tks-phone" id="tksPhone">
@@ -265,6 +267,7 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
     <p class="tks-cap">نموذج توضيحي لتجربة الضيف والمشرفة. رمز QR في النموذج غير حقيقي.</p>
   </div>
   <div class="tks-faq">
+    <div><b>من يمسح التذاكر عند الباب؟</b><span>المشرفة من طرفكم، ونعطيها رابط المسح على جوالها دون تطبيق.</span></div>
     <div><b>نسي الضيف جواله؟</b><span>تبحث المشرفة عنه بالاسم.</span></div>
     <div><b>هل تُقبل التذكرة مرتين؟</b><span>لا، وتنبّه المشرفة فورًا.</span></div>
     <a class="tks-wa" id="tksWa" href="https://wa.me/12167701496?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AF%D8%B9%D9%88%D8%A7%D8%AA%20%D8%A8%D8%A8%D8%A7%D8%B1%D9%83%D9%88%D8%AF%20%D8%AF%D8%AE%D9%88%D9%84%D8%8C%20%D9%88%D8%B9%D8%AF%D8%AF%20%D8%A7%D9%84%D8%B6%D9%8A%D9%88%D9%81%20%D8%AA%D9%82%D8%B1%D9%8A%D8%A8%D9%8B%D8%A7%3A%20" target="_blank" rel="noopener">اسألنا عن التذاكر على واتساب</a>
@@ -274,7 +277,7 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
 <section class="snd" id="send" aria-labelledby="sndTitle">
 <div class="snd-in">
   <details class="snd-d" id="sndD">
-  <summary><span><b id="sndTitle">تريد رفع قائمتك عبر لوحة تحكم ظرف بعد الطلب؟</b><small>ارفعها بملف إكسل من لوحتك، وأرسل لكل ضيف دعوته بضغطة</small></span><i aria-hidden="true">＋</i></summary>
+  <summary><span><b id="sndTitle">كيف ترسل الدعوات بنفسك من لوحة ظرف؟</b><small>ارفع القائمة بملف إكسل، وأرسل لكل ضيف دعوته بضغطة</small></span><i aria-hidden="true">＋</i></summary>
   <div class="snd-body">
   <div class="snd-grid">
     <div class="snd-step">
@@ -300,49 +303,50 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
       <div class="snd-kpi" aria-hidden="true"><div><b>200</b><small>المدعوون</small></div><div class="g"><b>172</b><small>أكدوا</small></div><div><b>158</b><small>دخلوا</small></div></div>
     </div>
   </div>
-  <p class="snd-note">قائمتك كبيرة؟ أرسل لنا الملف، ونرسل الدعوات عنك.</p>
+  <p class="snd-note">لا تريد أن ترسلها بنفسك؟ اختر «نرسل عنك».</p>
   </div>
   </details>
 </div>
 </section>
 <section class="pr" id="prices" aria-labelledby="prTitle">
   <div class="pr-in">
-    <h2 id="prTitle">اختر باقتك</h2>
-    
+    <h2 id="prTitle">اختر طريقتك</h2>
+    <p class="pr-sub">نفس الدعوة والتذاكر، والفرق: من يرسل الدعوات.</p>
     <div class="pr-grid">
-      <div class="pr-card">
-        <div class="pr-h"><b>المميزة</b><span class="pr-for">لمن يريد القاعة وتأكيد الحضور</span></div>
-        <div class="pr-price"><b>99</b><span>ريال</span></div>
-        <ul>
-          <li>الظرف التفاعلي والقاعة الافتراضية</li>
-                    <li>تأكيد الحضور والتهاني</li>
-          <li>رابط واحد لكل الضيوف</li>
-        </ul>
-        <p class="pr-no">بدون دعوة باسم كل ضيف، وبدون باركود الدخول</p>
-        <a class="pr-btn ghost" href="index.html?order=المميزة" data-pkg="المميزة">اطلب المميزة</a>
-      </div>
       <div class="pr-card hl">
-        <span class="pr-tag">للأعراس المنظّمة</span>
-        <div class="pr-h"><b>الفاخرة</b><span class="pr-for">لمن يريد إدارة الحفل حتى باب القاعة</span></div>
+        <span class="pr-tag">الأريح</span>
+        <div class="pr-h"><b>نرسل عنك</b><span class="pr-for">ترفع القائمة، ونرسل الدعوات من رقم ظرف</span></div>
         <div class="pr-price"><b>349</b><span>ريال</span></div>
         <ul>
-          <li>كل ما في المميزة</li>
-          <li>دعوة باسم كل ضيف</li>
-          <li>تذكرة باركود لكل دعوة</li>
-          <li>رابط للمشرفة عند الباب</li>
-          <li>لوحة تحكم كاملة</li>
+          <li>دعوة وتذكرة باركود باسم كل ضيف</li>
+          <li>نرسل الدعوات من رقم ظرف حتى 300 دعوة</li>
+          <li>لوحة متابعة: من فتح، ومن أكد، ومن دخل</li>
+          <li>رابط المسح للمشرفة عند الباب</li>
         </ul>
-        <a class="pr-btn" href="index.html?order=الفاخرة" data-pkg="الفاخرة">اطلب الفاخرة</a>
+        <p class="pr-no">ما زاد عن 300 دعوة: 50 هللة للدعوة</p>
+        <a class="pr-btn" href="tickets.html?plan=managed" data-pkg="managed">اختر نرسل عنك</a>
+      </div>
+      <div class="pr-card">
+        <div class="pr-h"><b>أرسل بنفسك</b><span class="pr-for">ترسل كل دعوة بضغطة من لوحتك</span></div>
+        <div class="pr-price"><b>249</b><span>ريال</span></div>
+        <ul>
+          <li>دعوة وتذكرة باركود باسم كل ضيف</li>
+          <li>رفع القائمة بملف إكسل، وزر واتساب بجانب كل اسم</li>
+          <li>لوحة تحكم كاملة</li>
+          <li>رابط المسح للمشرفة عند الباب</li>
+        </ul>
+        <a class="pr-btn ghost" href="tickets.html?plan=self" data-pkg="self">اختر أرسل بنفسك</a>
       </div>
     </div>
-    <p class="pr-pay">دفع آمن عبر <b>Apple Pay</b> <b>Visa</b> <b>Mastercard</b> · والمعاينة بأسمائكم مجانية قبل الدفع</p>
+    <p class="pr-pay">دفع آمن عبر <b>Apple Pay</b> <b>Visa</b> <b>Mastercard</b> · جاهزة في نفس اليوم أو تسترد مالك</p>
+    <p class="pr-alt">تحتاج القاعة وتأكيد الحضور فقط بدون باركود؟ <a href="index.html?pkg=المميزة">المميزة بـ99 ريال</a></p>
   </div>
 </section>
 <section class="end">
   <div class="end-in">
     <h2>ليلة عرسك منظّمة من أول دعوة إلى باب القاعة</h2>
         <div class="end-btns">
-      <a class="end-b1" href="tickets.html" id="endOrder">اطلب تذاكر الباركود</a>
+      <a class="end-b1" href="tickets.html" id="endOrder">اصنع تذاكر الباركود</a>
       <button type="button" class="end-b2 js-prev">جرّب ظرفك بأسمائكم مجانًا</button>
     </div>
   </div>
