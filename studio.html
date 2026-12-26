@@ -277,7 +277,7 @@ select{background:#11131B;color:#F3F1EC;border:1px solid #33374A;border-radius:1
       var el=document.createElement('div');el.className='ld'+(l.status==='new'?' new':'');
       var t=document.createElement('div');t.className='t';
       var b=document.createElement('b');b.textContent='+'+l.phone;t.appendChild(b);
-      var TN={classic:'كلاسيكي ذهبي',rose:'أنثوي وردي',white:'عملي أبيض',emerald:'ملكي أخضر'};var info=[(l.page==='business'?'أعمال':'مناسبات')+(l.pkg?' · '+l.pkg:''),l.occasion,l.theme&&TN[l.theme]?'قالب: '+TN[l.theme]:'',l.event_date];
+      var TN={classic:'كلاسيكي ذهبي',rose:'أنثوي وردي',white:'عملي أبيض',emerald:'ملكي أخضر'};var info=[(l.page==='business'?'أعمال':l.page==='tickets'?'طلب تذاكر':'مناسبات')+(l.pkg?' · '+l.pkg:''),l.name,l.occasion,l.theme&&TN[l.theme]?'قالب: '+TN[l.theme]:'',l.event_date];
       var sp=document.createElement('span');sp.textContent=info.filter(Boolean).join(' · ');t.appendChild(sp);
       var tm=Date.parse(l.created_at||'');if(tm){var s2=document.createElement('span');s2.style.fontSize='12px';s2.textContent=new Date(tm).toLocaleString('ar-SA-u-nu-latn',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});t.appendChild(s2);}
       el.appendChild(t);
@@ -286,6 +286,12 @@ select{background:#11131B;color:#F3F1EC;border:1px solid #33374A;border-radius:1
       a.href='https://wa.me/'+l.phone+'?text='+encodeURIComponent('مرحباً، معك ظرف 💌 وصلنا طلبك'+(l.pkg?' لباقة '+l.pkg:'')+(l.occasion?' ('+l.occasion+')':'')+'. يسعدنا تجهيز ظرفك، هل تشاركنا التفاصيل؟');
       a.onclick=function(){if(l.status==='new')setLead(l,'contacted');};
       r.appendChild(a);
+      var GL=[];try{GL=l.guests?JSON.parse(l.guests):[];}catch(x){}
+      if(GL.length){var dl=document.createElement('button');dl.type='button';dl.className='btn small ghost';dl.textContent='📋 قائمة الضيوف ('+GL.length+')';
+        dl.onclick=function(){var rows=[['الاسم','عدد الحضور','رقم الجوال']].concat(GL.map(function(g){return [g.name,g.allowed,g.phone||''];}));
+          var csv='\ufeff'+rows.map(function(rw){return rw.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(',');}).join('\n');
+          var x=document.createElement('a');x.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));x.download='ضيوف-'+(l.name||l.phone)+'.csv';x.click();};
+        r.appendChild(dl);}
       var sel=document.createElement('select');Object.keys(ST).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=ST[k];if(k===l.status)o.selected=true;sel.appendChild(o);});
       sel.setAttribute('aria-label','حالة الطلب');sel.onchange=function(){setLead(l,sel.value);};r.appendChild(sel);
       el.appendChild(r);box.appendChild(el);

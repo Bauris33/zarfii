@@ -115,6 +115,7 @@ body{padding-top:env(safe-area-inset-top)}
 .tabbar button:focus-visible{outline:2px solid #EBC06B}
 body.has-tabs .wrap{padding-bottom:110px}
 body.has-tabs .toast{bottom:90px}
+.upl{border:1px dashed rgba(235,192,107,.45);border-radius:14px;padding:12px;margin:8px 0 12px}
 </style>
 </head>
 <body>
@@ -261,7 +262,16 @@ body.has-tabs .toast{bottom:90px}
       </div>
       <details class="addin" id="addBox">
         <summary>＋ إضافة مدعوين</summary>
-        <p class="note">اكتب كل مدعو في سطر. يمكنك أن تكتب اسم شخص أو عائلة. ولتحديد عدد من يحق لهم الحضور، أضف العدد بعد علامة |، مثل:<br>عائلة أبو محمد | 5<br>خالد العتيبي</p>
+        <div class="upl">
+          <p class="note" style="margin:0 0 8px"><b>ارفع ملف إكسل</b> فيه ثلاثة أعمدة: الاسم، عدد الحضور، رقم الجوال. العدد والجوال اختياريان.</p>
+          <div class="row">
+            <label class="btn gold small" for="xfile" style="cursor:pointer">📄 اختر ملف إكسل</label>
+            <input type="file" id="xfile" accept=".xlsx,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" hidden>
+            <a class="btn ghost small" href="zarf-guests.xlsx" download>تنزيل نموذج الملف</a>
+          </div>
+          <p class="muted" id="xInfo" style="font-size:14px;margin:6px 0 0"></p>
+        </div>
+        <p class="note">أو اكتب كل مدعو في سطر، وافصل العدد ورقم الجوال بعلامة |، مثل:<br>عائلة أبو محمد | 5 | 0501234567<br>خالد العتيبي</p>
         <textarea id="newNames" rows="6" placeholder="اسم في كل سطر"></textarea>
         <div class="row"><button class="btn gold" id="addBtn" type="button">إضافة</button><span class="muted" id="addInfo" style="font-size:14px"></span></div>
       </details>
@@ -522,7 +532,7 @@ body.has-tabs .toast{bottom:90px}
 
     var acts=document.createElement('div');acts.className='row acts';
     var wa=document.createElement('a');wa.className='btn wa small';wa.textContent='واتساب';wa.setAttribute('aria-label','أرسل الدعوة إلى '+g.name+' عبر واتساب');wa.target='_blank';wa.rel='noopener';
-    wa.href='https://wa.me/?text='+encodeURIComponent(message(g));acts.appendChild(wa);
+    wa.href='https://wa.me/'+(g.phone||'')+'?text='+encodeURIComponent(message(g));if(g.phone)wa.title='+'+g.phone;acts.appendChild(wa);
     var cp=document.createElement('button');cp.type='button';cp.className='btn ghost small';cp.textContent='نسخ الدعوة';
     cp.onclick=function(){copy(link(g));};acts.appendChild(cp);
 
@@ -555,10 +565,100 @@ body.has-tabs .toast{bottom:90px}
   }
   function del(g){post({a:'deleteGuest',e:E,k:K,g:g.id}).then(function(d){if(!d.ok)throw 0;toast('حُذف');return load();}).catch(function(){toast('لم يُحذف، حاول مجدداً');});}
 
+
+  function digits(s){return String(s).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}).replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d);});}
+  function normPhone(s){
+    var d=digits(s).replace(/\D/g,'');if(!d)return '';
+    if(d.indexOf('00')===0)d=d.slice(2);
+    if(/^05\d{8}$/.test(d))d='966'+d.slice(1);else if(/^5\d{8}$/.test(d))d='966'+d;
+    return d.length>=8&&d.length<=15?d:'';
+  }
+  function cellNum(v){v=String(v==null?'':v).trim();if(/^[\d.]+e\+?\d+$/i.test(v)){var n=Number(v);if(isFinite(n))return n.toLocaleString('en-US',{useGrouping:false,maximumFractionDigits:0});}return v.replace(/\.0+$/,'');}
+  function unzip(buf){
+    var dv=new DataView(buf),u8=new Uint8Array(buf),i=buf.byteLength-22;
+    while(i>=0&&dv.getUint32(i,true)!==0x06054b50)i--;
+    if(i<0)return Promise.reject('zip');
+    var n=dv.getUint16(i+10,true),p=dv.getUint32(i+16,true),files={},dec=new TextDecoder();
+    for(var k=0;k<n;k++){
+      if(dv.getUint32(p,true)!==0x02014b50)break;
+      var m=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),el=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true);
+      var name=dec.decode(u8.subarray(p+46,p+46+nl));
+      var ds=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true);
+      files[name]={m:m,data:u8.subarray(ds,ds+cs)};p+=46+nl+el+cl;
+    }
+    return Promise.resolve(files);
+  }
+  function inflate(f){
+    if(f.m===0)return Promise.resolve(new TextDecoder().decode(f.data));
+    if(typeof DecompressionStream==='undefined')return Promise.reject('nods');
+    return new Response(new Blob([f.data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+  }
+  function readXlsx(buf){
+    return unzip(buf).then(function(files){
+      var sheets=Object.keys(files).filter(function(k){return /^xl\/worksheets\/sheet\d+\.xml$/.test(k);}).sort(function(a,b){return parseInt(a.replace(/\D/g,''),10)-parseInt(b.replace(/\D/g,''),10);});
+      if(!sheets.length)throw 'nosheet';
+      var ss=files['xl/sharedStrings.xml'];
+      return Promise.all([ss?inflate(ss):Promise.resolve(''),inflate(files[sheets[0]])]).then(function(r){
+        var P=new DOMParser(),strs=[];
+        if(r[0]){var sd=P.parseFromString(r[0],'application/xml');Array.prototype.forEach.call(sd.getElementsByTagName('si'),function(si){strs.push(Array.prototype.map.call(si.getElementsByTagName('t'),function(t){return t.textContent;}).join(''));});}
+        var doc=P.parseFromString(r[1],'application/xml'),rows=[];
+        Array.prototype.forEach.call(doc.getElementsByTagName('row'),function(row){
+          var out=[];
+          Array.prototype.forEach.call(row.getElementsByTagName('c'),function(c){
+            var ref=(c.getAttribute('r')||'').replace(/\d/g,''),col=0;for(var j=0;j<ref.length;j++)col=col*26+ref.charCodeAt(j)-64;col=col?col-1:out.length;
+            var t=c.getAttribute('t'),v=c.getElementsByTagName('v')[0],val='';
+            if(t==='s'&&v)val=strs[parseInt(v.textContent,10)]||'';
+            else if(t==='inlineStr')val=Array.prototype.map.call(c.getElementsByTagName('t'),function(x){return x.textContent;}).join('');
+            else if(v)val=cellNum(v.textContent);
+            out[col]=val;
+          });
+          rows.push(out);
+        });
+        return rows;
+      });
+    });
+  }
+  function readCsv(text){
+    var rows=[],row=[],cur='',q=false,sep=(text.split('\n')[0].split(';').length>text.split('\n')[0].split(',').length)?';':',';
+    text=text.replace(/^\ufeff/,'');
+    for(var i=0;i<text.length;i++){var ch=text[i];
+      if(q){if(ch==='"'){if(text[i+1]==='"'){cur+='"';i++;}else q=false;}else cur+=ch;}
+      else if(ch==='"')q=true;else if(ch===sep){row.push(cur);cur='';}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&text[i+1]==='\n')i++;row.push(cur);rows.push(row);row=[];cur='';}else cur+=ch;}
+    if(cur||row.length){row.push(cur);rows.push(row);}
+    return rows;
+  }
+  function rowsToGuests(rows){
+    rows=rows.filter(function(r){return r&&r.some(function(c){return String(c||'').trim();});});
+    if(!rows.length)return [];
+    var ci={name:0,count:1,phone:2},h=rows[0].map(function(c){return String(c||'').trim().toLowerCase();});
+    var hasHead=h.some(function(c){return /اسم|name|المدعو|الضيف/.test(c);});
+    if(hasHead){
+      h.forEach(function(c,i){if(/اسم|name|المدعو|الضيف/.test(c))ci.name=i;else if(/عدد|count|المرافق|الحضور|أشخاص|اشخاص/.test(c))ci.count=i;else if(/جوال|رقم|هاتف|phone|mobile|واتس/.test(c))ci.phone=i;});
+      rows=rows.slice(1);
+    }
+    return rows.map(function(r){
+      var name=String(r[ci.name]||'').trim(),n=parseInt(digits(r[ci.count]||''),10),ph=normPhone(cellNum(r[ci.phone]||''));
+      if(!ph&&!n&&/^\+?[\d\s٠-٩-]{8,}$/.test(String(r[ci.count]||'').trim())){ph=normPhone(r[ci.count]);}
+      return {name:name.replace(/[|｜]/g,' '),allowed:n>0&&n<=50?n:1,phone:ph};
+    }).filter(function(g){return g.name;});
+  }
+  $('xfile').onchange=function(){
+    var f=this.files&&this.files[0];this.value='';if(!f)return;
+    var info=$('xInfo');info.textContent='جارٍ قراءة الملف…';
+    var isCsv=/\.csv$/i.test(f.name);
+    (isCsv?f.text().then(readCsv):f.arrayBuffer().then(readXlsx)).then(function(rows){
+      var gs=rowsToGuests(rows);
+      if(!gs.length){info.textContent='لم نجد أسماء في الملف. تأكد أن الأسماء في العمود الأول.';return;}
+      if(gs.length>500){gs=gs.slice(0,500);}
+      var withPh=gs.filter(function(g){return g.phone;}).length;
+      $('newNames').value=gs.map(function(g){return g.name+(g.allowed>1||g.phone?' | '+g.allowed:'')+(g.phone?' | '+g.phone:'');}).join('\n');
+      info.textContent='وجدنا في الملف '+gs.length+' من المدعوين'+(withPh?'، منهم '+withPh+' بأرقام جوال':'')+'. راجع القائمة ثم اضغط «إضافة».';
+    }).catch(function(){info.textContent='تعذّرت قراءة الملف. احفظه بصيغة xlsx أو csv وحاول مجددًا.';});
+  };
   $('addBtn').onclick=function(){
     var lines=$('newNames').value.split(/\n/).map(function(l){return l.trim();}).filter(Boolean);
     if(!lines.length){$('addInfo').textContent='اكتب اسماً واحداً على الأقل.';return;}
-    var guests=lines.map(function(l){var p=l.split(/[|｜]/);var n=parseInt((p[1]||'').replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}),10);return {name:p[0].trim(),allowed:n>0?n:1};}).filter(function(g){return g.name;});
+    var guests=lines.map(function(l){var p=l.split(/[|｜]/);var n=parseInt(digits(p[1]||''),10);return {name:p[0].trim(),allowed:n>0?n:1,phone:normPhone(p[2]||'')};}).filter(function(g){return g.name;});
     $('addBtn').disabled=true;$('addInfo').textContent='جارٍ الإضافة…';
     post({a:'addGuests',e:E,k:K,guests:guests}).then(function(d){
       if(!d.ok)throw 0;$('newNames').value='';$('addInfo').textContent='أُضيف '+d.added+'. أرسل لكل واحد دعوته من القائمة.';return load();
@@ -573,7 +673,7 @@ body.has-tabs .toast{bottom:90px}
   $('refresh').onclick=function(){load().then(function(){toast('حُدّثت');});};
   $('csv').onclick=function(){
     var st={yes:'سيحضر',no:'اعتذر','':'لم يرد'};
-    var rows=[['الاسم','الحالة','عدد الحضور','المسموح','فتح الدعوة']].concat(data.guests.map(function(g){return [g.name,st[g.status||''],g.status==='yes'?g.attending:0,g.allowed,g.opened?'نعم':'لا'];}));
+    var rows=[['الاسم','الحالة','عدد الحضور','المسموح','فتح الدعوة','الجوال']].concat(data.guests.map(function(g){return [g.name,st[g.status||''],g.status==='yes'?g.attending:0,g.allowed,g.opened?'نعم':'لا',g.phone?'+'+g.phone:''];}));
     var csv='\ufeff'+rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(',');}).join('\n');
     var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='ضيوف.csv';a.click();
   };

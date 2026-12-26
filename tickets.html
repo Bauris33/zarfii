@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>جهّز تذاكر الباركود لضيوفك · ظرف</title>
+<meta name="description" content="جهّز دعوات زواجك وتذاكر الدخول بالباركود في دقائق: بيانات الحفل، قائمة الضيوف من ملف إكسل، ومعاينة التذكرة قبل الدفع.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="جهّز تذاكر الباركود لضيوفك · ظرف">
+<meta property="og:description" content="ارفع قائمة ضيوفك، وشاهد تذكرتهم قبل الدفع.">
+<meta property="og:image" content="https://zarfii.com/og-gate2.jpg">
+<meta property="og:url" content="https://zarfii.com/tickets.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;background:#11131B;color:#F3F1EC;font-family:'Tajawal',sans-serif;-webkit-text-size-adjust:100%}
+a{color:inherit}
+.top{max-width:760px;margin:0 auto;padding:16px 20px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:22px;color:#EBC06B;text-decoration:none}
+.top a.back{font-size:15px;color:#C9C5D6;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:8px 20px 130px}
+h1{margin:6px 0 6px;font-size:clamp(28px,6.5vw,40px);line-height:1.35}
+.lead{margin:0 0 18px;color:#B4B0C2;font-size:17px;line-height:1.8}
+.steps{display:flex;gap:6px;margin:0 0 18px;padding:0;list-style:none}
+.steps li{flex:1;display:flex;flex-direction:column;gap:6px;font-size:13px;color:#7F7B92;font-weight:700}
+.steps li::before{content:"";height:4px;border-radius:4px;background:#262A3A}
+.steps li.on{color:#EBC06B}.steps li.on::before{background:#EBC06B}
+.steps li.done{color:#C9C5D6}.steps li.done::before{background:#8C7440}
+.card{background:#171A25;border:1px solid #262A3A;border-radius:20px;padding:18px}
+.card h2{margin:0 0 4px;font-size:21px}.card .sub{margin:0 0 16px;color:#B4B0C2;font-size:15px;line-height:1.7}
+label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700;color:#E4E1EE;flex:1;min-width:0}
+input,textarea{background:#0E1017;border:1px solid #2E3245;border-radius:12px;color:#F3F1EC;font:inherit;font-size:16px;padding:12px;font-weight:400;width:100%}
+input:focus,textarea:focus{outline:2px solid #EBC06B;outline-offset:1px;border-color:transparent}
+textarea{resize:vertical;line-height:1.8}
+.row{display:flex;gap:10px;margin-bottom:12px}
+@media(max-width:520px){.row{flex-direction:column}}
+.opt{font-weight:400;color:#8C88A0}
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.way{all:unset;cursor:pointer;box-sizing:border-box;border:1px solid #2E3245;background:#11131B;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:4px;text-align:right}
+.way b{font-size:16px}.way span{font-size:13px;color:#9E99B3;line-height:1.6}
+.way i{font-style:normal;font-size:22px}
+.way:hover,.way:focus-visible{border-color:#EBC06B}
+.tpl{display:inline-block;font-size:14px;color:#EBC06B;margin:0 0 12px}
+.cnt{display:flex;gap:8px;margin-top:10px}
+.cnt div{flex:1;background:#11131B;border:1px solid #262A3A;border-radius:12px;padding:10px 4px;text-align:center}
+.cnt b{display:block;font-size:22px}.cnt small{font-size:12px;color:#9E99B3}
+.msg{margin:8px 0 0;font-size:14px;color:#B4B0C2}
+.themes{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.th{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;border:1px solid #2E3245;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700}
+.th i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(255,255,255,.3)}
+.th[aria-pressed="true"]{border-color:#EBC06B;background:rgba(235,192,107,.1)}
+.pv{display:flex;justify-content:center;padding:8px 0 4px}
+.tk{--c:#FFF9EE;--ink:#2A1A08;--acc:#A77932;--ln:#D4AF6A;--mu:#7A6A55;width:100%;max-width:330px;background:var(--c);color:var(--ink);outline:1px solid var(--ln);outline-offset:-8px;border-radius:22px;padding:22px 20px;text-align:center;display:flex;flex-direction:column;gap:6px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.tk[data-t="white"]{--c:#FFFFFF;--ink:#22304D;--acc:#A88446;--ln:#C9A45C;--mu:#5E6A80}
+.tk[data-t="rose"]{--c:#FFF7F8;--ink:#5A2A36;--acc:#A3455E;--ln:#D98AA0;--mu:#8A5E68}
+.tk[data-t="emerald"]{--c:#FFFCF2;--ink:#153529;--acc:#A9852F;--ln:#E9C46A;--mu:#5C6E63}
+.tk img{width:64px;height:auto;margin:0 auto}
+.tk .k{font-size:13px;font-weight:700;color:var(--acc)}
+.tk .n{font-size:24px;font-weight:800}
+.tk .c{font-size:15px;font-weight:700;color:var(--acc)}
+.tk .q{width:170px;margin:6px auto 0;background:#fff;padding:8px;border-radius:12px;border:1px solid rgba(0,0,0,.08);position:relative}
+.tk .q svg{display:block;width:100%}
+.tk .q em{position:absolute;left:0;right:0;bottom:2px;font-style:normal;font-size:11px;color:#999}
+.tk .e{font-size:17px;font-weight:800;margin-top:4px}
+.tk .v{font-size:13px;color:var(--mu)}
+.inc{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.inc li{display:flex;gap:10px;font-size:15px;line-height:1.6}
+.inc li::before{content:"✓";color:#5FD59A;font-weight:800}
+.sum{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #262A3A;margin-top:14px;padding-top:14px}
+.sum b{font-size:30px;color:#EBC06B}.sum span{color:#B4B0C2}
+.pay{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:12px;font-size:12px;color:#9E99B3}
+.pay i{font-style:normal;border:1px solid #3A3F55;border-radius:6px;padding:3px 8px;color:#E4E1EE;font-weight:700}
+.note{font-size:13px;color:#9E99B3;line-height:1.7;margin:10px 0 0;text-align:center}
+.err{color:#FF8A80;font-size:14px;margin:8px 0 0}
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(17,19,27,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid #262A3A;padding:12px 16px calc(12px + env(safe-area-inset-bottom));z-index:20}
+.bar-in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.bar .info{flex:1;display:flex;flex-direction:column;font-size:13px;color:#9E99B3}
+.bar .info b{font-size:16px;color:#F3F1EC}
+.bk{all:unset;cursor:pointer;padding:14px 16px;border-radius:999px;border:1px solid #3A3F55;font-weight:700;font-size:15px}
+.nx{all:unset;cursor:pointer;padding:14px 24px;border-radius:999px;background:linear-gradient(180deg,#F6D58E,#E0A846);color:#16112A;font-weight:800;font-size:16px;text-align:center}
+.nx[aria-disabled="true"]{opacity:.7}
+.bk:focus-visible,.nx:focus-visible,.th:focus-visible{outline:2px solid #FFF0C9;outline-offset:3px}
+main>section+section{margin-top:14px}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:#11131B;background:#EBC06B;border-radius:999px;padding:4px 12px}
+.hp{margin:0 0 20px;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.hp li{font-size:13px;font-weight:700;border:1px solid #2E3245;border-radius:999px;padding:6px 12px;color:#E4E1EE}
+.hp li::before{content:"✓ ";color:#5FD59A}
+.num{display:inline-flex;width:28px;height:28px;border-radius:50%;background:#EBC06B;color:#16112A;font-size:15px;align-items:center;justify-content:center;margin-left:10px;vertical-align:2px}
+.pvc{color:#EBC06B;white-space:nowrap}
+.go{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;margin-top:14px;padding:16px;border-radius:999px;background:linear-gradient(180deg,#F6D58E,#E0A846);color:#16112A;font-weight:800;font-size:18px;text-align:center}
+.go[aria-disabled="true"]{opacity:.7}
+.go:focus-visible{outline:2px solid #FFF0C9;outline-offset:3px}
+.band{background:linear-gradient(135deg,#231E40,#171A25);border:1px solid rgba(235,192,107,.35);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:6px;text-align:center}
+.band b{font-size:18px}.band span{color:#B4B0C2;font-size:15px}
+.band a{align-self:center;margin-top:6px;border:1px solid #EBC06B;color:#EBC06B;border-radius:999px;padding:10px 20px;text-decoration:none;font-weight:700}
+.wa{display:block;text-align:center;margin-top:14px;font-size:14px;color:#C9C5D6}
+</style>
+<!-- Zarf tracking: Google Analytics, Meta Pixel, TikTok Pixel -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-E3THXGSPKY"></script>
+<script>
+
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-E3THXGSPKY');
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1942928783787739');fbq('track','PageView');
+!function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=d.createElement("script");n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=d.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
+(function(){
+  var CUR='SAR';
+  function safe(f){try{f();}catch(e){}}
+  window.zarfTrack=function(name,d){
+    d=d||{};var v=d.value,id=d.pkg||'',c={currency:CUR};if(v)c.value=v;
+    var tt={currency:CUR,contents:[{content_id:id,content_type:'product',content_name:id}]};if(v)tt.value=v;
+    if(name==='checkout'){var ss=null;try{ss=sessionStorage;}catch(e){}if(ss&&ss.getItem('zic'))return;safe(function(){ss&&ss.setItem('zic','1');});safe(function(){gtag('event','begin_checkout',c);});safe(function(){fbq('track','InitiateCheckout',c);});safe(function(){ttq.track('InitiateCheckout',tt);});}
+    if(name==='cart'){safe(function(){gtag('event','add_to_cart',c);});safe(function(){fbq('track','AddToCart',c);});safe(function(){ttq.track('AddToCart',tt);});}
+    if(name==='lead'){safe(function(){gtag('event','generate_lead',c);});safe(function(){fbq('track','Lead',c);});safe(function(){ttq.track('SubmitForm',tt);});}
+    if(name==='contact'){safe(function(){gtag('event','contact_whatsapp');});safe(function(){fbq('track','Contact');});safe(function(){ttq.track('Contact');});}
+    if(name==='purchase'){var g={currency:CUR,value:v,transaction_id:d.tx||undefined};safe(function(){gtag('event','purchase',g);});safe(function(){fbq('track','Purchase',c,d.tx?{eventID:d.tx}:undefined);});safe(function(){ttq.track('CompletePayment',tt,d.tx?{event_id:d.tx}:undefined);});}
+  };
+  window.addEventListener('zarf:order_open',function(e){zarfTrack('checkout',e.detail);});
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.pk-go');if(a){var p=a.getAttribute('data-pkg')||'',V={'\u0627\u0644\u0623\u0633\u0627\u0633\u064a\u0629':45,'\u0627\u0644\u0645\u0645\u064a\u0632\u0629':99,'\u0627\u0644\u0641\u0627\u062e\u0631\u0629':349};zarfTrack('checkout',{pkg:p,value:V[p]});}},true);
+  window.addEventListener('zarf:add_to_cart',function(e){zarfTrack('cart',e.detail);});
+  window.addEventListener('zarf:lead',function(e){zarfTrack('lead',e.detail);});
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(a)zarfTrack('contact');},true);
+  window.zarfEvent=function(n,p){p=p||{};safe(function(){gtag('event',n,p);});safe(function(){fbq('trackCustom',n,p);});safe(function(){ttq.track(n,p);});};
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.demo-alt');if(a)zarfEvent('demo_cta_click');},true);
+})();
+</script>
+<script src="zarf-config.js"></script>
+</head>
+<body>
+<header class="top"><a class="logo" href="barcode.html"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3" fill="none" stroke="#EBC06B" stroke-width="2"/><path d="M3.5 7l8.5 6 8.5-6" fill="none" stroke="#EBC06B" stroke-width="2"/></svg>ظرف</a><a class="back" href="barcode.html">كيف تعمل التذاكر؟</a></header>
+<main>
+  <span class="tag">أداة من ظرف</span>
+  <h1>تذاكر باركود لضيوفك</h1>
+  <p class="lead">اكتب أسماء ضيوفك وأرقامهم، ويصل كل ضيف دعوة باسمه فيها تذكرة دخول بالباركود، تمسحها المشرفة عند الباب.</p>
+  <ul class="hp"><li>جاهزة في نفس اليوم</li><li>ترسلها بضغطة من واتساب</li><li>معاينة التذكرة قبل الدفع</li></ul>
+
+  <section class="card" data-s="1" id="s1">
+    <h2><span class="num">1</span>بيانات الحفل</h2><p class="sub">تظهر في الدعوة وعلى تذكرة كل ضيف.</p>
+    <div class="row"><label>اسم العريس<input id="g" maxlength="20" placeholder="مثال: فيصل" autocomplete="off"></label><label>اسم العروس<input id="br" maxlength="20" placeholder="مثال: نوف" autocomplete="off"></label></div>
+    <div class="row"><label>تاريخ الحفل<input id="dt" type="date"></label><label><span>الوقت <span class="opt">(اختياري)</span></span><input id="tm" type="time"></label></div>
+    <div class="row" style="margin:0"><label>القاعة والمدينة<input id="vn" maxlength="60" placeholder="مثال: قاعة الياسمين، الرياض"></label></div>
+      </section>
+
+  <section class="card" data-s="2" id="s2">
+    <h2><span class="num">2</span>الضيوف</h2><p class="sub">لكل ضيف أو عائلة تذكرة واحدة، مع عدد من يدخل بها.</p>
+    <div class="ways">
+      <label class="way" for="xf" tabindex="0"><i>📄</i><b>ارفع ملف إكسل</b><span>الاسم، العدد، الجوال</span></label>
+      <button type="button" class="way" id="typeIt"><i>✍️</i><b>اكتبها أو الصقها</b><span>كل ضيف في سطر</span></button>
+    </div>
+    <input type="file" id="xf" accept=".xlsx,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" hidden>
+    <a class="tpl" href="zarf-guests.xlsx" download>تنزيل نموذج ملف الإكسل</a>
+    <textarea id="nm" rows="7" placeholder="الاسم | العدد | الجوال&#10;عائلة أبو محمد | 5 | 0501234567&#10;خالد العتيبي"></textarea>
+    <div class="cnt"><div><b id="cI">0</b><small>تذكرة</small></div><div><b id="cP">0</b><small>شخص</small></div><div><b id="cM">0</b><small>بأرقام جوال</small></div></div>
+    <p class="msg" id="xMsg">ليست جاهزة الآن؟ تابع، وأرسلها لنا بعد الدفع.</p>
+  </section>
+
+  <section class="card" data-s="3" id="s3">
+    <h2><span class="num">3</span>شكل التذكرة ومعاينتها</h2><p class="sub">هكذا تظهر التذكرة داخل الدعوة، قبل الحفل بيوم. <b class="pvc" id="pvc">0 تذكرة</b></p>
+    <div class="themes" role="group" aria-label="لون التذكرة">
+      <button type="button" class="th" data-t="classic" aria-pressed="true"><i style="background:#D4AF6A"></i>ذهبي</button>
+      <button type="button" class="th" data-t="white" aria-pressed="false"><i style="background:#22304D"></i>أبيض</button>
+      <button type="button" class="th" data-t="rose" aria-pressed="false"><i style="background:#D98AA0"></i>وردي</button>
+      <button type="button" class="th" data-t="emerald" aria-pressed="false"><i style="background:#153529"></i>أخضر</button>
+    </div>
+    <div class="pv"><div class="tk" id="tk" data-t="classic">
+      <img src="dove-idle.webp" alt="" width="64" height="64">
+      <span class="k">تذكرة دخول</span><span class="n" id="tN">عائلة أبو فهد</span><span class="c" id="tC">الدخول لشخصين</span>
+      <div class="q"><svg viewBox="-2 -2 29 29" class="tq" role="img" aria-label="رمز QR نموذجي غير حقيقي" shape-rendering="crispEdges"><rect x="-2" y="-2" width="29" height="29" fill="#fff"/><g fill="#000"><path d="M0 0h7v7h-7zM1 1v5h5v-5zM2 2h3v3h-3z" fill-rule="evenodd"/><path d="M18 0h7v7h-7zM19 1v5h5v-5zM20 2h3v3h-3z" fill-rule="evenodd"/><path d="M0 18h7v7h-7zM1 19v5h5v-5zM2 20h3v3h-3z" fill-rule="evenodd"/><path d="M8 0h1v1h-1zM9 0h1v1h-1zM11 0h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM16 0h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM10 1h1v1h-1zM11 1h1v1h-1zM13 1h1v1h-1zM14 1h1v1h-1zM9 2h1v1h-1zM11 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM15 2h1v1h-1zM16 2h1v1h-1zM9 3h1v1h-1zM12 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM16 4h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM15 6h1v1h-1zM10 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM18 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM0 10h1v1h-1zM2 10h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM19 10h1v1h-1zM20 10h1v1h-1zM21 10h1v1h-1zM24 10h1v1h-1zM0 11h1v1h-1zM1 11h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM6 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM1 12h1v1h-1zM3 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM19 12h1v1h-1zM23 12h1v1h-1zM24 12h1v1h-1zM6 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM21 13h1v1h-1zM24 13h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM20 14h1v1h-1zM23 14h1v1h-1zM3 15h1v1h-1zM4 15h1v1h-1zM6 15h1v1h-1zM9 15h1v1h-1zM10 15h1v1h-1zM13 15h1v1h-1zM14 15h1v1h-1zM15 15h1v1h-1zM18 15h1v1h-1zM22 15h1v1h-1zM24 15h1v1h-1zM0 16h1v1h-1zM5 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM21 16h1v1h-1zM9 17h1v1h-1zM10 17h1v1h-1zM11 17h1v1h-1zM12 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM18 17h1v1h-1zM22 17h1v1h-1zM24 17h1v1h-1zM8 18h1v1h-1zM14 18h1v1h-1zM19 18h1v1h-1zM21 18h1v1h-1zM9 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM22 19h1v1h-1zM8 20h1v1h-1zM11 20h1v1h-1zM13 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM24 20h1v1h-1zM9 21h1v1h-1zM10 21h1v1h-1zM11 21h1v1h-1zM14 21h1v1h-1zM18 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM23 22h1v1h-1zM8 23h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM17 23h1v1h-1zM18 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM14 24h1v1h-1zM17 24h1v1h-1zM18 24h1v1h-1zM20 24h1v1h-1zM22 24h1v1h-1z"/></g><rect x="7.6" y="10.4" width="9.8" height="4.2" rx="1" fill="#fff" stroke="#000" stroke-width=".3"/><text x="12.5" y="13.35" font-size="2.3" text-anchor="middle" font-family="Tajawal" font-weight="700" fill="#000">نموذج</text></svg></div>
+      <span class="e" id="tE">زواج فيصل ونوف</span><span class="v" id="tV">قاعة الياسمين · الرياض</span>
+    </div></div>
+    <p class="note" id="pvEmpty">لا يوجد ضيوف بعد، فنعرض لك اسمًا تجريبيًا.</p>
+    <p class="note">رمز QR هنا نموذج. الرمز الحقيقي يصل كل ضيف داخل دعوته.</p>
+  </section>
+
+  <section class="card" data-s="4" id="s4">
+    <h2><span class="num">4</span>الباقة الفاخرة</h2><p class="sub" id="sumSub">كل ما تحتاجه من الدعوة إلى باب القاعة.</p>
+    <ul class="inc">
+      <li id="incT">دعوة باسم كل ضيف، وتذكرة باركود لكل دعوة</li>
+      <li>الظرف التفاعلي مع الحمامة، والقاعة الافتراضية</li>
+      <li>تأكيد الحضور والتهاني، والموقع على الخريطة</li>
+      <li>رابط مستقل للمشرفة: مسح عند الباب أو بحث بالاسم</li>
+      <li>لوحة تحكم: من فتح، ومن أكد، ومن دخل فعلًا</li>
+      <li>إرسال كل دعوة بضغطة من لوحتك، أو نرسلها عنك</li>
+    </ul>
+    <div class="sum"><span>الإجمالي</span><b>349 ريال</b></div>
+    <label style="margin-top:14px">رقم واتساب للتواصل معك<input id="ph" type="tel" inputmode="tel" maxlength="16" placeholder="05xxxxxxxx" dir="ltr"></label>
+    <p class="err" id="err" hidden></p>
+    <button type="button" class="go" id="go">جهّز التذاكر · 349 ريال</button>
+    <div class="pay">دفع آمن عبر <i>Apple Pay</i><i>Visa</i><i>Mastercard</i></div>
+    <p class="note">جاهزة في نفس اليوم، أو تسترد مالك.</p>
+  </section>
+  <section class="band">
+    <b>قائمتك كبيرة أو ما عندك وقت؟</b>
+    <span>أرسل لنا الملف، ونرسل الدعوات لضيوفك عنك.</span>
+    <a href="https://wa.me/12167701496?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%D9%83%D9%85%20%D8%AA%D8%B1%D8%B3%D9%84%D9%88%D9%86%20%D8%AF%D8%B9%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A8%D8%A7%D8%B1%D9%83%D9%88%D8%AF%20%D8%B9%D9%86%D9%8A">راسلنا على واتساب</a>
+  </section>
+</main>
+
+<div class="bar"><div class="bar-in">
+  <div class="info"><b id="bI">0 تذكرة</b><span>الباقة الفاخرة · 349 ريال</span></div>
+  <button type="button" class="nx" id="nx">جهّز التذاكر</button>
+</div></div>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  function digits(s){return String(s).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}).replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d);});}
+  function normPhone(s){
+    var d=digits(s).replace(/\D/g,'');if(!d)return '';
+    if(d.indexOf('00')===0)d=d.slice(2);
+    if(/^05\d{8}$/.test(d))d='966'+d.slice(1);else if(/^5\d{8}$/.test(d))d='966'+d;
+    return d.length>=8&&d.length<=15?d:'';
+  }
+  function cellNum(v){v=String(v==null?'':v).trim();if(/^[\d.]+e\+?\d+$/i.test(v)){var n=Number(v);if(isFinite(n))return n.toLocaleString('en-US',{useGrouping:false,maximumFractionDigits:0});}return v.replace(/\.0+$/,'');}
+  function unzip(buf){
+    var dv=new DataView(buf),u8=new Uint8Array(buf),i=buf.byteLength-22;
+    while(i>=0&&dv.getUint32(i,true)!==0x06054b50)i--;
+    if(i<0)return Promise.reject('zip');
+    var n=dv.getUint16(i+10,true),p=dv.getUint32(i+16,true),files={},dec=new TextDecoder();
+    for(var k=0;k<n;k++){
+      if(dv.getUint32(p,true)!==0x02014b50)break;
+      var m=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),el=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true);
+      var name=dec.decode(u8.subarray(p+46,p+46+nl));
+      var ds=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true);
+      files[name]={m:m,data:u8.subarray(ds,ds+cs)};p+=46+nl+el+cl;
+    }
+    return Promise.resolve(files);
+  }
+  function inflate(f){
+    if(f.m===0)return Promise.resolve(new TextDecoder().decode(f.data));
+    if(typeof DecompressionStream==='undefined')return Promise.reject('nods');
+    return new Response(new Blob([f.data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+  }
+  function readXlsx(buf){
+    return unzip(buf).then(function(files){
+      var sheets=Object.keys(files).filter(function(k){return /^xl\/worksheets\/sheet\d+\.xml$/.test(k);}).sort(function(a,b){return parseInt(a.replace(/\D/g,''),10)-parseInt(b.replace(/\D/g,''),10);});
+      if(!sheets.length)throw 'nosheet';
+      var ss=files['xl/sharedStrings.xml'];
+      return Promise.all([ss?inflate(ss):Promise.resolve(''),inflate(files[sheets[0]])]).then(function(r){
+        var P=new DOMParser(),strs=[];
+        if(r[0]){var sd=P.parseFromString(r[0],'application/xml');Array.prototype.forEach.call(sd.getElementsByTagName('si'),function(si){strs.push(Array.prototype.map.call(si.getElementsByTagName('t'),function(t){return t.textContent;}).join(''));});}
+        var doc=P.parseFromString(r[1],'application/xml'),rows=[];
+        Array.prototype.forEach.call(doc.getElementsByTagName('row'),function(row){
+          var out=[];
+          Array.prototype.forEach.call(row.getElementsByTagName('c'),function(c){
+            var ref=(c.getAttribute('r')||'').replace(/\d/g,''),col=0;for(var j=0;j<ref.length;j++)col=col*26+ref.charCodeAt(j)-64;col=col?col-1:out.length;
+            var t=c.getAttribute('t'),v=c.getElementsByTagName('v')[0],val='';
+            if(t==='s'&&v)val=strs[parseInt(v.textContent,10)]||'';
+            else if(t==='inlineStr')val=Array.prototype.map.call(c.getElementsByTagName('t'),function(x){return x.textContent;}).join('');
+            else if(v)val=cellNum(v.textContent);
+            out[col]=val;
+          });
+          rows.push(out);
+        });
+        return rows;
+      });
+    });
+  }
+  function readCsv(text){
+    var rows=[],row=[],cur='',q=false,sep=(text.split('\n')[0].split(';').length>text.split('\n')[0].split(',').length)?';':',';
+    text=text.replace(/^\ufeff/,'');
+    for(var i=0;i<text.length;i++){var ch=text[i];
+      if(q){if(ch==='"'){if(text[i+1]==='"'){cur+='"';i++;}else q=false;}else cur+=ch;}
+      else if(ch==='"')q=true;else if(ch===sep){row.push(cur);cur='';}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&text[i+1]==='\n')i++;row.push(cur);rows.push(row);row=[];cur='';}else cur+=ch;}
+    if(cur||row.length){row.push(cur);rows.push(row);}
+    return rows;
+  }
+  function rowsToGuests(rows){
+    rows=rows.filter(function(r){return r&&r.some(function(c){return String(c||'').trim();});});
+    if(!rows.length)return [];
+    var ci={name:0,count:1,phone:2},h=rows[0].map(function(c){return String(c||'').trim().toLowerCase();});
+    var hasHead=h.some(function(c){return /اسم|name|المدعو|الضيف/.test(c);});
+    if(hasHead){
+      h.forEach(function(c,i){if(/اسم|name|المدعو|الضيف/.test(c))ci.name=i;else if(/عدد|count|المرافق|الحضور|أشخاص|اشخاص/.test(c))ci.count=i;else if(/جوال|رقم|هاتف|phone|mobile|واتس/.test(c))ci.phone=i;});
+      rows=rows.slice(1);
+    }
+    return rows.map(function(r){
+      var name=String(r[ci.name]||'').trim(),n=parseInt(digits(r[ci.count]||''),10),ph=normPhone(cellNum(r[ci.phone]||''));
+      if(!ph&&!n&&/^\+?[\d\s٠-٩-]{8,}$/.test(String(r[ci.count]||'').trim())){ph=normPhone(r[ci.count]);}
+      return {name:name.replace(/[|｜]/g,' '),allowed:n>0&&n<=50?n:1,phone:ph};
+    }).filter(function(g){return g.name;});
+  }
+
+  var guests=[],theme='classic',seen={};
+  function ev(n,p){try{if(window.zarfEvent)zarfEvent(n,p||{});}catch(e){}}
+  function ppl(n){return n===1?'لشخص واحد':n===2?'لشخصين':n<=10?'لـ'+n+' أشخاص':'لـ'+n+' شخصًا';}
+  function couple(){var g=$('g').value.trim(),b=$('br').value.trim();return g&&b?g+' و'+b:(g||b||'فيصل ونوف');}
+  function fmtDate(v){if(!v)return '';try{return new Date(v+'T12:00:00').toLocaleDateString('ar-SA-u-nu-latn-ca-gregory',{weekday:'long',day:'numeric',month:'long'});}catch(e){return v;}}
+  function render(){
+    var n=guests.length,c=n+' تذكرة';
+    $('cI').textContent=n;$('cP').textContent=guests.reduce(function(a,g){return a+g.allowed;},0);$('cM').textContent=guests.filter(function(g){return g.phone;}).length;
+    $('pvc').textContent=c;$('bI').textContent=c;$('pvEmpty').hidden=!!n;
+    var g0=guests[0]||{name:'عائلة أبو فهد',allowed:2};
+    $('tN').textContent=g0.name;$('tC').textContent='الدخول '+ppl(g0.allowed);
+    $('tE').textContent='زواج '+couple();
+    var v=[$('vn').value.trim(),fmtDate($('dt').value),$('tm').value].filter(Boolean).join(' · ');$('tV').textContent=v||'القاعة والموعد';
+    $('incT').textContent=n?n+' دعوة باسم كل ضيف، مع تذكرة باركود لكل دعوة':'دعوة باسم كل ضيف، وتذكرة باركود لكل دعوة';
+    $('sumSub').textContent='زواج '+couple()+($('vn').value.trim()?' · '+$('vn').value.trim():'');
+  }
+  function parse(){
+    guests=$('nm').value.split(/\n/).map(function(l){return l.trim();}).filter(Boolean).map(function(l){var p=l.split(/[|｜]/);var n=parseInt(digits(p[1]||''),10);return {name:p[0].trim().slice(0,80),allowed:n>0&&n<=50?n:1,phone:normPhone(p[2]||'')};}).filter(function(g){return g.name;}).slice(0,500);
+    render();
+  }
+  $('nm').addEventListener('input',parse);
+  ['g','br','dt','tm','vn'].forEach(function(id){$(id).addEventListener('input',render);});
+  $('typeIt').onclick=function(){$('nm').focus();};
+  $('xf').onchange=function(){
+    var f=this.files&&this.files[0];this.value='';if(!f)return;$('xMsg').textContent='جارٍ قراءة الملف…';
+    (/\.csv$/i.test(f.name)?f.text().then(readCsv):f.arrayBuffer().then(readXlsx)).then(function(rows){
+      var gs=rowsToGuests(rows).slice(0,500);
+      if(!gs.length){$('xMsg').textContent='لم نجد أسماء في الملف. تأكد أن الأسماء في العمود الأول.';return;}
+      $('nm').value=gs.map(function(g){return g.name+(g.allowed>1||g.phone?' | '+g.allowed:'')+(g.phone?' | '+g.phone:'');}).join('\n');parse();
+      $('xMsg').textContent='تمت قراءة الملف. راجع القائمة وعدّل ما تريد.';ev('tickets_file_upload',{count:gs.length});
+    }).catch(function(){$('xMsg').textContent='تعذّرت قراءة الملف. احفظه بصيغة xlsx أو csv وحاول مجددًا.';});
+  };
+  document.querySelectorAll('.way[for]').forEach(function(l){l.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();$('xf').click();}});});
+  document.querySelectorAll('.th').forEach(function(b){b.onclick=function(){theme=b.dataset.t;document.querySelectorAll('.th').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});$('tk').dataset.t=theme;};});
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var s=e.target.dataset.s;if(!seen[s]){seen[s]=1;ev('tickets_step',{step:+s});if(s==='4'){try{window.dispatchEvent(new CustomEvent('zarf:order_open',{detail:{pkg:'الفاخرة',value:349}}));}catch(x){}}}}});},{threshold:.4});document.querySelectorAll('[data-s]').forEach(function(s){io.observe(s);});}
+  function bad(id,m,el){var e=$(id);e.textContent=m;e.hidden=false;if(el){el.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){el.focus();},300);}return false;}
+  function submit(){
+    if($('go').getAttribute('aria-disabled')==='true')return;
+    if(!$('g').value.trim())return bad('err','اكتب اسم العريس في بيانات الحفل.',$('g'));
+    if(!$('br').value.trim())return bad('err','اكتب اسم العروس في بيانات الحفل.',$('br'));
+    var raw=digits($('ph').value).replace(/\D/g,''),phone=normPhone(raw)||(raw.length>=8&&raw.length<=15?raw:'');
+    if(!phone)return bad('err','اكتب رقم واتساب صحيحًا.',$('ph'));
+    $('err').hidden=true;$('go').setAttribute('aria-disabled','true');$('go').textContent='لحظة…';
+    var occ='زواج'+($('vn').value.trim()?' · '+$('vn').value.trim():'')+($('tm').value?' · '+$('tm').value:'');
+    var body={a:'lead',page:'tickets',pkg:'الفاخرة',phone:phone,name:couple(),event_date:$('dt').value||'',occasion:occ,theme:theme,guests:guests};
+    var api=window.ZARF_API;
+    (api&&api.indexOf('http')===0?fetch(api,{method:'POST',body:JSON.stringify(body)}).then(function(r){return r.json();}):Promise.reject())
+      .then(function(d){if(!d||!d.ok)throw 0;
+        try{window.dispatchEvent(new CustomEvent('zarf:lead',{detail:{pkg:'الفاخرة',value:349}}));}catch(x){}
+        var pay=(window.ZARF_PAY||{})['occ:الفاخرة'];
+        if(pay&&pay.indexOf('https://')===0){var go=pay+(pay.indexOf('?')<0?'?':'&')+'client_reference_id='+encodeURIComponent(d.id);setTimeout(function(){location.href=go;},600);return;}
+        $('s4').innerHTML='<h2>وصلنا طلبك ✓</h2><p class="sub">سنراسلك على واتساب خلال دقائق لإكمال الدفع وتجهيز تذاكرك.</p>';document.querySelector('.bar').hidden=true;})
+      .catch(function(){bad('err','تعذّر الإرسال، حاول مرة أخرى أو راسلنا عبر واتساب.');$('go').removeAttribute('aria-disabled');$('go').textContent='جهّز التذاكر · 349 ريال';});
+  }
+  $('go').onclick=submit;
+  $('nx').onclick=function(){var s4=$('s4'),r=s4.getBoundingClientRect();if(r.top<innerHeight*.5&&r.bottom>0){submit();}else{s4.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(function(){if(!$('g').value.trim()){$('g').scrollIntoView({behavior:'smooth',block:'center'});}else $('ph').focus({preventScroll:true});},500);}};
+  render();
+  ev('tickets_tool_view');
+})();
+</script>
+</body>
+</html>

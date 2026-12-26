@@ -35,11 +35,11 @@ a{color:inherit}
 .tks-lead{margin:0;font-size:18px;line-height:1.9;color:#C9C5D6}
 .tks-pts{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
 .tks-pts li{font-size:17px;font-weight:700;display:flex;gap:10px;align-items:center}
-.tks-pts li::before{content:"";width:8px;height:8px;border-radius:50%;background:#EBC06B;flex:none}
+.tks-pts li::before{content:"✓";color:#5FD59A;font-weight:800;flex:none}
 .tks-btns{display:flex;flex-direction:column;gap:10px;margin-top:6px}
 @media(min-width:560px){.tks-btns{flex-direction:row}}
 .tks-b1,.tks-b2{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:15px 22px;border-radius:999px;font-size:17px;font-weight:800;min-height:50px}
-.tks-b1{background:#EBC06B;color:#11131B}
+.tks-b1{text-decoration:none;text-align:center;background:#EBC06B;color:#11131B}
 .tks-b2{border:1.5px solid #EBC06B;color:#EBC06B}
 .tks-b1:focus-visible,.tks-b2:focus-visible,.tks-tabs button:focus-visible,.tks-wa:focus-visible{outline:2px solid #FFF0C9;outline-offset:3px}
 .tks-small{margin:0;font-size:14px;color:#9E99B3;line-height:1.7}
@@ -76,8 +76,9 @@ a{color:inherit}
 .tks-tabs button{all:unset;cursor:pointer;text-align:center;min-height:44px;border-radius:999px;font-size:15px;font-weight:700;color:#C9C5D6}
 .tks-tabs button[aria-selected="true"]{background:#EBC06B;color:#11131B}
 .tks-cap{margin:0;font-size:13px;color:#7E7A90;text-align:center}
+.tks-tool{display:flex;align-items:center;gap:10px;align-self:flex-start;font-size:16px;font-weight:700;color:#F3F1EC;text-decoration:none;border-bottom:1px solid rgba(235,192,107,.6);padding:4px 0}.tks-tool b{color:#EBC06B;font-size:22px;line-height:1}
 .tks-faq{display:grid;grid-template-columns:1fr;gap:10px}
-@media(min-width:900px){.tks-faq{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:900px){.tks-faq{grid-template-columns:repeat(2,1fr)}}
 .tks-faq>div{background:#171A25;border:1px solid #262A3A;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
 .tks-faq b{font-size:16px}.tks-faq span{font-size:15px;color:#B4B0C2;line-height:1.7}
 .tks-wa{justify-self:start;color:#EBC06B;font-size:16px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
@@ -86,6 +87,7 @@ a{color:inherit}
 .end{border-top:1px solid #242838}
 .end-in{max-width:760px;margin:0 auto;padding:64px 20px 80px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
 .end h2{margin:0;font-size:clamp(26px,5vw,36px);font-weight:800;line-height:1.4}
+.end-lead b{color:#EBC06B;font-weight:800}
 .end p{margin:0;font-size:17px;color:#C9C5D6;line-height:1.8}
 .end-btns{display:flex;flex-direction:column;gap:10px;width:100%;max-width:420px}
 .end-b1,.end-b2{display:block;text-align:center;padding:15px 22px;border-radius:999px;font-size:17px;font-weight:800;text-decoration:none}
@@ -108,10 +110,71 @@ a{color:inherit}
 .pv .pv-err{margin:0;font-size:14px;color:#FF9C8A}
 .pv :focus-visible{outline:2px solid #EBC06B;outline-offset:2px}
 .pv .pv-row{display:flex;gap:10px}.pv .pv-row label{flex:1;min-width:0}
+.snd{border-top:1px solid #242838}
+.snd-in{max-width:1080px;margin:0 auto;padding:28px 20px;text-align:center}
+.snd-d{background:#171A25;border:1px solid #262A3A;border-radius:20px;text-align:right}
+.snd-d summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px}
+.snd-d summary::-webkit-details-marker{display:none}
+.snd-d summary span{display:flex;flex-direction:column;gap:3px}
+.snd-d summary b{font-size:18px}.snd-d summary small{font-size:14px;color:#B4B0C2;line-height:1.6}
+.snd-d summary i{font-style:normal;flex:none;width:34px;height:34px;border-radius:50%;border:1px solid #EBC06B;color:#EBC06B;display:flex;align-items:center;justify-content:center;font-size:18px;transition:transform .2s}
+.snd-d[open] summary i{transform:rotate(45deg)}
+.snd-body{padding:0 14px 18px;text-align:center}
+.snd-body .snd-step{background:#11131B}
+.snd h2{font-size:clamp(26px,6vw,38px);margin:0 0 8px}
+.snd-sub{color:#B4B0C2;font-size:17px;margin:0 0 28px;line-height:1.7}
+.snd-grid{display:grid;gap:16px;text-align:right}
+@media(min-width:900px){.snd-grid{grid-template-columns:repeat(3,1fr)}}
+.snd-step{background:#171A25;border:1px solid #262A3A;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.snd-n{width:30px;height:30px;border-radius:50%;background:#EBC06B;color:#16112A;font-weight:800;display:flex;align-items:center;justify-content:center}
+.snd-step>b{font-size:19px}.snd-step>span:not(.snd-n){color:#B4B0C2;font-size:15px;line-height:1.7}
+.snd-sheet{margin-top:10px;background:#fff;color:#1d1d1d;border-radius:12px;overflow:hidden;font-size:13px;border:1px solid #d9d9d9;position:relative}
+.snd-sheet>div{display:grid;grid-template-columns:1.6fr .6fr 1.1fr}
+.snd-sheet i{font-style:normal;padding:7px 8px;border-left:1px solid #e3e3e3;border-bottom:1px solid #e3e3e3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.snd-sheet i:last-child{border-left:0;direction:ltr;text-align:right}
+.sh-h i{background:#1F7244;color:#fff;font-weight:700;border-color:#1a6139}
+.sh-f{display:block;padding:6px 8px;font-size:12px;color:#1F7244;font-weight:700;background:#F1F7F3}
+.snd-list{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.snd-list>div{display:flex;align-items:center;justify-content:space-between;background:#11131B;border:1px solid #262A3A;border-radius:12px;padding:8px 10px}
+.snd-list span{display:flex;flex-direction:column}.snd-list b{font-size:14px}
+.snd-list small{font-size:12px;color:#8C88A0}.snd-list small.y{color:#5FD59A}.snd-list small.s{color:#EBC06B}
+.snd-list em{font-style:normal;background:#1E8F5A;color:#fff;font-size:13px;font-weight:700;border-radius:999px;padding:5px 12px}
+.snd-kpi{margin-top:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.snd-kpi div{background:#11131B;border:1px solid #262A3A;border-radius:12px;padding:10px 4px}
+.snd-kpi .g{border-color:#EBC06B}.snd-kpi b{display:block;font-size:22px}.snd-kpi .g b{color:#EBC06B}
+.snd-kpi small{font-size:12px;color:#B4B0C2}
+.snd-note{margin:22px 0 0;color:#EBC06B;font-weight:700;font-size:16px}
+.pr{border-top:1px solid #242838}
+.pr-in{max-width:960px;margin:0 auto;padding:64px 20px;display:flex;flex-direction:column;gap:14px}
+.pr h2{margin:0;font-size:clamp(28px,5vw,38px);font-weight:800;text-align:center}
+.pr-sub{margin:0 0 10px;text-align:center;font-size:17px;color:#C9C5D6}
+.pr-grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:760px){.pr-grid{grid-template-columns:1fr 1fr;align-items:stretch}}
+.pr-card{position:relative;background:#171A25;border:1px solid #2B2F40;border-radius:22px;padding:24px 20px;display:flex;flex-direction:column;gap:12px}
+.pr-card.hl{border-color:#EBC06B;box-shadow:0 0 0 1px rgba(235,192,107,.2),0 18px 40px rgba(235,192,107,.08)}
+.pr-tag{position:absolute;top:-14px;right:20px;background:#EBC06B;color:#11131B;font-size:13px;font-weight:800;padding:5px 12px;border-radius:999px}
+.pr-h{display:flex;flex-direction:column;gap:4px}
+.pr-h b{font-size:24px;font-weight:800}
+.pr-for{font-size:15px;color:#EBC06B}
+.pr-price{display:flex;align-items:baseline;gap:6px}
+.pr-price b{font-size:46px;font-weight:800;line-height:1}
+.pr-price span{font-size:18px;color:#C9C5D6}
+.pr-card ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px;flex:1}
+.pr-card li{font-size:16px;line-height:1.6;color:#E4E1EA;display:flex;gap:10px}
+.pr-card li::before{content:"✓";color:#7FD99A;font-weight:800;flex:none}
+.pr-no{margin:0;font-size:14px;color:#9E99B3}
+.pr-btn{display:block;text-align:center;padding:15px;border-radius:999px;background:#EBC06B;color:#11131B;font-size:17px;font-weight:800;text-decoration:none}
+.pr-btn.ghost{background:transparent;color:#EBC06B;border:1.5px solid #EBC06B}
+.pr-btn:focus-visible{outline:2px solid #FFF0C9;outline-offset:3px}
+.pr-pay{margin:6px 0 0;text-align:center;font-size:14px;color:#9E99B3;line-height:2}
+.pr-pay b{font:700 12px -apple-system,'Segoe UI',sans-serif;direction:ltr;display:inline-block;color:#F3F1EC;background:#11131B;border:1px solid #33374A;border-radius:6px;padding:3px 7px;margin:0 2px}
+.end-b2{cursor:pointer;background:transparent;font-family:inherit;width:100%}
 </style>
 <!-- Zarf tracking: Google Analytics, Meta Pixel, TikTok Pixel -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-E3THXGSPKY"></script>
 <script>
+document.addEventListener('DOMContentLoaded',function(){var d=document.getElementById('sndD');if(d)d.addEventListener('toggle',function(){if(d.open&&window.zarfEvent)try{zarfEvent('send_info_open')}catch(e){}});});
+
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 gtag('js',new Date());gtag('config','G-E3THXGSPKY');
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
@@ -139,29 +202,30 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.demo-alt');if(a)zarfEvent('demo_cta_click');},true);
 })();
 </script>
+<script src="zarf-config.js"></script>
 </head>
 <body>
 <header class="top">
   <a class="logo" href="index.html"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3" fill="none" stroke="#EBC06B" stroke-width="2"/><path d="M3.5 7l8.5 6 8.5-6" fill="none" stroke="#EBC06B" stroke-width="2"/></svg>ظرف</a>
-  <nav><a href="index.html#pricing">الباقات</a><button type="button" class="hb" id="prevOpen">شوف ظرفك</button></nav>
+  <nav><a href="#prices">الأسعار</a><button type="button" class="hb" id="prevOpen">شوف ظرفك</button></nav>
 </header>
 <main>
 <section id="tickets" class="tks" aria-labelledby="tksTitle">
 <div class="tks-in">
   <div class="tks-copy">
     <span class="tks-badge">دعوة زواج بباركود دخول</span>
-    <h1 id="tksTitle">ظرف ضيفك اليوم…<br>وتذكرته يوم الحفل</h1>
-    <p class="tks-lead">أرسل لكل ضيف ظرفًا باسمه فيه التاريخ وخريطة القاعة وتأكيد الحضور. وقبل الحفل بيوم تظهر داخله تذكرة دخول بباركود، فتتحقق المشرفة من الاسم وعدد المرافقين عند الباب دون قوائم ورقية.</p>
+    <h1 id="tksTitle">دعوة ضيفك اليوم…<br>تذكرته عند الباب غدًا</h1>
+    <p class="tks-lead">ظرف باسم كل ضيف، وقبل الحفل بيوم تظهر داخله تذكرة باركود تمسحها المشرفة عند الباب.</p>
     <ul class="tks-pts">
-      <li>دعوة وتذكرة باسم كل ضيف أو عائلة</li>
+      <li>دعوة وتذكرة باسم كل ضيف</li>
       <li>مسح سريع عند الباب، أو بحث بالاسم</li>
-      <li>تسجيل العدد الفعلي، وتنبيه عند تكرار التذكرة</li>
+      <li>ارفع قائمة ضيوفك بملف إكسل</li>
     </ul>
     <div class="tks-btns">
       <button type="button" class="tks-b1" id="tksShow">شاهد كيف تعمل التذكرة</button>
       <button type="button" class="tks-b2 js-prev" id="tksPrev">جرّب ظرفك بأسمائكم مجانًا</button>
     </div>
-    <p class="tks-small">في الباقة الفاخرة 349 ريالًا · لوحة تحكم لصاحب المناسبة · رابط مستقل للمشرفة</p>
+    <a class="tks-tool" href="tickets.html"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM18 18h3v3h-3zM14 19h2v2h-2zM19 14h2v2h-2z" fill="#EBC06B"/></svg><span>اصنع تذاكر الباركود من هنا</span><b aria-hidden="true">‹</b></a>
   </div>
   <div class="tks-vis">
     <div class="tks-phone" id="tksPhone">
@@ -201,20 +265,85 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
     <p class="tks-cap">نموذج توضيحي لتجربة الضيف والمشرفة. رمز QR في النموذج غير حقيقي.</p>
   </div>
   <div class="tks-faq">
-    <div><b>نسي الضيف جواله؟</b><span>تبحث المشرفة عنه بالاسم من رابط البوابة.</span></div>
-    <div><b>جاء عدد أقل من المسموح؟</b><span>تسجّل المشرفة العدد الفعلي قبل الدخول.</span></div>
-    <div><b>هل تُقبل التذكرة مرتين؟</b><span>لا. إن مُسحت مرة ثانية يظهر للمشرفة تنبيه بوقت الدخول الأول.</span></div>
-    <a class="tks-wa" id="tksWa" href="https://wa.me/12167701496?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A3%D9%83%D8%AB%D8%B1%20%D8%B9%D9%86%20%D8%AA%D8%B0%D8%A7%D9%83%D8%B1%20%D8%A7%D9%84%D8%AF%D8%AE%D9%88%D9%84%20%D8%A8%D8%A7%D9%84%D8%A8%D8%A7%D8%B1%D9%83%D9%88%D8%AF" target="_blank" rel="noopener">اسألنا عن التذاكر على واتساب</a>
+    <div><b>نسي الضيف جواله؟</b><span>تبحث المشرفة عنه بالاسم.</span></div>
+    <div><b>هل تُقبل التذكرة مرتين؟</b><span>لا، وتنبّه المشرفة فورًا.</span></div>
+    <a class="tks-wa" id="tksWa" href="https://wa.me/12167701496?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AF%D8%B9%D9%88%D8%A7%D8%AA%20%D8%A8%D8%A8%D8%A7%D8%B1%D9%83%D9%88%D8%AF%20%D8%AF%D8%AE%D9%88%D9%84%D8%8C%20%D9%88%D8%B9%D8%AF%D8%AF%20%D8%A7%D9%84%D8%B6%D9%8A%D9%88%D9%81%20%D8%AA%D9%82%D8%B1%D9%8A%D8%A8%D9%8B%D8%A7%3A%20" target="_blank" rel="noopener">اسألنا عن التذاكر على واتساب</a>
   </div>
 </div>
+</section>
+<section class="snd" id="send" aria-labelledby="sndTitle">
+<div class="snd-in">
+  <details class="snd-d" id="sndD">
+  <summary><span><b id="sndTitle">تريد رفع قائمتك عبر لوحة تحكم ظرف بعد الطلب؟</b><small>ارفعها بملف إكسل من لوحتك، وأرسل لكل ضيف دعوته بضغطة</small></span><i aria-hidden="true">＋</i></summary>
+  <div class="snd-body">
+  <div class="snd-grid">
+    <div class="snd-step">
+      <span class="snd-n">1</span><b>ارفع ملف إكسل</b><span>الاسم وعدد الحضور ورقم الجوال. أو اكتب الأسماء بنفسك.</span>
+      <div class="snd-sheet" aria-hidden="true">
+        <div class="sh-h"><i>الاسم</i><i>العدد</i><i>الجوال</i></div>
+        <div><i>عائلة أبو فهد</i><i>2</i><i>05••••4567</i></div>
+        <div><i>خالد العتيبي</i><i>1</i><i>05••••6543</i></div>
+        <div><i>نورة السالم</i><i>3</i><i>05••••1122</i></div>
+        <span class="sh-f"><bdi dir="ltr">ضيوف-العرس.xlsx</bdi></span>
+      </div>
+    </div>
+    <div class="snd-step">
+      <span class="snd-n">2</span><b>أرسل بضغطة</b><span>بجانب كل اسم زر واتساب، يفتح محادثة الضيف والرسالة جاهزة باسمه ورابط دعوته.</span>
+      <div class="snd-list" aria-hidden="true">
+        <div><span><b>عائلة أبو فهد</b><small>لم يفتح بعد</small></span><em>واتساب</em></div>
+        <div><span><b>خالد العتيبي</b><small class="y">سيحضر · شخص</small></span><em>واتساب</em></div>
+        <div><span><b>نورة السالم</b><small class="s">فتح الدعوة</small></span><em>واتساب</em></div>
+      </div>
+    </div>
+    <div class="snd-step">
+      <span class="snd-n">3</span><b>تابع من لوحتك</b><span>ترى من فتح الدعوة ومن أكد، وعدد الحضور، ثم من دخل القاعة فعلًا.</span>
+      <div class="snd-kpi" aria-hidden="true"><div><b>200</b><small>المدعوون</small></div><div class="g"><b>172</b><small>أكدوا</small></div><div><b>158</b><small>دخلوا</small></div></div>
+    </div>
+  </div>
+  <p class="snd-note">قائمتك كبيرة؟ أرسل لنا الملف، ونرسل الدعوات عنك.</p>
+  </div>
+  </details>
+</div>
+</section>
+<section class="pr" id="prices" aria-labelledby="prTitle">
+  <div class="pr-in">
+    <h2 id="prTitle">اختر باقتك</h2>
+    
+    <div class="pr-grid">
+      <div class="pr-card">
+        <div class="pr-h"><b>المميزة</b><span class="pr-for">لمن يريد القاعة وتأكيد الحضور</span></div>
+        <div class="pr-price"><b>99</b><span>ريال</span></div>
+        <ul>
+          <li>الظرف التفاعلي والقاعة الافتراضية</li>
+                    <li>تأكيد الحضور والتهاني</li>
+          <li>رابط واحد لكل الضيوف</li>
+        </ul>
+        <p class="pr-no">بدون دعوة باسم كل ضيف، وبدون باركود الدخول</p>
+        <a class="pr-btn ghost" href="index.html?order=المميزة" data-pkg="المميزة">اطلب المميزة</a>
+      </div>
+      <div class="pr-card hl">
+        <span class="pr-tag">للأعراس المنظّمة</span>
+        <div class="pr-h"><b>الفاخرة</b><span class="pr-for">لمن يريد إدارة الحفل حتى باب القاعة</span></div>
+        <div class="pr-price"><b>349</b><span>ريال</span></div>
+        <ul>
+          <li>كل ما في المميزة</li>
+          <li>دعوة باسم كل ضيف</li>
+          <li>تذكرة باركود لكل دعوة</li>
+          <li>رابط للمشرفة عند الباب</li>
+          <li>لوحة تحكم كاملة</li>
+        </ul>
+        <a class="pr-btn" href="index.html?order=الفاخرة" data-pkg="الفاخرة">اطلب الفاخرة</a>
+      </div>
+    </div>
+    <p class="pr-pay">دفع آمن عبر <b>Apple Pay</b> <b>Visa</b> <b>Mastercard</b> · والمعاينة بأسمائكم مجانية قبل الدفع</p>
+  </div>
 </section>
 <section class="end">
   <div class="end-in">
     <h2>ليلة عرسك منظّمة من أول دعوة إلى باب القاعة</h2>
-    <p>الباقة الفاخرة 349 ريالًا: دعوة باسم كل ضيف، والقاعة الافتراضية، وتأكيد الحضور، وتذاكر الدخول بالباركود، ولوحة تحكم تتابع فيها من أكد ومن حضر.</p>
-    <div class="end-btns">
-      <a class="end-b1" href="index.html?order=الفاخرة" id="endOrder">اطلب الباقة الفاخرة</a>
-      <a class="end-b2" href="index.html#pricing">قارن الباقات</a>
+        <div class="end-btns">
+      <a class="end-b1" href="tickets.html" id="endOrder">اطلب تذاكر الباركود</a>
+      <button type="button" class="end-b2 js-prev">جرّب ظرفك بأسمائكم مجانًا</button>
     </div>
   </div>
 </section>
@@ -275,6 +404,9 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
   }
 })();
 </script>
-<script>document.getElementById('endOrder').addEventListener('click',function(){if(window.zarfEvent)zarfEvent('barcode_order_click',{});});</script>
+<script>document.querySelectorAll('#tksGo,#endOrder').forEach(function(a){a.addEventListener('click',function(){if(window.zarfEvent)zarfEvent('tickets_tool_click',{from:a.id});});});
+document.querySelectorAll('.tks-tool').forEach(function(a){a.addEventListener('click',function(){if(window.zarfEvent)zarfEvent('tickets_tool_click');});});
+document.querySelectorAll('.pr-btn').forEach(function(a){a.addEventListener('click',function(){if(window.zarfEvent)zarfEvent('barcode_pkg_click',{pkg:a.getAttribute('data-pkg')});});});
+document.getElementById('endOrder').addEventListener('click',function(){if(window.zarfEvent)zarfEvent('barcode_order_click',{});});</script>
 </body>
 </html>
