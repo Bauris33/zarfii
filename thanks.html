@@ -47,9 +47,29 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(a)zarfTrack('contact');},true);
 })();
 </script>
+<script>try{var zm=localStorage.getItem("zarf_mode");if(zm==="light"||(!zm&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches))document.documentElement.setAttribute("data-mode","light")}catch(e){}</script>
+<style id="zmode">html[data-mode="light"],html[data-mode="light"] body{background:#FBFAF8;color:#201E18}
+html[data-mode="light"] .card{background:#F9F8F5;border:1px solid #D3D0C7;border-radius:24px}
+html[data-mode="light"] .icon{border-radius:20px;border:2px solid #8A6418}
+html[data-mode="light"] p{color:#4D485D}
+html[data-mode="light"] .pill{color:#8A6418;border:1px solid #C9C5BA;border-radius:999px}
+html[data-mode="light"] a.p{background:#16171C;color:#FFFFFF}
+html[data-mode="light"] a.s{color:#201E18;border:1px solid #C9C5BA}
+.msw{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;height:32px;padding:2px 12px 2px 2px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid #3A3F55;color:#B4B0C2;font-size:12.5px;font-weight:700;direction:ltr;flex:none}
+.msw-k{width:26px;height:26px;border-radius:50%;background:#E4E1EE;color:#16171C;display:grid;place-items:center}
+.msw-k svg{width:15px;height:15px}
+.msw-sun{display:none}
+.msw-t::after{content:"داكن"}
+html[data-mode="light"] .msw{background:#FFFFFF;border-color:#D0CABA;color:#16171C;padding:2px 2px 2px 12px;flex-direction:row-reverse}
+html[data-mode="light"] .msw-k{background:#16171C;color:#FFFFFF}
+html[data-mode="light"] .msw-moon{display:none}html[data-mode="light"] .msw-sun{display:block}
+html[data-mode="light"] .msw-t::after{content:"فاتح"}
+.msw:focus-visible{outline:2px solid #EBC06B;outline-offset:3px}
+.mrow{display:flex;justify-content:flex-end;width:100%;margin:-22px -10px -6px 0}</style>
 </head>
 <body>
 <main><div class="card">
+<div class="mrow"><button type="button" class="msw" id="mtog" role="switch" aria-checked="false" aria-label="لون الصفحة فاتح"><span class="msw-k"><svg class="msw-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15.5 3.5a8.5 8.5 0 1 0 5 14.6A7 7 0 0 1 15.5 3.5z" fill="currentColor"/><path d="M18 5.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5zM20.5 9.5l.3.7.7.3-.7.3-.3.7-.3-.7-.7-.3.7-.3z" fill="currentColor"/></svg><svg class="msw-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg></span><span class="msw-t"></span></button></div>
 <div class="icon">💌</div>
 <h1>تم الدفع، ووصل طلبك</h1>
 <span class="pill" id="pkg" hidden></span>
@@ -67,5 +87,6 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
   if(window.zarfTrack)zarfTrack('purchase',{pkg:m[0],value:m[1],tx:sid||undefined});
 })();
 </script>
+<script>(function(){var b=document.getElementById('mtog');if(!b)return;var h=document.documentElement;function sync(){var l=h.getAttribute('data-mode')==='light';b.setAttribute('aria-checked',l?'true':'false');b.setAttribute('aria-label',l?'لون الصفحة داكن':'لون الصفحة فاتح');}sync();b.addEventListener('click',function(){var l=h.getAttribute('data-mode')==='light';if(l)h.removeAttribute('data-mode');else h.setAttribute('data-mode','light');try{localStorage.setItem('zarf_mode',l?'dark':'light')}catch(e){}sync();if(window.zarfEvent)try{zarfEvent('mode_toggle',{mode:l?'dark':'light'})}catch(e){}});})();</script>
 </body>
 </html>
