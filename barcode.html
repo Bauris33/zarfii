@@ -151,6 +151,9 @@ a{color:inherit}
 .hx-tag{font-size:12px;font-weight:800;color:#11131B;background:#EBC06B;border-radius:999px;padding:3px 12px}.hx h2{margin:0;font-size:clamp(24px,5.5vw,32px)}.hx p{margin:0;color:#B4B0C2;font-size:16px}.hx-pr{color:#EBC06B!important;font-weight:800}
 .tks-cap{margin:0;font-size:13px;color:#7E7A90;text-align:center}
 .tks-tool{display:flex;align-items:center;gap:10px;align-self:flex-start;font-size:16px;font-weight:700;color:#F3F1EC;text-decoration:none;border-bottom:1px solid rgba(235,192,107,.6);padding:4px 0}.tks-tool b{color:#EBC06B;font-size:22px;line-height:1}
+.sbar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(17,19,27,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid #262A3A}
+.sbar a{max-width:560px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#EBC06B;color:#11131B;border-radius:999px;padding:13px 20px;text-decoration:none;font-weight:800;font-size:16px}
+.sbar a b{font-size:14px;background:rgba(17,19,27,.12);border-radius:999px;padding:3px 10px}
 .tks-trust{margin:2px 0 0;font-size:14px;color:#B4B0C2;text-align:center}
 .tks-faq{display:grid;grid-template-columns:1fr;gap:10px}
 @media(min-width:900px){.tks-faq{grid-template-columns:repeat(2,1fr)}}
@@ -361,6 +364,8 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
     <div><b>من يمسح التذاكر عند الباب؟</b><span>المشرفة من طرفكم، ونعطيها رابط المسح على جوالها دون تطبيق.</span></div>
     <div><b>نسي الضيف جواله؟</b><span>تبحث المشرفة عنه بالاسم.</span></div>
     <div><b>هل تُقبل التذكرة مرتين؟</b><span>لا، وتنبّه المشرفة فورًا.</span></div>
+    <div><b>من يرى أرقام ضيوفي؟</b><span>أنت فقط من لوحتك، ولا نستعملها لأي غرض آخر.</span></div>
+    <div><b>والإنترنت عند الباب؟</b><span>يكفي إنترنت الجوال العادي، والبحث بالاسم بديل سريع.</span></div>
     <a class="tks-wa" id="tksWa" href="https://wa.me/12167701496?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AF%D8%B9%D9%88%D8%A7%D8%AA%20%D8%A8%D8%A8%D8%A7%D8%B1%D9%83%D9%88%D8%AF%20%D8%AF%D8%AE%D9%88%D9%84%D8%8C%20%D9%88%D8%B9%D8%AF%D8%AF%20%D8%A7%D9%84%D8%B6%D9%8A%D9%88%D9%81%20%D8%AA%D9%82%D8%B1%D9%8A%D8%A8%D9%8B%D8%A7%3A%20" target="_blank" rel="noopener">اسألنا عن التذاكر على واتساب</a>
   </div>
 </div>
@@ -402,7 +407,7 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
 <section class="pr" id="prices" aria-labelledby="prTitle">
   <div class="pr-in">
     <h2 id="prTitle">اختر طريقتك</h2>
-    <p class="pr-sub">نفس الدعوة والتذاكر، والفرق: من يرسل الدعوات.</p>
+    <p class="pr-sub">نفس الدعوة والتذاكر، والفرق: من يرسل الدعوات. والمشرفة عند الباب من طرفكم في الطريقتين.</p>
     <div class="pr-grid">
       <div class="pr-card hl">
         <span class="pr-tag">الأريح</span>
@@ -410,9 +415,9 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
         <div class="pr-price"><b>249</b><span>ريال</span></div>
         <ul>
           <li>دعوة وتذكرة باركود باسم كل ضيف</li>
-          <li>نرسل الدعوات من رقم ظرف حتى 300 دعوة</li>
+          <li>نرسل الدعوات من رقم ظرف حتى 300 دعوة (الدعوة لضيف أو عائلة)</li>
           <li>لوحة متابعة: من فتح، ومن أكد، ومن دخل</li>
-          <li>رابط المسح للمشرفة عند الباب</li>
+          <li>رابط مسح لمشرفتكم عند الباب، بلا تطبيق</li>
         </ul>
         <p class="pr-no">ما زاد عن 300 دعوة: 50 هللة للدعوة</p>
         <a class="pr-btn" href="tickets.html?plan=managed" data-pkg="managed">اختر نرسل عنك</a>
@@ -422,9 +427,10 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
         <div class="pr-price"><b>149</b><span>ريال</span></div>
         <ul>
           <li>دعوة وتذكرة باركود باسم كل ضيف</li>
-          <li>رفع القائمة بملف إكسل، وزر واتساب بجانب كل اسم</li>
+          <li>عدد الدعوات مفتوح، ترفعها بملف إكسل</li>
+          <li>زر واتساب بجانب كل اسم، والإرسال من رقمك</li>
           <li>لوحة تحكم كاملة</li>
-          <li>رابط المسح للمشرفة عند الباب</li>
+          <li>رابط مسح لمشرفتكم عند الباب، بلا تطبيق</li>
         </ul>
         <a class="pr-btn ghost" href="tickets.html?plan=self" data-pkg="self">اختر أرسل بنفسك</a>
       </div>
@@ -485,6 +491,7 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
       <a class="end-b1" href="tickets.html" id="endOrder">اصنع تذاكر الباركود</a>
       <button type="button" class="end-b2 js-prev">جرّب ظرفك بأسمائكم مجانًا</button>
     </div>
+    <p class="pr-alt">المعاينة المجانية: ظرفكم بأسمائكم خلال ثوانٍ، بلا دفع ولا رقم جوال.</p>
     <p class="pr-alt" style="margin-top:6px">لا تحتاج باركود؟ <a href="index.html?pkg=المميزة">شاهد المميزة</a></p>
   </div>
 </section>
@@ -543,7 +550,7 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
   BT.forEach(function(b){b.addEventListener('click',function(){var i=+b.dataset.i;clearTimeout(resumeT);go(i,false);ev('ticket_state_change',{state:'step_'+i});resumeT=setTimeout(function(){go((i+1)%SC.length,!RM);},7000);});});
   document.getElementById('tksShow').addEventListener('click',function(){running=true;go(0,!RM);ev('ticket_preview_open',{entry_point:'hero'});P.scrollIntoView({behavior:'smooth',block:'center'});});
   P.addEventListener('pointerdown',function(){clearTimeout(resumeT);clear();resumeT=setTimeout(function(){go((cur+1)%SC.length,!RM);},8000);});
-  SC[0].classList.add('on');
+  SC[0].classList.add('on','m1');
   document.getElementById('tksWa').addEventListener('click',function(){ev('whatsapp_click',{placement:bc?'barcode_hero':'barcode_section'});});
   var seen=false;
   if('IntersectionObserver' in window){
@@ -576,6 +583,15 @@ document.getElementById('endOrder').addEventListener('click',function(){if(windo
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){start();io.disconnect();}},{threshold:.35});io.observe(P);}else start();
   SC[0].classList.add('on');
 })();
+</script>
+<div class="sbar" id="sbar" hidden><a href="tickets.html" id="sbarGo"><span>اصنع تذاكر الباركود</span><b>من 149 ريال</b></a></div>
+<script>
+(function(){var b=document.getElementById('sbar'),h=document.querySelector('.tks-btns'),pr=document.getElementById('prices'),en=document.querySelector('.end');if(!b||!h||!('IntersectionObserver' in window))return;
+var hv=true,pv=false,ev=false;function up(){b.hidden=hv||pv||ev;}
+new IntersectionObserver(function(e){hv=e[0].isIntersecting;up();}).observe(h);
+if(pr)new IntersectionObserver(function(e){pv=e[0].isIntersecting;up();},{threshold:.15}).observe(pr);
+if(en)new IntersectionObserver(function(e){ev=e[0].isIntersecting;up();}).observe(en);
+document.getElementById('sbarGo').addEventListener('click',function(){if(window.zarfEvent)zarfEvent('tickets_tool_click',{from:'sticky'});});})();
 </script>
 </body>
 </html>
