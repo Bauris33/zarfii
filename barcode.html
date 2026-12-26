@@ -75,6 +75,77 @@ a{color:inherit}
 .tks-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%;max-width:360px;background:#1A1D29;border:1px solid #262A3A;border-radius:999px;padding:4px}
 .tks-tabs button{all:unset;cursor:pointer;text-align:center;min-height:44px;border-radius:999px;font-size:15px;font-weight:700;color:#C9C5D6}
 .tks-tabs button[aria-selected="true"]{background:#EBC06B;color:#11131B}
+.ph{padding:0}
+.ph-sc{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:22px 16px;opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease;pointer-events:none}
+.ph-sc.on{opacity:1;transform:none}
+.wa-h{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:10px;padding:16px 14px 10px;background:#141722;border-bottom:1px solid #222637}
+.wa-av{width:34px;height:34px;border-radius:50%;background:#1F1A33;border:1px solid rgba(235,192,107,.5);display:grid;place-items:center}
+.wa-h b{display:block;font-size:15px}.wa-h small{font-size:11px;color:#8C88A0}
+.wa-body{position:absolute;top:62px;left:0;right:0;bottom:0;padding:14px 12px;background:#0E1118;display:flex;flex-direction:column;gap:10px}
+.wa-day{align-self:center;font-size:11px;color:#9E99B3;background:#1A1D29;border-radius:8px;padding:3px 10px}
+.wa-msg{align-self:flex-start;max-width:88%;background:#1C2030;border-radius:4px 16px 16px 16px;padding:10px 12px 0;color:#F3F1EC;font-size:14px;line-height:1.7;opacity:0;transform:translateY(12px) scale(.98);transition:all .45s ease}
+.ph-sc.m1 .wa-msg{opacity:1;transform:none}
+.wa-msg p{margin:0}.wa-ft{display:block;color:#8C88A0;font-size:11px;margin-top:4px}
+.wa-t{display:block;text-align:left;font-size:10px;color:#8C88A0;margin-bottom:6px}
+.wa-btn{position:relative;display:block;text-align:center;border-top:1px solid #2B3043;margin:0 -12px;padding:10px;color:#7FC8F8;font-weight:700;overflow:hidden}
+.tap{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:rgba(235,192,107,.55);opacity:0;transform:scale(.4)}
+.m2 .tap{animation:tapR .7s ease-out 1}
+@keyframes tapR{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(9)}}
+.env3{position:relative;width:240px;height:170px;margin:30px auto 0}
+.env3-back{position:absolute;inset:0;border-radius:12px;background:#3B2A6C}
+.env3-front{position:absolute;left:0;right:0;bottom:0;height:120px;border-radius:0 0 12px 12px;background:linear-gradient(170deg,#5B4396,#46337F);clip-path:polygon(0 0,50% 38%,100% 0,100% 100%,0 100%);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:16px;z-index:3}
+.env3-front small{font-size:11px;color:#D9D2F0}.env3-front b{font-size:17px;color:#fff}
+.env3-flap{position:absolute;left:0;right:0;top:0;height:96px;background:linear-gradient(180deg,#6A51AE,#4E3A8C);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s ease;z-index:4;border-radius:12px 12px 0 0}
+.env3-seal{position:absolute;left:50%;top:72px;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FBDF97,#E0A846);display:grid;place-items:center;z-index:5;transition:opacity .3s ease,transform .3s ease;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.env3-card{position:absolute;left:14px;right:14px;top:10px;height:150px;background:#FFF9EE;color:#2A1A08;border-radius:10px;outline:1px solid #D4AF6A;outline-offset:-5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;z-index:2;transition:transform .8s cubic-bezier(.2,.8,.2,1) .25s}
+.env3-card img{width:40px;height:auto}.env3-card small{font-size:11px;color:#A77932;font-weight:700}.env3-card b{font-size:18px}.env3-card span{font-size:11px;color:#7A6A55}
+.m2 .env3-seal{opacity:0;transform:scale(.6)}
+.m2 .env3-flap{transform:rotateX(180deg);z-index:1}
+.m2 .env3-card{transform:translateY(-118px)}
+.ph-cap{margin:46px 0 0;text-align:center;font-size:13px;color:#B4B0C2}
+.rs{background:#FFF9EE;color:#2A1A08;border-radius:20px;outline:1px solid #D4AF6A;outline-offset:-6px;padding:22px 16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.rs b{font-size:20px}.rs>span{font-size:13px;color:#7A6A55}
+.rs-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:8px}
+.rs-btns span{position:relative;overflow:hidden;border-radius:999px;padding:10px;font-weight:800;font-size:15px}
+.rs-yes{background:#1E8F5A;color:#fff}.rs-no{border:1px solid #CDBB9A;color:#7A6A55}
+.rs-done{display:none;flex-direction:column;gap:2px;font-weight:800;color:#1E8F5A;font-size:17px;margin-top:6px}
+.rs-done small{font-weight:400;font-size:12px;color:#7A6A55}
+.m3 .rs-btns{display:none}.m3 .rs-done{display:flex;animation:tksIn .35s ease}
+.ph-chip{align-self:center;font-size:12px;font-weight:800;color:#11131B;background:#EBC06B;border-radius:999px;padding:4px 12px}
+.ph-sc[data-sc="4"] .tks-ok{animation:none}
+.ph-sc.on[data-sc="4"] .tks-ok{animation:okIn .5s ease .2s both}
+@keyframes okIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+.ph-steps{display:flex;gap:4px;width:100%;max-width:360px;justify-content:center}
+.ph-steps button{all:unset;cursor:pointer;flex:1;text-align:center;font-size:12px;font-weight:700;color:#7E7A90;padding:8px 0 0;border-top:3px solid #262A3A}
+.ph-steps button[aria-selected="true"]{color:#EBC06B;border-top-color:#EBC06B}
+.ph-steps button:focus-visible{outline:2px solid #FFF0C9;outline-offset:3px}
+@media (prefers-reduced-motion: reduce){.ph-sc,.wa-msg,.env3-flap,.env3-card{transition:none}.tap{display:none}}
+.hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hl{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,20,.55) 0%,rgba(10,8,20,0) 28%,rgba(10,8,20,0) 45%,rgba(10,8,20,.85) 100%);display:flex;flex-direction:column;padding:22px 14px 16px;gap:10px;opacity:0;transition:opacity .8s ease}
+.m1 .hl{opacity:1}
+.hl-top{text-align:center;display:flex;flex-direction:column;padding-top:6px}
+.hl-top small{font-size:11px;color:#F3EBD8;letter-spacing:.5px;text-shadow:0 1px 6px rgba(0,0,0,.6)}.hl-top b{font-size:22px;color:#F6D58E;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.hl-dove{position:absolute;top:40%;right:-100px;width:90px;opacity:0;z-index:3}
+.m0 .hl-dove{animation:dvFly 2.2s ease-in-out 1 forwards}
+@keyframes dvFly{0%{opacity:0;transform:translate(0,30px)}15%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translate(-300px,-120px) scale(.6)}}
+.hl-w{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:8px}
+.hl-w p{margin:0;background:rgba(20,16,36,.72);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border:1px solid rgba(235,192,107,.35);border-radius:14px;padding:8px 10px;font-size:13px;line-height:1.6;color:#EEE9FA;opacity:0;transform:translateY(8px);transition:all .5s ease}
+.hl-w p b{display:block;font-size:11px;color:#EBC06B}
+.m1 .hl-w p:nth-child(1){opacity:1;transform:none;transition-delay:.5s}.m1 .hl-w p:nth-child(2){opacity:1;transform:none;transition-delay:1s}
+.hl-new{display:none!important}.m3 .hl-new{display:block!important;opacity:1!important;transform:none!important;border-color:#EBC06B!important}
+.hl-in{display:flex;align-items:center;gap:8px;background:rgba(14,13,26,.9);border:1px solid #3A3560;border-radius:999px;padding:6px 6px 6px 12px}
+.hl-tx{flex:1;font-size:12.5px;color:#F3F1EC;white-space:nowrap;overflow:hidden;max-width:0;transition:max-width 1.3s steps(30,end)}
+.hl-ph{font-size:12.5px;color:#7E7A90;flex:1}.m2 .hl-ph,.m3 .hl-ph{display:none}
+.m2 .hl-tx{max-width:100%}.m3 .hl-tx{max-width:0;transition:none}
+.hl-in i{font-style:normal;font-size:12px;font-weight:800;background:#EBC06B;color:#16112A;border-radius:999px;padding:6px 12px;position:relative;overflow:hidden}
+.m3 .hl-in i .tap{animation:tapR .7s ease-out 1}
+.hp{background:#11131B;border-radius:18px;border:1px solid #262A3A;padding:14px;display:flex;flex-direction:column;gap:10px;color:#F3F1EC}
+.hp-h{display:flex;justify-content:space-between;align-items:center}.hp-h b{font-size:15px}.hp-h span{font-size:11px;color:#11131B;background:#EBC06B;border-radius:999px;padding:2px 8px;font-weight:800}
+.hp p{margin:0;font-size:13px;line-height:1.6;background:#171A25;border:1px solid #262A3A;border-radius:12px;padding:8px 10px}.hp p b{display:block;font-size:11px;color:#EBC06B}
+.hp p.nw{border-color:#EBC06B;animation:tksIn .4s ease .3s both}
+
+.hx{border-top:1px solid #242838}.hx-in{max-width:960px;margin:0 auto;padding:48px 20px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.hx-tag{font-size:12px;font-weight:800;color:#11131B;background:#EBC06B;border-radius:999px;padding:3px 12px}.hx h2{margin:0;font-size:clamp(24px,5.5vw,32px)}.hx p{margin:0;color:#B4B0C2;font-size:16px}.hx-pr{color:#EBC06B!important;font-weight:800}
 .tks-cap{margin:0;font-size:13px;color:#7E7A90;text-align:center}
 .tks-tool{display:flex;align-items:center;gap:10px;align-self:flex-start;font-size:16px;font-weight:700;color:#F3F1EC;text-decoration:none;border-bottom:1px solid rgba(235,192,107,.6);padding:4px 0}.tks-tool b{color:#EBC06B;font-size:22px;line-height:1}
 .tks-trust{margin:2px 0 0;font-size:14px;color:#B4B0C2;text-align:center}
@@ -230,13 +301,29 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
     <p class="tks-trust">جاهزة في نفس اليوم أو تسترد مالك · تعاين التذكرة قبل الدفع</p>
   </div>
   <div class="tks-vis">
-    <div class="tks-phone" id="tksPhone">
-      <div class="tks-st" data-st="before_event" hidden>
-        <div class="tks-env"><span class="tks-seal" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><g fill="#2A1A08"><rect x="3" y="9" width="2.2" height="6" rx="1.1"/><rect x="7.2" y="6" width="2.2" height="12" rx="1.1"/><rect x="11.4" y="3.5" width="2.2" height="17" rx="1.1"/><rect x="15.6" y="6" width="2.2" height="12" rx="1.1"/><rect x="19.8" y="9" width="2.2" height="6" rx="1.1"/></g></svg></span><small>إلى: عائلة أبو فهد</small><b>زواج فيصل ونوف</b><span>الخميس 14 يناير · 8:00 مساءً</span><span>قاعة الياسمين · الرياض</span></div>
-        <div class="tks-row2"><span>تأكيد الحضور</span><span>موقع القاعة</span></div>
-        <p class="tks-soon">تذكرتك تظهر هنا قبل الحفل بيوم</p>
+    <div class="tks-phone ph" id="tksPhone" aria-label="عرض متحرك لرحلة الدعوة على جوال الضيف" role="img">
+      <div class="ph-sc" data-sc="0">
+        <div class="wa-h"><span class="wa-av"><svg viewBox="0 0 24 24" width="18" height="18"><rect x="2.5" y="5" width="19" height="14" rx="3" fill="none" stroke="#EBC06B" stroke-width="2"/><path d="M3.5 7l8.5 6 8.5-6" fill="none" stroke="#EBC06B" stroke-width="2"/></svg></span><span><b>ظرف</b><small>حساب أعمال</small></span></div>
+        <div class="wa-body"><span class="wa-day">اليوم</span>
+          <div class="wa-msg"><p>حيّاك الله يا <b>أبو فهد</b> 🤍</p><p>يسعدنا دعوتك لحضور زواج <b>فيصل ونوف</b>.</p><small class="wa-ft">ظرف · دعوات تفاعلية</small><span class="wa-t">8:05 م</span><span class="wa-btn">افتح دعوتك<i class="tap"></i></span></div>
+        </div>
       </div>
-      <div class="tks-st" data-st="ticket">
+      <div class="ph-sc" data-sc="1">
+        <div class="env3">
+          <div class="env3-card"><img src="dove-idle.webp" alt="" width="54" height="54"><small>دعوة زفاف</small><b>فيصل ونوف</b><span>الخميس 14 يناير · 8:00 مساءً</span><span>قاعة الياسمين · الرياض</span></div>
+          <div class="env3-back"></div><div class="env3-front"><small>إلى</small><b>عائلة أبو فهد</b></div>
+          <div class="env3-flap"></div><span class="env3-seal"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><g fill="#2A1A08"><rect x="3" y="9" width="2.2" height="6" rx="1.1"/><rect x="7.2" y="6" width="2.2" height="12" rx="1.1"/><rect x="11.4" y="3.5" width="2.2" height="17" rx="1.1"/><rect x="15.6" y="6" width="2.2" height="12" rx="1.1"/><rect x="19.8" y="9" width="2.2" height="6" rx="1.1"/></g></svg></span>
+        </div>
+        <p class="ph-cap">ظرف باسم ضيفك، يُفتح بلمسة</p>
+      </div>
+      <div class="ph-sc" data-sc="2">
+        <div class="rs"><img src="dove-idle.webp" alt="" width="46" height="46"><b>هل ستشرّفوننا؟</b><span>عائلة أبو فهد · شخصان</span>
+          <div class="rs-btns"><span class="rs-yes">سأحضر<i class="tap"></i></span><span class="rs-no">أعتذر</span></div>
+          <div class="rs-done">✓ تم تأكيد حضوركم<small>وصل الخبر لصاحب الحفل</small></div>
+        </div>
+      </div>
+      <div class="ph-sc" data-sc="3">
+        <span class="ph-chip">قبل الحفل بيوم</span>
         <div class="tks-card">
           <small class="tks-k">تذكرة دخول</small>
           <b class="tks-name">عائلة أبو فهد</b>
@@ -247,24 +334,24 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
           <span class="tks-hint">ارفع إضاءة الشاشة عند البوابة</span>
           <span class="tks-sig">zarfii.com</span>
         </div>
+      
       </div>
-      <div class="tks-st" data-st="gate" hidden>
+      <div class="ph-sc" data-sc="4">
         <div class="tks-gate">
-          <span class="tks-gk">بوابة الدخول</span>
-          <div class="tks-ok"><small>صالح للدخول</small><b>عائلة أبو فهد</b><span>المسموح: شخصان</span>
-            <div class="tks-step" aria-hidden="true"><i>−</i><b>2</b><i>+</i></div>
-            <div class="tks-go">تسجيل الدخول</div></div>
-          <div class="tks-warn"><small>إن مُسحت مرة ثانية</small><span>دخل مسبقاً الساعة 8:14 م</span></div>
+          <span class="tks-gk">بوابة الدخول · جوال المشرفة</span>
+          <div class="tks-ok"><small>✓ صالح للدخول</small><b>عائلة أبو فهد</b><span>دخل 2 من 2</span></div>
           <span class="tks-find">أو البحث بالاسم</span>
         </div>
       </div>
     </div>
-    <div class="tks-tabs" role="tablist" aria-label="مراحل التذكرة">
-      <button type="button" role="tab" data-go="before_event" aria-selected="false">قبل الحفل</button>
-      <button type="button" role="tab" data-go="ticket" aria-selected="true">تذكرة الدخول</button>
-      <button type="button" role="tab" data-go="gate" aria-selected="false">عند الباب</button>
+    <div class="ph-steps" role="tablist" aria-label="مراحل الدعوة">
+      <button type="button" data-i="0" aria-selected="true">الدعوة</button>
+      <button type="button" data-i="1" aria-selected="false">الظرف</button>
+      <button type="button" data-i="2" aria-selected="false">التأكيد</button>
+      <button type="button" data-i="3" aria-selected="false">التذكرة</button>
+      <button type="button" data-i="4" aria-selected="false">الباب</button>
     </div>
-    <p class="tks-cap">نموذج توضيحي لتجربة الضيف والمشرفة. رمز QR في النموذج غير حقيقي.</p>
+    <p class="tks-cap">نموذج توضيحي. رمز QR فيه غير حقيقي.</p>
   </div>
   <div class="tks-faq">
     <div><b>من يمسح التذاكر عند الباب؟</b><span>المشرفة من طرفكم، ونعطيها رابط المسح على جوالها دون تطبيق.</span></div>
@@ -339,8 +426,52 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
       </div>
     </div>
     <p class="pr-pay">دفع آمن عبر <b>Apple Pay</b> <b>Visa</b> <b>Mastercard</b> · جاهزة في نفس اليوم أو تسترد مالك</p>
+    <p class="pr-alt">أضف القاعة الافتراضية لأي طريقة بـ49 ريال · <a href="#hall">شاهدها</a></p>
     <p class="pr-alt">تحتاج القاعة وتأكيد الحضور فقط بدون باركود؟ <a href="index.html?pkg=المميزة">المميزة بـ99 ريال</a></p>
   </div>
+</section>
+<section class="hx" id="hall" aria-labelledby="hxTitle">
+<div class="hx-in">
+  <span class="hx-tag">إضافة اختيارية</span>
+  <h2 id="hxTitle">ضيوفك يشاركونك الليلة</h2>
+  <p>قاعة افتراضية باسمكم، يدخلها ضيوفكم ويتركون تهانيهم.</p>
+  <p class="hx-pr">+ 49 ريال لأي طريقة</p>
+  <div class="tks-phone ph" id="hallPhone" role="img" aria-label="عرض متحرك لدعوة الضيوف إلى القاعة الافتراضية">
+    <div class="ph-sc" data-sc="0">
+      <div class="wa-h"><span class="wa-av"><svg viewBox="0 0 24 24" width="18" height="18"><rect x="2.5" y="5" width="19" height="14" rx="3" fill="none" stroke="#EBC06B" stroke-width="2"/><path d="M3.5 7l8.5 6 8.5-6" fill="none" stroke="#EBC06B" stroke-width="2"/></svg></span><span><b>ظرف</b><small>حساب أعمال</small></span></div>
+      <div class="wa-body"><span class="wa-day">ليلة الحفل</span>
+        <div class="wa-msg"><p><b>فيصل ونوف</b> يدعوانكم لمشاركة أجواء ليلتهم في قاعتهم الافتراضية ✨</p><small class="wa-ft">اترك تهنئتك، وشاهد تهاني الأحباب</small><span class="wa-t">7:30 م</span><span class="wa-btn">ادخل القاعة<i class="tap"></i></span></div>
+      </div>
+    </div>
+    <div class="ph-sc" data-sc="1">
+      <video class="hv" src="hall-open.mp4" poster="hall-door.jpg" muted playsinline preload="auto"></video>
+      <img class="hl-dove" src="dove-fly.webp" alt="" width="90" height="90">
+      <div class="hl">
+        <div class="hl-top"><small>قاعة</small><b>فيصل ونوف</b></div>
+        <div class="hl-w">
+          <p><b>أم سعد</b>ألف مبروك، الله يسعدكم 🤍</p>
+          <p><b>خالد</b>بالرفاه والبنين يا فيصل</p>
+          <p class="hl-new"><b>عائلة أبو فهد</b>مبروك يا فيصل ونوف، الله يتمم بخير</p>
+        </div>
+        <div class="hl-in"><span class="hl-ph">اكتب تهنئتك…</span><span class="hl-tx">مبروك يا فيصل ونوف، الله يتمم بخير</span><i>إرسال<b class="tap"></b></i></div>
+      </div>
+    </div>
+    <div class="ph-sc" data-sc="2">
+      <div class="hp">
+        <div class="hp-h"><b>التهاني</b><span>جديدة</span></div>
+        <p class="nw"><b>عائلة أبو فهد</b>مبروك يا فيصل ونوف، الله يتمم بخير</p>
+        <p><b>خالد</b>بالرفاه والبنين يا فيصل</p>
+        <p><b>أم سعد</b>ألف مبروك، الله يسعدكم 🤍</p>
+      </div>
+      <p class="ph-cap" style="margin-top:6px">وتصلكم كل تهنئة في لوحتكم</p>
+    </div>
+  </div>
+  <div class="ph-steps hx-steps" role="tablist" aria-label="مراحل القاعة">
+    <button type="button" data-i="0" aria-selected="true">الرسالة</button>
+    <button type="button" data-i="1" aria-selected="false">دخول القاعة</button>
+    <button type="button" data-i="2" aria-selected="false">لوحتكم</button>
+  </div>
+</div>
 </section>
 <section class="end">
   <div class="end-in">
@@ -389,28 +520,54 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
   var S=document.getElementById('tickets');if(!S)return;
   var ev=function(n,p){if(window.zarfEvent)zarfEvent(n,p||{});};
   var bc=true;
-  var tabs=S.querySelectorAll('.tks-tabs [data-go]'),auto=null,touched=false;
-  function show(st,user){
-    S.querySelectorAll('.tks-st').forEach(function(x){x.hidden=x.dataset.st!==st;});
-    tabs.forEach(function(b){b.setAttribute('aria-selected',b.dataset.go===st?'true':'false');});
-    if(st==='ticket'){var sc=S.querySelector('.tks-scan');sc.classList.remove('run');void sc.offsetWidth;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)sc.classList.add('run');}
-    if(user){touched=true;clearTimeout(auto);ev('ticket_state_change',{state:st});}
+  var P=document.getElementById('tksPhone'),SC=P.querySelectorAll('.ph-sc'),BT=S.querySelectorAll('.ph-steps button');
+  var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,T=[],cur=-1,paused=false,resumeT=null,running=false;
+  var PLAN=[[0,[[350,'m1'],[2500,'m2']],3300],[1,[[700,'m2']],3600],[2,[[1300,'m2'],[1800,'m3']],3200],[3,[[500,'scan']],3200],[4,[],2800]];
+  function clear(){T.forEach(clearTimeout);T=[];}
+  function go(i,loop){
+    clear();cur=i;
+    SC.forEach(function(x,k){x.classList.toggle('on',k===i);x.classList.remove('m1','m2','m3');});
+    BT.forEach(function(b,k){b.setAttribute('aria-selected',k===i?'true':'false');});
+    var sc=SC[i],step=PLAN[i];
+    if(RM){sc.classList.add('m1','m2','m3');return;}
+    step[1].forEach(function(m){T.push(setTimeout(function(){if(m[1]==='scan'){var q=sc.querySelector('.tks-scan');if(q){q.classList.remove('run');void q.offsetWidth;q.classList.add('run');}}else sc.classList.add(m[1]);},m[0]));});
+    if(loop)T.push(setTimeout(function(){go((i+1)%SC.length,true);},step[2]));
   }
-  tabs.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.go,true);if(b.dataset.go==='ticket')ev('ticket_preview_open',{entry_point:'tab'});});});
-  document.getElementById('tksShow').addEventListener('click',function(){show('ticket',true);ev('ticket_preview_open',{entry_point:'hero'});document.getElementById('tksPhone').scrollIntoView({behavior:'smooth',block:'center'});});
+  function start(){if(running)return;running=true;go(0,!RM);}
+  BT.forEach(function(b){b.addEventListener('click',function(){var i=+b.dataset.i;clearTimeout(resumeT);go(i,false);ev('ticket_state_change',{state:'step_'+i});resumeT=setTimeout(function(){go((i+1)%SC.length,!RM);},7000);});});
+  document.getElementById('tksShow').addEventListener('click',function(){running=true;go(0,!RM);ev('ticket_preview_open',{entry_point:'hero'});P.scrollIntoView({behavior:'smooth',block:'center'});});
+  SC[0].classList.add('on');
   document.getElementById('tksWa').addEventListener('click',function(){ev('whatsapp_click',{placement:bc?'barcode_hero':'barcode_section'});});
   var seen=false;
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!seen){seen=true;io.disconnect();
       try{if(!sessionStorage.getItem('ztkv')){sessionStorage.setItem('ztkv','1');ev('ticket_preview_view',{});}}catch(x){ev('ticket_preview_view',{});}
-      if(!bc)auto=setTimeout(function(){if(!touched)show('ticket');},2000);}});},{threshold:.35});
+      start();}});},{threshold:.35});
     io.observe(document.getElementById('tksPhone'));
-  }
+  }else start();
 })();
 </script>
 <script>document.querySelectorAll('#tksGo,#endOrder').forEach(function(a){a.addEventListener('click',function(){if(window.zarfEvent)zarfEvent('tickets_tool_click',{from:a.id});});});
 document.querySelectorAll('.tks-tool').forEach(function(a){a.addEventListener('click',function(){if(window.zarfEvent)zarfEvent('tickets_tool_click');});});
 document.querySelectorAll('.pr-btn').forEach(function(a){a.addEventListener('click',function(){if(window.zarfEvent)zarfEvent('barcode_pkg_click',{pkg:a.getAttribute('data-pkg')});});});
 document.getElementById('endOrder').addEventListener('click',function(){if(window.zarfEvent)zarfEvent('barcode_order_click',{});});</script>
+<script>
+(function(){
+  var P=document.getElementById('hallPhone'),SC=P.querySelectorAll('.ph-sc'),BT=document.querySelectorAll('.hx-steps button');
+  var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,T=[],resumeT=null;
+  var PLAN=[[[350,'m1'],[2400,'m2']],[[0,'m0'],[4300,'m1'],[6400,'m2'],[8000,'m3']],[]],DUR=[3200,10000,3400];
+  function go(i,loop){T.forEach(clearTimeout);T=[];
+    SC.forEach(function(x,k){x.classList.toggle('on',k===i);x.classList.remove('m0','m1','m2','m3');});
+    var V=P.querySelector('.hv');if(V){try{V.pause();V.currentTime=0;if(i===1&&!RM){var pr=V.play();if(pr&&pr.catch)pr.catch(function(){});}}catch(e){}}
+    BT.forEach(function(b,k){b.setAttribute('aria-selected',k===i?'true':'false');});
+    var sc=SC[i];if(RM){sc.classList.add('m1','m3');if(i===1&&V){try{V.currentTime=4.9;}catch(e){}}return;}
+    PLAN[i].forEach(function(m){T.push(setTimeout(function(){sc.classList.add(m[1]);},m[0]));});
+    if(loop)T.push(setTimeout(function(){go((i+1)%SC.length,true);},DUR[i]));}
+  BT.forEach(function(b){b.addEventListener('click',function(){var i=+b.dataset.i;clearTimeout(resumeT);go(i,false);resumeT=setTimeout(function(){go((i+1)%SC.length,!RM);},Math.max(7000,DUR[i]));});});
+  var started=false;function start(){if(!started){started=true;go(0,!RM);}}
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){start();io.disconnect();}},{threshold:.35});io.observe(P);}else start();
+  SC[0].classList.add('on');
+})();
+</script>
 </body>
 </html>
