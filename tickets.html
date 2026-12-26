@@ -192,10 +192,10 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
   <section class="card" data-s="4" id="s4">
     <h2><span class="num">4</span>من يرسل الدعوات؟</h2><p class="sub" id="sumSub">نفس الدعوة والتذاكر، والفرق في الإرسال.</p>
     <div class="plans" role="radiogroup" aria-label="طريقة الإرسال">
-      <button type="button" class="plan" role="radio" data-p="managed" data-v="349" aria-checked="true"><span class="pt"><b>نرسل عنك</b><em>الأريح</em></span><span class="pd">نرسل الدعوات من رقم ظرف حتى 300 دعوة، ولك لوحة متابعة.</span><span class="pp">349 ريال</span></button>
-      <button type="button" class="plan" role="radio" data-p="self" data-v="249" aria-checked="false"><span class="pt"><b>أرسل بنفسك</b></span><span class="pd">ترسل كل دعوة بضغطة واتساب من لوحتك.</span><span class="pp">249 ريال</span></button>
+      <button type="button" class="plan" role="radio" data-p="managed" data-v="249" aria-checked="true"><span class="pt"><b>نرسل عنك</b><em>الأريح</em></span><span class="pd">نرسل الدعوات من رقم ظرف حتى 300 دعوة، ولك لوحة متابعة.</span><span class="pp">249 ريال</span></button>
+      <button type="button" class="plan" role="radio" data-p="self" data-v="149" aria-checked="false"><span class="pt"><b>أرسل بنفسك</b></span><span class="pd">ترسل كل دعوة بضغطة واتساب من لوحتك.</span><span class="pp">149 ريال</span></button>
     </div>
-    <label class="addon"><input type="checkbox" id="hallOn"><span><b>القاعة الافتراضية</b><small>ترحيب صوتي وزفّة، وتهاني ضيوفكم</small></span><em>+49 ريال</em></label>
+    <label class="addon"><input type="checkbox" id="hallOn"><span><b>القاعة الافتراضية</b><small>ترحيب صوتي وزفّة، وتهاني ضيوفكم</small></span><em>+79 ريال</em></label>
     <ul class="inc">
       <li id="incT">دعوة باسم كل ضيف، وتذكرة باركود لكل دعوة</li>
       <li>الظرف التفاعلي وتأكيد الحضور</li>
@@ -203,10 +203,10 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
       <li id="incS">نرسل الدعوات عنك من رقم ظرف</li>
     </ul>
     <p class="note" id="xtra" hidden></p>
-    <div class="sum"><span>الإجمالي</span><b id="tot">349 ريال</b></div>
+    <div class="sum"><span>الإجمالي</span><b id="tot">249 ريال</b></div>
     <label style="margin-top:14px">رقم واتساب للتواصل معك<input id="ph" type="tel" inputmode="tel" maxlength="16" placeholder="05xxxxxxxx" dir="ltr"></label>
     <p class="err" id="err" hidden></p>
-    <button type="button" class="go" id="go">جهّز التذاكر · 349 ريال</button>
+    <button type="button" class="go" id="go">جهّز التذاكر · 249 ريال</button>
     <div class="pay">دفع آمن عبر <i>Apple Pay</i><i>Visa</i><i>Mastercard</i></div>
     <p class="note">جاهزة في نفس اليوم، أو تسترد مالك.</p>
   </section>
@@ -218,7 +218,7 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
 </main>
 
 <div class="bar"><div class="bar-in">
-  <div class="info"><b id="bI">0 تذكرة</b><span id="bP">نرسل عنك · 349 ريال</span></div>
+  <div class="info"><b id="bI">0 تذكرة</b><span id="bP">نرسل عنك · 249 ريال</span></div>
   <button type="button" class="nx" id="nx">جهّز التذاكر</button>
 </div></div>
 
@@ -303,8 +303,8 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
   }
 
   var guests=[],theme='classic',seen={},plan=/plan=self/.test(location.search)?'self':'managed';
-  var PL={managed:{v:349,n:'نرسل عنك',pk:'باركود · نرسل عنك'},self:{v:249,n:'أرسل بنفسك',pk:'باركود · أرسل بنفسك'}};
-  function price(){var p=PL[plan].v+($('hallOn')&&$('hallOn').checked?49:0);if(plan==='managed'&&guests.length>300)p+=Math.ceil((guests.length-300)*0.5);return p;}
+  var PL={managed:{v:249,n:'نرسل عنك',pk:'باركود · نرسل عنك'},self:{v:149,n:'أرسل بنفسك',pk:'باركود · أرسل بنفسك'}};
+  function price(){var p=PL[plan].v+($('hallOn')&&$('hallOn').checked?79:0);if(plan==='managed'&&guests.length>300)p+=Math.ceil((guests.length-300)*0.5);return p;}
   function ev(n,p){try{if(window.zarfEvent)zarfEvent(n,p||{});}catch(e){}}
   function ppl(n){return n===1?'لشخص واحد':n===2?'لشخصين':n<=10?'لـ'+n+' أشخاص':'لـ'+n+' شخصًا';}
   function couple(){var g=$('g').value.trim(),b=$('br').value.trim();return g&&b?g+' و'+b:(g||b||'فيصل ونوف');}
@@ -359,7 +359,7 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
     (api&&api.indexOf('http')===0?fetch(api,{method:'POST',body:JSON.stringify(body)}).then(function(r){return r.json();}):Promise.reject())
       .then(function(d){if(!d||!d.ok)throw 0;
         try{window.dispatchEvent(new CustomEvent('zarf:lead',{detail:{pkg:PL[plan].pk+($('hallOn').checked?' + القاعة':''),value:price()}}));}catch(x){}
-        var PY=window.ZARF_PAY||{},hk=$('hallOn').checked?'_hall':'',pay=guests.length>300&&plan==='managed'?'':(plan==='self'?PY['tk:self'+hk]:(PY['tk:managed'+hk]||(hk?'':PY['occ:الفاخرة'])));
+        var PY=window.ZARF_PAY||{},hk=$('hallOn').checked?'_hall':'',pay=guests.length>300&&plan==='managed'?'':(plan==='self'?PY['tk:self'+hk]:PY['tk:managed'+hk]);
         if(pay&&pay.indexOf('https://')===0){var go=pay+(pay.indexOf('?')<0?'?':'&')+'client_reference_id='+encodeURIComponent(d.id);setTimeout(function(){location.href=go;},600);return;}
         $('s4').innerHTML='<h2>وصلنا طلبك ✓</h2><p class="sub">سنراسلك على واتساب خلال دقائق لإكمال الدفع وتجهيز تذاكرك.</p>';document.querySelector('.bar').hidden=true;})
       .catch(function(){bad('err','تعذّر الإرسال، حاول مرة أخرى أو راسلنا عبر واتساب.');$('go').removeAttribute('aria-disabled');render();});
