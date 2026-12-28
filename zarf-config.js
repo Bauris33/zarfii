@@ -1,6 +1,9 @@
 // رابط خادم ظرف على Cloudflare
 window.ZARF_API = 'https://zarf.varux.workers.dev/';
 
+// التجربة المجانية على واتساب: اجعلها true بعد اعتماد قالب zarf_trial وإضافة WA_TOKEN وWA_PHONE_ID في Cloudflare.
+window.ZARF_TRIAL = false;
+
 // روابط الدفع من Stripe لكل باقة. ضع الرابط بين علامتي التنصيص.
 // إن بقي الرابط فارغاً، يُحفظ الطلب ويظهر للزبون أننا سنراسله على واتساب.
 window.ZARF_PAY = {
@@ -9,5 +12,10 @@ window.ZARF_PAY = {
   'occ:الفاخرة': 'https://buy.stripe.com/cNi8wPgJi0B1b3n4Bl4Ni0f',
   'biz:الأساسية': '',
   'biz:المميزة': '',
-  'biz:الفاخرة': ''
+  'biz:الفاخرة': '',
+  // تذاكر الباركود (صفحة tickets.html)
+  'tk:self': '',
+  'tk:self_hall': '',
+  'tk:managed': '',
+  'tk:managed_hall': ''
 };

@@ -459,6 +459,36 @@ html[data-mode="light"] .zn-more{color:#77736A}
 html[data-mode="light"] .tks-free{color:#8A6418}
 .pr-tot{margin:6px 0 0;font-size:14px;color:#B4B0C2;text-align:center}
 html[data-mode="light"] .pr-tot{color:#4D485D}
+
+.tks-trial{all:unset;cursor:pointer;box-sizing:border-box;display:block;width:100%;max-width:420px;margin:4px auto 0;padding:13px 18px;border-radius:999px;border:1.5px solid #25D366;color:#34D27B;font-weight:800;font-size:16px;text-align:center}
+.tks-trial[hidden]{display:none}
+.trl{position:fixed;inset:0;z-index:9500;display:flex;align-items:flex-end;justify-content:center}
+.trl[hidden]{display:none}
+.trl-bg{position:absolute;inset:0;background:rgba(5,6,10,.6)}
+.trl-p{position:relative;width:100%;max-width:440px;background:#171A24;border:1px solid #2A2E3E;border-radius:24px 24px 0 0;padding:26px 22px 22px;color:#F3F1EC;max-height:92vh;overflow:auto;box-sizing:border-box}
+@media(min-width:700px){.trl{align-items:center}.trl-p{border-radius:24px}}
+.trl-x{position:absolute;top:14px;left:14px;width:36px;height:36px;border-radius:10px;border:1px solid #2E3244;background:transparent;color:#F3F1EC;cursor:pointer}
+.trl-p h3{margin:0 0 8px;font-size:22px;font-weight:800}
+.trl-s{margin:0 0 18px;color:#B4B0C2;font-size:15px;line-height:1.7}
+.trl-l{display:block;font-size:14px;font-weight:700;margin:0 0 6px}
+.trl-l span{font-weight:400;color:#8C88A0}
+.trl-i{display:block;width:100%;box-sizing:border-box;margin:0 0 14px;padding:13px 14px;border-radius:12px;border:1px solid #2E3244;background:#0F1118;color:#F3F1EC;font:inherit;font-size:16px}
+.trl-i:focus{outline:2px solid #EBC06B;outline-offset:1px}
+.trl-c{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#CFCCD9;margin:2px 0 14px;line-height:1.6}
+.trl-c input{width:18px;height:18px;margin-top:2px;accent-color:#25D366;flex:none}
+.trl-e{margin:0 0 12px;color:#FF8A80;font-size:14px}
+.trl-b{display:block;width:100%;box-sizing:border-box;padding:15px;border:0;border-radius:999px;background:#25D366;color:#06210F;font-weight:800;font-size:17px;font-family:inherit;text-align:center;text-decoration:none;cursor:pointer}
+.trl-b[aria-disabled="true"]{opacity:.6;pointer-events:none}
+.trl-n{margin:10px 0 0;text-align:center;font-size:12.5px;color:#8C88A0}
+.trl-ok{width:56px;height:56px;border-radius:50%;background:rgba(37,211,102,.15);color:#34D27B;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;margin:0 0 14px}
+html[data-mode="light"] .tks-trial{color:#13803F;border-color:#1FA855}
+html[data-mode="light"] .trl-p{background:#fff;border-color:#E6E2D8;color:#16171C}
+html[data-mode="light"] .trl-x{border-color:#E1DDD3;color:#16171C}
+html[data-mode="light"] .trl-s{color:#5F5B53}
+html[data-mode="light"] .trl-l span,html[data-mode="light"] .trl-n{color:#77736A}
+html[data-mode="light"] .trl-i{background:#FAF8F3;border-color:#DDD8CC;color:#16171C}
+html[data-mode="light"] .trl-c{color:#3B3832}
+html[data-mode="light"] .trl-e{color:#B3261E}
 </style>
 </head>
 <body>
@@ -496,7 +526,8 @@ html[data-mode="light"] .pr-tot{color:#4D485D}
       <button type="button" class="tks-b2" id="tksShow">شاهد كيف تعمل التذكرة</button>
     </div>
     <p class="tks-trust">جاهزة في نفس اليوم أو تسترد مالك · تعاين التذكرة قبل الدفع</p>
-    <button type="button" class="tks-free js-prev">أو جرّب ظرفك بأسمائكم مجانًا، بلا دفع</button>
+    <button type="button" class="tks-free js-prev" id="prevLink">أو جرّب ظرفك بأسمائكم مجانًا، بلا دفع</button>
+    <button type="button" class="tks-trial" id="trialGo" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="vertical-align:-3px;margin-inline-end:6px"><path fill="currentColor" d="M12 2.2a9.7 9.7 0 0 0-8.3 14.8L2.3 21.8l4.9-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.6c-1.5 0-3-.4-4.2-1.2l-.3-.2-2.9.8.8-2.8-.2-.3A7.9 7.9 0 1 1 12 19.8zm4.4-5.9c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.4c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.2-.1z"/></svg>جرّب الدعوة على جوالك مجانًا</button>
   </div>
   <div class="tks-vis" id="how">
     <div class="ph-dev"><div class="tks-phone ph" id="tksPhone" aria-label="عرض متحرك لرحلة الدعوة على جوال الضيف" role="img"><div class="ph-sb" aria-hidden="true"><span>9:41</span><span class="ph-ic"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="currentColor"/><rect x="10" y="3" width="3" height="9" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 11.2l2.3-2.6a3.3 3.3 0 0 0-4.6 0z" fill="currentColor"/><path d="M3.9 6.7a5.9 5.9 0 0 1 8.2 0l1.4-1.6a8 8 0 0 0-11 0z" fill="currentColor"/><path d="M1.2 3.7a9.8 9.8 0 0 1 13.6 0L16 2.3a11.8 11.8 0 0 0-16 0z" fill="currentColor"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="19" height="8" rx="2" fill="currentColor"/><path d="M24 4v4c.8-.3 1.3-1.1 1.3-2S24.8 4.3 24 4z" fill="currentColor" opacity=".5"/></svg></span></div><div class="ph-di" aria-hidden="true"></div><div class="ph-hi" aria-hidden="true"></div>
@@ -777,6 +808,30 @@ document.getElementById('endOrder').addEventListener('click',function(){if(windo
   SC[0].classList.add('on','m1');
 })();
 </script>
+<div class="trl" id="trl" hidden>
+<div class="trl-bg" data-tclose></div>
+<div class="trl-p" role="dialog" aria-modal="true" aria-labelledby="trlT">
+<button type="button" class="trl-x" data-tclose aria-label="إغلاق">✕</button>
+<div id="trlForm">
+<h3 id="trlT">جرّب الدعوة كما تصل ضيفك</h3>
+<p class="trl-s">تصلك على واتساب من رقم «ظرف»: دعوة باسمك، وتأكيد حضور، وتذكرة دخول تُمسح عند الباب.</p>
+<label class="trl-l" for="trlName">اسمك <span>(اختياري)</span></label>
+<input id="trlName" class="trl-i" maxlength="40" placeholder="مثل: أبو فهد" autocomplete="name">
+<label class="trl-l" for="trlPhone">رقم جوالك على واتساب</label>
+<input id="trlPhone" class="trl-i" type="tel" inputmode="tel" dir="ltr" placeholder="05xxxxxxxx" autocomplete="tel">
+<label class="trl-c"><input type="checkbox" id="trlOk"> أوافق على استلام هذه الرسالة على واتساب.</label>
+<p class="trl-e" id="trlErr" role="alert" hidden></p>
+<button type="button" class="trl-b" id="trlSend">أرسلها لجوالي</button>
+<p class="trl-n">رسالة واحدة فقط، ولن نراسلك بعدها إلا إذا راسلتنا.</p>
+</div>
+<div id="trlDone" hidden>
+<div class="trl-ok" aria-hidden="true">✓</div>
+<h3>أرسلناها لجوالك</h3>
+<p class="trl-s">افتح واتساب، وستجد رسالة من «ظرف». اضغط «افتح دعوتك»، وجرّب التأكيد والتذكرة كما سيجربها ضيوفك.</p>
+<a class="trl-b" href="tickets.html" id="trlNext">أعجبتك؟ اصنع تذاكر ضيوفك</a>
+</div>
+</div>
+</div>
 <div class="sbar" id="sbar" hidden><a href="tickets.html" id="sbarGo"><span>اصنع تذاكر الباركود</span><b>من 149 ريال</b></a></div>
 <script>
 (function(){var b=document.getElementById('sbar'),h=document.querySelector('.tks-btns'),pr=document.getElementById('prices'),en=document.querySelector('.end');if(!b||!h||!('IntersectionObserver' in window))return;
@@ -793,5 +848,37 @@ b.addEventListener('click',open);m.querySelectorAll('[data-zclose]').forEach(fun
 m.querySelectorAll('.zd').forEach(function(a){a.addEventListener('click',function(){try{window.zarfEvent&&zarfEvent('menu_door',{to:a.getAttribute('href')})}catch(e){}if(a.getAttribute('href').charAt(0)==='#')close()})});
 
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)close()})})();</script>
+<script>
+(function(){
+  var go=document.getElementById('trialGo'),pl=document.getElementById('prevLink'),M=document.getElementById('trl');
+  if(!go||!M||window.ZARF_TRIAL!==true)return;
+  go.hidden=false;if(pl)pl.hidden=true;
+  function $(i){return document.getElementById(i);}
+  function ev(n,p){try{window.zarfEvent&&zarfEvent(n,p||{});}catch(e){}}
+  var last;
+  function open(){last=document.activeElement;M.hidden=false;document.body.style.overflow='hidden';setTimeout(function(){$('trlPhone').focus();},60);ev('trial_open');}
+  function close(){M.hidden=true;document.body.style.overflow='';last&&last.focus&&last.focus();}
+  go.addEventListener('click',open);
+  M.querySelectorAll('[data-tclose]').forEach(function(x){x.addEventListener('click',close);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!M.hidden)close();});
+  function err(t,f){var e=$('trlErr');e.textContent=t;e.hidden=false;if(f)f.focus();}
+  var MSG={bad_phone:'تأكد من رقم الجوال، مثل 05xxxxxxxx.',consent:'وافق على استلام الرسالة أولًا.',already_sent:'أرسلنا لك دعوة اليوم، تفقد واتساب.',limit:'وصلنا حد التجارب اليوم، جرّب غدًا أو شاهد المعاينة في الصفحة.'};
+  $('trlSend').addEventListener('click',function(){
+    var b=this;if(b.getAttribute('aria-disabled')==='true')return;
+    var ph=$('trlPhone').value.replace(/[٠-٩]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'.indexOf(c);}).replace(/\D/g,'');
+    if(ph.length<9)return err(MSG.bad_phone,$('trlPhone'));
+    if(!$('trlOk').checked)return err(MSG.consent,$('trlOk'));
+    $('trlErr').hidden=true;b.setAttribute('aria-disabled','true');b.textContent='لحظة…';
+    var api=window.ZARF_API;
+    (api&&api.indexOf('http')===0?fetch(api,{method:'POST',body:JSON.stringify({a:'trial',phone:ph,name:$('trlName').value.trim(),consent:true})}).then(function(r){return r.json();}):Promise.reject())
+      .then(function(d){
+        if(d&&d.ok){$('trlForm').hidden=true;$('trlDone').hidden=false;$('trlNext').focus();ev('trial_sent');try{window.dispatchEvent(new CustomEvent('zarf:lead',{detail:{pkg:'تجربة على الجوال',value:0}}));}catch(x){}return;}
+        throw (d&&d.error)||'x';})
+      .catch(function(code){b.removeAttribute('aria-disabled');b.textContent='أرسلها لجوالي';
+        err(MSG[code]||'تعذّر الإرسال الآن. جرّب بعد قليل، أو شاهد المعاينة المجانية في الصفحة.');ev('trial_error',{code:String(code)});});
+  });
+  $('trlNext').addEventListener('click',function(){ev('tickets_tool_click',{from:'trial'});});
+})();
+</script>
 </body>
 </html>
