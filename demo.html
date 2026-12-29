@@ -247,6 +247,7 @@ body.pv-on #hroom{padding-bottom:96px}
 .tk-x{all:unset;cursor:pointer;margin-top:6px;padding:12px;border-radius:999px;background:var(--tk-btn);color:var(--tk-btn-ink);font-size:16px;font-weight:700}
 .tk-x:focus-visible{outline:2px solid var(--tk-acc);outline-offset:3px}
 .tk-tag{display:inline-block;margin:0 auto;font-size:12px;font-weight:700;color:var(--tk-acc);border:1px solid var(--tk-line);border-radius:999px;padding:3px 10px}
+.pk-hall{display:flex;align-items:center;justify-content:center;gap:8px;margin:2px 0 12px;padding:10px;border:1px dashed rgba(235,192,107,.45);border-radius:14px;font-size:15px;color:#E9E3F5;cursor:pointer}.pk-hall input{width:18px;height:18px;accent-color:#EBC06B}.pk-hall b{color:#EBC06B}
 </style>
 <link rel="stylesheet" href="themes.css">
 <style>
@@ -966,8 +967,16 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
   var q=new URLSearchParams(location.search);if(q.get('tk')!=='1')return;
   var b=document.getElementById('ticketBtn'),t=document.getElementById('ticket'),x=document.getElementById('tkClose');
   if(!b||!window.qrcodegen)return;
-  var last='',ans=document.getElementById('answered'),shown=false;
+  var last='',ans=document.getElementById('answered');
   document.addEventListener('click',function(e){var el=e.target&&e.target.closest&&e.target.closest('#yes,#no');if(el)last=el.id;},true);
+  var pk=document.querySelector('#pkBack .pk');
+  if(pk){
+    pk.querySelectorAll('.pk-c,.pk-site').forEach(function(el){el.remove();});
+    pk.insertAdjacentHTML('beforeend','<label class="pk-hall"><input type="checkbox" id="pkHall"> أضف القاعة الافتراضية · <b>+79 ريال</b></label>'+'<div class="pk-c hl"><span class="pk-tag">الأكثر راحة</span><div class="pk-h"><b>نرسل عنك</b><span>249 ريال</span></div><p>تصل الدعوات والتذاكر لضيوفك من رقم ظرف، حتى 300 دعوة</p><a class="pk-go pk-tk" href="tickets.html?plan=managed" data-plan="managed">اختر نرسل عنك</a></div>'
+      +'<div class="pk-c"><div class="pk-h"><b>أرسل بنفسك</b><span>149 ريال</span></div><p>ترسل روابط الدعوات والتذاكر لضيوفك من رقمك</p><a class="pk-go pk-tk" href="tickets.html?plan=self" data-plan="self">اختر أرسل بنفسك</a></div>'
+      +'<a class="pk-site pk-tk2" href="barcode.html#prices">قارن بالتفصيل</a>');
+    pk.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.pk-tk');if(!a)return;e.preventDefault();e.stopImmediatePropagation();location.href='tickets.html?plan='+a.getAttribute('data-plan')+(document.getElementById('pkHall').checked?'&hall=1':'');},true);
+  }
   function openTk(){
     var qr=qrcodegen.QrCode.encodeText('ZARF|DEMO|نموذج',qrcodegen.QrCode.Ecc.MEDIUM),n=qr.size,bd=3,s=n+bd*2,p='';
     for(var y=0;y<n;y++)for(var xx=0;xx<n;xx++)if(qr.getModule(xx,y))p+='M'+(xx+bd)+','+(y+bd)+'h1v1h-1z';
@@ -979,7 +988,7 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
   b.addEventListener('click',openTk);
   new MutationObserver(function(){
     if(ans.hidden)return;
-    if(last==='yes'){b.hidden=false;if(!shown){shown=true;setTimeout(openTk,600);}}else{b.hidden=true;}
+    b.hidden=last!=='yes';
   }).observe(ans,{attributes:true,attributeFilter:['hidden']});
   x.addEventListener('click',function(){t.hidden=true;b.focus();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!t.hidden){t.hidden=true;b.focus();}});
