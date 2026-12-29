@@ -205,7 +205,7 @@ a.demo-order.demo-order-top:focus-visible{outline:2px solid #FFF8EA;outline-offs
 .pk h3{margin:0;font-size:22px;font-weight:800}
 .pk .pk-sub{margin:-6px 0 4px;font-size:15px;color:#C9C5D6}
 .pk .pk-x{all:unset;cursor:pointer;position:absolute;left:16px;top:14px;color:#9E99B3;font-size:24px;line-height:1;padding:6px}
-.pk .pk-c{border:1px solid #33374A;background:#11131B;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.pk .pk-c{border:1px solid rgba(255,255,255,.10);background:linear-gradient(180deg,#2C2650 0%,#231F3F 100%);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
 .pk .pk-c.hl{border-color:#EBC06B}
 .pk .pk-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 .pk .pk-h b{font-size:18px}
@@ -220,7 +220,7 @@ a.demo-order.demo-order-top:focus-visible{outline:2px solid #FFF8EA;outline-offs
 .pv-ribbon{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:120;pointer-events:none;background:rgba(17,19,27,.82);color:#EBC06B;border:1px solid rgba(235,192,107,.6);border-radius:999px;padding:5px 11px;font:700 12px 'Tajawal',sans-serif;white-space:nowrap}
 .pv-ribbon[hidden]{display:none}
 
-.pv-bar{position:fixed;left:0;right:0;bottom:0;z-index:110;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(17,19,27,.94);border-top:1px solid rgba(235,192,107,.45);font-family:'Tajawal',sans-serif;direction:rtl}
+.pv-bar{position:fixed;left:0;right:0;bottom:0;z-index:110;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(30,27,51,.96);border-top:1px solid rgba(235,192,107,.45);font-family:'Tajawal',sans-serif;direction:rtl}
 .pv-bar[hidden]{display:none}
 .pv-bar span{color:#F3F1EC;font-size:16px;font-weight:700}
 .pv-bar .pv-bar-go{all:unset;box-sizing:border-box;cursor:pointer;flex:none;padding:12px 22px;border-radius:999px;background:#EBC06B;color:#11131B;font-size:16px;font-weight:800;text-align:center}
@@ -248,6 +248,38 @@ body.pv-on #hroom{padding-bottom:96px}
 .tk-x:focus-visible{outline:2px solid var(--tk-acc);outline-offset:3px}
 .tk-tag{display:inline-block;margin:0 auto;font-size:12px;font-weight:700;color:var(--tk-acc);border:1px solid var(--tk-line);border-radius:999px;padding:3px 10px}
 .pk-hall{display:flex;align-items:center;justify-content:center;gap:8px;margin:2px 0 12px;padding:10px;border:1px dashed rgba(235,192,107,.45);border-radius:14px;font-size:15px;color:#E9E3F5;cursor:pointer}.pk-hall input{width:18px;height:18px;accent-color:#EBC06B}.pk-hall b{color:#EBC06B}
+
+/* ===== light: envelope + card + sheet follow site light mode ===== */
+body[data-theme="white"]{background:#F4F1EA;color:#22304D}
+body[data-theme="white"] .env{background:linear-gradient(180deg,#FFFDF8 0%,#F3ECDD 100%);border:1px solid rgba(169,133,70,.35);box-shadow:0 26px 50px rgba(60,45,20,.16)}
+body[data-theme="white"] .flap{background:linear-gradient(180deg,#FBF6EA 0%,#EFE5D0 100%)}
+body[data-theme="white"] .to small{color:#8A7E66}body[data-theme="white"] .to b{color:#22304D}
+body[data-theme="white"] .hint{color:#6B6458}
+body[data-theme="white"] .card{background:linear-gradient(180deg,#FFFFFF 0%,#FAF6EE 100%);border:1px solid rgba(169,133,70,.30);box-shadow:0 26px 50px rgba(60,45,20,.14);color:#22304D}
+body[data-theme="white"] .pill{color:#A27A23;border-color:rgba(169,133,70,.40)}
+body[data-theme="white"] .names{color:#A27A23;text-shadow:none}
+body[data-theme="white"] .meta{color:#5E6678}body[data-theme="white"] .msg{color:#2E3A55}body[data-theme="white"] .time{color:#6B6458}
+body[data-theme="white"] .soft{background:#F1ECE1;color:#22304D}
+body[data-theme="white"] .ghost{border-color:#CFC6B3;color:#22304D}
+body[data-theme="white"] .gold{background:#D9AE55;color:#1E2333}
+body[data-theme="white"] .rsvp{border-top-color:rgba(34,48,77,.10)}body[data-theme="white"] .rsvp h3{color:#22304D}
+body[data-theme="white"] .count{color:#5E6678}body[data-theme="white"] .count b{color:#22304D}
+body[data-theme="white"] .step{border-color:#CFC6B3;color:#22304D}
+body[data-theme="white"] .name-in{background:#FFFFFF;border-color:#D8CFBD;color:#22304D}
+body[data-theme="white"] .done{color:#22304D}
+body[data-theme="white"] .pv-ribbon{background:rgba(255,253,248,.92);color:#A27A23;border-color:rgba(169,133,70,.5)}
+body[data-theme="white"] .pv-bar{background:rgba(255,253,248,.96);border-top-color:rgba(169,133,70,.35);color:#22304D}
+body[data-theme="white"] .pv-bar span{color:#22304D}
+body[data-theme="white"] .pk-back{background:rgba(40,35,25,.45)}
+body[data-theme="white"] .pk{background:linear-gradient(180deg,#FFFDF8,#F6F1E6);border-color:#E2D8C4;color:#22304D}
+body[data-theme="white"] .pk .pk-sub,body[data-theme="white"] .pk .pk-c p,body[data-theme="white"] .pk .pk-site{color:#5E6678}
+body[data-theme="white"] .pk .pk-x{color:#8A8371}
+body[data-theme="white"] .pk .pk-c{background:#FFFFFF;border-color:#E6DDCB}
+body[data-theme="white"] .pk .pk-c.hl{border-color:#D9AE55}
+body[data-theme="white"] .pk .pk-h span{color:#A27A23}
+body[data-theme="white"] .pk .pk-go,body[data-theme="white"] .pk .pk-tag{background:#D9AE55;color:#1E2333}
+body[data-theme="white"] .pk .pk-c:not(.hl) .pk-go{background:transparent;color:#A27A23;border-color:#D9AE55}
+body[data-theme="white"] .pk-hall{color:#22304D;border-color:rgba(169,133,70,.45)}body[data-theme="white"] .pk-hall b{color:#A27A23}
 </style>
 <link rel="stylesheet" href="themes.css">
 <style>
@@ -470,7 +502,8 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
     if(body.a==='wish')return Promise.resolve({ok:true});
     return Promise.resolve({ok:false});
   }
-  var demoEvent={id:E,type:'occasion',title:'دعوة زفاف تجريبية',theme:'',seal:'',plan:'vip',hall_template:'classic_wedding',
+  var ZLIGHT=false;try{var zm=localStorage.getItem('zarf_mode');ZLIGHT=zm==='light'||(!zm&&window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches);}catch(x){}
+  var demoEvent={id:E,type:'occasion',title:'دعوة زفاف تجريبية',theme:ZLIGHT?'white':'',seal:'',plan:'vip',hall_template:'classic_wedding',
     names:'أحمد وسارة',family_line:'نتشرّف بدعوتكم لمشاركتنا فرحة زفافنا',
     date_text:'الجمعة 18 يونيو 2027 · الساعة 8 مساءً',event_day:'2027-06-18',event_time:'20:00',expires_at:'2027-06-20T23:59:00+03:00',
     venue:'قاعة الياسمين · الرياض (مثال تجريبي)',map_url:'https://www.google.com/maps/search/?api=1&query=Riyadh%2C%20Saudi%20Arabia',
