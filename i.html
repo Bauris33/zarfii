@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>دعوة خاصة لك · ظرف</title>
-<meta property="og:title" content="لديك ظرف خاص 💌">
-<meta property="og:description" content="افتحه لتعرف التفاصيل.">
+<meta property="og:title" content="دعوة خاصة لك 💌">
+<meta property="og:description" content="افتح الظرف لتعرف الموعد والمكان، وتؤكد حضورك.">
 <meta property="og:image" content="https://zarfii.com/og-invite.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -720,6 +720,7 @@ button.dinv:focus-visible{outline:2px solid var(--bubble-ink);outline-offset:3px
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('ticket').hidden){$('ticket').hidden=true;b.focus();}});
   }
   function render(ev,guest){
+    if(q.get('m')==='1'&&!ev.theme){try{if(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)ev.theme='white';}catch(x){}}
     setTheme(ev.theme);
     var biz=ev.type==='business',hasHall=!biz&&(ev.hall_template==null||ev.hall_template===''||ev.hall_template==='classic_wedding');
     document.body.setAttribute('data-hall-template',hasHall?'classic_wedding':'none');finishLoading(hasHall);
