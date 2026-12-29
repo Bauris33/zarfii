@@ -746,7 +746,7 @@ html[data-mode="light"] .trl-e{color:#B3261E}
     if(!g){$('pvErr').textContent='اكتب اسم العريس.';$('pvErr').hidden=false;$('pvG').focus();return;}
     if(!br){$('pvErr').textContent='اكتب اسم العروس.';$('pvErr').hidden=false;$('pvB').focus();return;}
     var n=g+' و'+br;
-    var u='demo.html?n='+encodeURIComponent(n)+(d?'&d='+d:'');
+    var u='demo.html?n='+encodeURIComponent(n)+(d?'&d='+d:'')+'&tk=1';
     if(window.zarfEvent)zarfEvent('preview_create',{});
     setTimeout(function(){location.href=u;},300);
   });

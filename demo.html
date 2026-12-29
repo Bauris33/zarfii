@@ -227,6 +227,26 @@ a.demo-order.demo-order-top:focus-visible{outline:2px solid #FFF8EA;outline-offs
 .pv-bar .pv-bar-go:focus-visible{outline:2px solid #FFF8EA;outline-offset:3px}
 body.pv-on{padding-bottom:76px}
 body.pv-on #hroom{padding-bottom:96px}
+.ticket{--tk-bg:rgba(10,9,24,.88);--tk-card:#FFF9EE;--tk-ink:#2A1A08;--tk-acc:#A77932;--tk-line:#D4AF6A;--tk-btn:#2A2440;--tk-btn-ink:#FFF8EA;--tk-muted:#7A6A55;position:fixed;inset:0;z-index:400;background:var(--tk-bg);display:flex;align-items:center;justify-content:center;padding:20px}
+.ticket[hidden]{display:none}
+.ticket-soon{margin:4px 0 0;font-size:14px;opacity:.75;text-align:center}
+.ticket-soon[hidden]{display:none}
+[data-theme="white"] .ticket{--tk-bg:rgba(28,35,51,.62);--tk-card:#FFFFFF;--tk-ink:#22304D;--tk-acc:#A88446;--tk-line:#C9A45C;--tk-btn:#22304D;--tk-btn-ink:#FFFFFF;--tk-muted:#5E6A80}
+[data-theme="rose"] .ticket{--tk-bg:rgba(58,22,32,.72);--tk-card:#FFF7F8;--tk-ink:#5A2A36;--tk-acc:#A3455E;--tk-line:#D98AA0;--tk-btn:#A3455E;--tk-btn-ink:#FFFFFF;--tk-muted:#8A5E68}
+[data-theme="emerald"] .ticket{--tk-bg:rgba(8,26,20,.9);--tk-card:#FFFCF2;--tk-ink:#153529;--tk-acc:#A9852F;--tk-line:#E9C46A;--tk-btn:#153529;--tk-btn-ink:#F7EBC9;--tk-muted:#5C6E63}
+.tk{width:100%;max-width:360px;background:var(--tk-card);color:var(--tk-ink);border:1px solid var(--tk-line);outline:1px solid var(--tk-line);outline-offset:-8px;border-radius:22px;padding:24px 22px 22px;text-align:center;font-family:'Tajawal',sans-serif;direction:rtl;display:flex;flex-direction:column;gap:8px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.tk p{margin:0}
+.tk-dove{display:block;width:56px;height:auto;margin:-4px auto -2px}
+.tk-k{font-size:14px;font-weight:700;color:var(--tk-acc);letter-spacing:.5px}
+.tk-names{font-family:'Aref Ruqaa','Amiri',serif;font-size:26px;line-height:1.4;color:var(--tk-ink)}
+.tk-qr{background:#FFFFFF;border:1px solid rgba(0,0,0,.08);border-radius:12px;padding:12px;margin:6px auto;width:100%;max-width:260px}
+.tk-qr svg{display:block;width:100%;height:auto}
+.tk-name{font-size:20px;font-weight:800}
+.tk-count{font-size:16px;font-weight:700;color:var(--tk-acc)}
+.tk-hint{font-size:13px;color:var(--tk-muted);line-height:1.7}
+.tk-x{all:unset;cursor:pointer;margin-top:6px;padding:12px;border-radius:999px;background:var(--tk-btn);color:var(--tk-btn-ink);font-size:16px;font-weight:700}
+.tk-x:focus-visible{outline:2px solid var(--tk-acc);outline-offset:3px}
+.tk-tag{display:inline-block;margin:0 auto;font-size:12px;font-weight:700;color:var(--tk-acc);border:1px solid var(--tk-line);border-radius:999px;padding:3px 10px}
 </style>
 <link rel="stylesheet" href="themes.css">
 <style>
@@ -357,6 +377,7 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
       </div>
       <a id="wa" class="btn wa" target="_blank" rel="noopener" hidden>تواصل معنا عبر واتساب</a>
       <a id="map" class="btn soft" target="_blank" rel="noopener" hidden>📍 الموقع على الخريطة</a>
+      <button type="button" id="ticketBtn" class="btn gold" hidden>🎟️ تذكرة الدخول</button>
 
       <div class="rsvp" id="rsvp" hidden>
         <div id="ask">
@@ -924,6 +945,44 @@ ttq.load('DCIM8V3C77U6UE01L57G');ttq.page();}(window,document,'ttq');
   var ps=document.querySelector('.pk-sub');if(ps)ps.textContent='اختر باقتك، وأرسل دعوتك لضيوفك في نفس اليوم.';
   try{sessionStorage.setItem('zprev',JSON.stringify({n:n,d:q.get('d')||''}));}catch(e){}
   if(window.zarfEvent)zarfEvent('preview_view',{});
+})();
+</script>
+<div class="ticket" id="ticket" hidden role="dialog" aria-modal="true" aria-labelledby="tkTitle">
+  <div class="tk">
+    <img class="tk-dove" src="dove-idle.webp" alt="" width="56" height="40">
+    <span class="tk-tag">نموذج</span>
+    <p class="tk-k" id="tkTitle">تذكرة دخول</p>
+    <p class="tk-names" id="tkNames"></p>
+    <div class="tk-qr" id="tkQr"></div>
+    <p class="tk-name">ضيفكم الكريم</p>
+    <p class="tk-count" id="tkCount">الدخول لـ 2 أشخاص</p>
+    <p class="tk-hint">هكذا تصل تذكرة كل ضيف باسمه، ويعرضها عند باب القاعة فتمسحها المشرفة.</p>
+    <button type="button" class="tk-x" id="tkClose">إغلاق</button>
+  </div>
+</div>
+<script src="qr.js"></script>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search);if(q.get('tk')!=='1')return;
+  var b=document.getElementById('ticketBtn'),t=document.getElementById('ticket'),x=document.getElementById('tkClose');
+  if(!b||!window.qrcodegen)return;
+  var last='',ans=document.getElementById('answered'),shown=false;
+  document.addEventListener('click',function(e){var el=e.target&&e.target.closest&&e.target.closest('#yes,#no');if(el)last=el.id;},true);
+  function openTk(){
+    var qr=qrcodegen.QrCode.encodeText('ZARF|DEMO|نموذج',qrcodegen.QrCode.Ecc.MEDIUM),n=qr.size,bd=3,s=n+bd*2,p='';
+    for(var y=0;y<n;y++)for(var xx=0;xx<n;xx++)if(qr.getModule(xx,y))p+='M'+(xx+bd)+','+(y+bd)+'h1v1h-1z';
+    document.getElementById('tkQr').innerHTML='<svg viewBox="0 0 '+s+' '+s+'" role="img" aria-label="باركود نموذجي" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="'+p+'" fill="#000"/></svg>';
+    var nm=(q.get('n')||'').replace(/[<>]/g,'').trim().slice(0,40);document.getElementById('tkNames').textContent=nm||'فيصل ونوف';
+    var c=parseInt((document.getElementById('count')||{}).textContent,10)||1;document.getElementById('tkCount').textContent=c>1?('الدخول لـ '+c+' أشخاص'):'الدخول لشخص واحد';
+    t.hidden=false;x.focus();
+  }
+  b.addEventListener('click',openTk);
+  new MutationObserver(function(){
+    if(ans.hidden)return;
+    if(last==='yes'){b.hidden=false;if(!shown){shown=true;setTimeout(openTk,600);}}else{b.hidden=true;}
+  }).observe(ans,{attributes:true,attributeFilter:['hidden']});
+  x.addEventListener('click',function(){t.hidden=true;b.focus();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!t.hidden){t.hidden=true;b.focus();}});
 })();
 </script>
 </body>
