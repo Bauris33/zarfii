@@ -270,6 +270,15 @@ html[data-mode="light"] .gr-seal{background:rgba(214,170,80,.18)}
 .gt-l li{display:flex;align-items:center;gap:12px;background:#11131B;border:1px solid #262A3A;border-radius:16px;padding:14px}
 .gt-l .snd-n{flex:none}.gt-l b{font-size:17px;line-height:1.6}
 html[data-mode="light"] .gt-l li{background:#FBFAF8;border-color:#D3D0C7}
+.tks-get{grid-column:1/-1;display:flex;flex-direction:column;gap:14px;text-align:right}
+.fq{padding:30px 18px 6px}.fq-in{max-width:1080px;margin:0 auto}
+.fq h2{font-size:clamp(24px,5.5vw,32px);margin:0 0 14px;text-align:center}
+.fq-list{display:flex;flex-direction:column;gap:10px}
+.fq .tks-faq{grid-template-columns:1fr!important}
+.fq-snd{margin:0}
+.fq-btn{all:unset;cursor:pointer;align-self:center;margin-top:6px;font-size:15px;font-weight:700;color:#EBC06B;text-decoration:underline;text-underline-offset:5px}
+html[data-mode="light"] .fq-btn{color:#8A6418}
+.tks-demo{display:inline-block;font-size:10px;font-weight:800;padding:1px 7px;border-radius:999px;border:1px solid currentColor;opacity:.75;vertical-align:1px}
 </style>
 <!-- Zarf tracking: Google Analytics, Meta Pixel, TikTok Pixel -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-E3THXGSPKY"></script>
@@ -547,7 +556,6 @@ html[data-mode="light"] .trl-e{color:#B3261E}
       <a class="tks-b1" href="tickets.html" id="tksGo">اصنع تذاكر الباركود · من 149 ريال</a>
       <button type="button" class="tks-b2" id="tksShow">شاهد كيف تعمل التذكرة</button>
     </div>
-    <p class="tks-trust">جاهزة في نفس اليوم أو تسترد مالك · <a href="#guarantee">ضمان ظرف</a></p>
     <button type="button" class="tks-trial" id="trialGo" hidden data-keep-hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="vertical-align:-3px;margin-inline-end:6px"><path fill="currentColor" d="M12 2.2a9.7 9.7 0 0 0-8.3 14.8L2.3 21.8l4.9-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.6c-1.5 0-3-.4-4.2-1.2l-.3-.2-2.9.8.8-2.8-.2-.3A7.9 7.9 0 1 1 12 19.8zm4.4-5.9c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.4c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.2-.1z"/></svg>جرّب الدعوة على جوالك</button>
   </div>
   <div class="tks-vis" id="how">
@@ -586,51 +594,9 @@ html[data-mode="light"] .trl-e{color:#B3261E}
       <button type="button" data-i="2" aria-selected="false">الباب</button>
     </div>
     <p class="ph-hint">اضغط أي مرحلة لتراها</p>
-    <p class="tks-cap">في «أرسل بنفسك» تصل الدعوة من رقمك أنت. نموذج توضيحي، ورمز QR فيه غير حقيقي.</p>
   </div>
-  <div class="tks-faq" id="faq">
-    <div><b>من يمسح التذاكر عند الباب؟</b><span>المشرفة من طرفكم، ونعطيها رابط المسح على جوالها دون تطبيق.</span></div>
-    <div><b>نسي الضيف جواله؟</b><span>تبحث المشرفة عنه بالاسم.</span></div>
-    <div><b>هل تُقبل التذكرة مرتين؟</b><span>لا، وتنبّه المشرفة فورًا.</span></div>
-    <div><b>من يرى أرقام ضيوفي؟</b><span>أنت فقط من لوحتك، ولا نستعملها لأي غرض آخر.</span></div>
-    <div><b>والإنترنت عند الباب؟</b><span>يكفي إنترنت الجوال العادي، والبحث بالاسم بديل سريع.</span></div>
-    <button type="button" class="tks-free js-prev" id="tryFree">جرّب الدعوة كما تصل ضيفك</button>
-  </div>
-</div>
-</section>
-<section class="snd" id="send" aria-labelledby="sndTitle">
-<div class="snd-in">
-  <details class="snd-d" id="sndD">
-  <summary><span><b id="sndTitle">كيف ترسل الدعوات بنفسك من لوحة ظرف؟</b><small>ارفع القائمة بملف إكسل، وأرسل لكل ضيف دعوته بضغطة</small></span><i aria-hidden="true">＋</i></summary>
-  <div class="snd-body">
-  <div class="snd-grid">
-    <div class="snd-step">
-      <span class="snd-n">1</span><b>ارفع ملف إكسل</b><span>الاسم وعدد الحضور ورقم الجوال. أو اكتب الأسماء بنفسك.</span>
-      <div class="snd-sheet" aria-hidden="true">
-        <div class="sh-h"><i>الاسم</i><i>العدد</i><i>الجوال</i></div>
-        <div><i>عائلة أبو فهد</i><i>2</i><i>05••••4567</i></div>
-        <div><i>خالد العتيبي</i><i>1</i><i>05••••6543</i></div>
-        <div><i>نورة السالم</i><i>3</i><i>05••••1122</i></div>
-        <span class="sh-f"><bdi dir="ltr">ضيوف-العرس.xlsx</bdi></span>
-      </div>
-    </div>
-    <div class="snd-step">
-      <span class="snd-n">2</span><b>أرسل بضغطة</b><span>بجانب كل اسم زر واتساب، يفتح محادثة الضيف والرسالة جاهزة باسمه ورابط دعوته.</span>
-      <div class="snd-list" aria-hidden="true">
-        <div><span><b>عائلة أبو فهد</b><small>لم يفتح بعد</small></span><em>واتساب</em></div>
-        <div><span><b>خالد العتيبي</b><small class="y">سيحضر · شخص</small></span><em>واتساب</em></div>
-        <div><span><b>نورة السالم</b><small class="s">فتح الدعوة</small></span><em>واتساب</em></div>
-      </div>
-    </div>
-    <div class="snd-step">
-      <span class="snd-n">3</span><b>تابع من لوحتك</b><span>ترى من فتح الدعوة ومن أكد، وعدد الحضور، ثم من دخل القاعة فعلًا.</span>
-      <div class="snd-kpi" aria-hidden="true"><div><b>200</b><small>المدعوون</small></div><div class="g"><b>172</b><small>أكدوا</small></div><div><b>158</b><small>دخلوا</small></div></div>
-    </div>
-  </div>
-  <p class="snd-note">لا تريد أن ترسلها بنفسك؟ اختر «نرسل عنك».</p>
-  </div>
-  </details>
-  <details class="snd-d gt-d" id="getD">
+  <div class="tks-get">
+  <details class="snd-d gt-d" style="margin-top:0" id="getD">
   <summary><span><b>ما الذي تحصل عليه بعد شراء الخدمة؟</b></span><i aria-hidden="true">＋</i></summary>
   <div class="snd-body">
   <ol class="gt-l">
@@ -640,6 +606,8 @@ html[data-mode="light"] .trl-e{color:#B3261E}
   </ol>
   </div>
   </details>
+    <button type="button" class="tks-free js-prev" id="tryFree">جرّب الدعوة كما تصل ضيفك</button>
+  </div>
 </div>
 </section>
 <section class="pr" id="prices" aria-labelledby="prTitle">
@@ -674,8 +642,7 @@ html[data-mode="light"] .trl-e{color:#B3261E}
       </div>
     </div>
     <p class="pr-pay">دفع آمن عبر <b>Apple Pay</b> <b>Visa</b> <b>Mastercard</b></p>
-    <p class="pr-alt">أضف القاعة الافتراضية، بترحيب صوتي وزفّة، لأي طريقة بـ79 ريال · <a href="#hall">شاهدها</a></p>
-    <p class="pr-tot">مع القاعة: نرسل عنك 328 ريال · أرسل بنفسك 228 ريال</p>
+    <p class="pr-alt">تريد إضافة القاعة الافتراضية بـ79 ريال؟ تصلهم مع ترحيب صوتي وزفّة. <a href="#hall">شاهدها هنا</a></p>
   </div>
 </section>
 <section class="hx" id="hall" aria-labelledby="hxTitle">
@@ -733,6 +700,52 @@ html[data-mode="light"] .trl-e{color:#B3261E}
       </ul>
       <a class="gr-more" href="policies.html#refund">تفاصيل سياسة الاسترجاع</a>
     </div>
+</section>
+<section class="fq" id="faq" aria-labelledby="fqT">
+  <div class="fq-in">
+    <h2 id="fqT">الأسئلة الشائعة</h2>
+    <div class="fq-list">
+      <details class="snd-d fq-snd" id="sndD">
+  <summary><span><b id="sndTitle">كيف ترسل الدعوات بنفسك من لوحة ظرف؟</b><small>ارفع القائمة بملف إكسل، وأرسل لكل ضيف دعوته بضغطة</small></span><i aria-hidden="true">＋</i></summary>
+  <div class="snd-body">
+  <div class="snd-grid">
+    <div class="snd-step">
+      <span class="snd-n">1</span><b>ارفع ملف إكسل</b><span>الاسم وعدد الحضور ورقم الجوال. أو اكتب الأسماء بنفسك.</span>
+      <div class="snd-sheet" aria-hidden="true">
+        <div class="sh-h"><i>الاسم</i><i>العدد</i><i>الجوال</i></div>
+        <div><i>عائلة أبو فهد</i><i>2</i><i>05••••4567</i></div>
+        <div><i>خالد العتيبي</i><i>1</i><i>05••••6543</i></div>
+        <div><i>نورة السالم</i><i>3</i><i>05••••1122</i></div>
+        <span class="sh-f"><bdi dir="ltr">ضيوف-العرس.xlsx</bdi></span>
+      </div>
+    </div>
+    <div class="snd-step">
+      <span class="snd-n">2</span><b>أرسل بضغطة</b><span>بجانب كل اسم زر واتساب، يفتح محادثة الضيف والرسالة جاهزة باسمه ورابط دعوته.</span>
+      <div class="snd-list" aria-hidden="true">
+        <div><span><b>عائلة أبو فهد</b><small>لم يفتح بعد</small></span><em>واتساب</em></div>
+        <div><span><b>خالد العتيبي</b><small class="y">سيحضر · شخص</small></span><em>واتساب</em></div>
+        <div><span><b>نورة السالم</b><small class="s">فتح الدعوة</small></span><em>واتساب</em></div>
+      </div>
+    </div>
+    <div class="snd-step">
+      <span class="snd-n">3</span><b>تابع من لوحتك</b><span>ترى من فتح الدعوة ومن أكد، وعدد الحضور، ثم من دخل القاعة فعلًا.</span>
+      <div class="snd-kpi" aria-hidden="true"><div><b>200</b><small>المدعوون</small></div><div class="g"><b>172</b><small>أكدوا</small></div><div><b>158</b><small>دخلوا</small></div></div>
+    </div>
+  </div>
+  <p class="snd-note">لا تريد أن ترسلها بنفسك؟ اختر «نرسل عنك».</p>
+  </div>
+  </details>
+      <div class="tks-faq">
+        <div><b>من يمسح التذاكر عند الباب؟</b><span>المشرفة من طرفكم، ونعطيها رابط المسح على جوالها دون تطبيق.</span></div>
+        <div class="fq-more" hidden><b>في باقة «أرسل بنفسك» كيف تصل الدعوة؟</b><span>تصل من رقمك الشخصي، ويصل المعازيم ظرف تفاعلي يؤكدون منه الحضور، وتُفتح لهم من خلاله تذاكر الباركود.</span></div>
+        <div class="fq-more" hidden><b>نسي الضيف جواله؟</b><span>تبحث المشرفة عنه بالاسم.</span></div>
+        <div class="fq-more" hidden><b>هل تُقبل التذكرة مرتين؟</b><span>لا، وتنبّه المشرفة فورًا.</span></div>
+        <div class="fq-more" hidden><b>من يرى أرقام ضيوفي؟</b><span>أنت فقط من لوحتك، ولا نستعملها لأي غرض آخر.</span></div>
+        <div class="fq-more" hidden><b>والإنترنت عند الباب؟</b><span>يكفي إنترنت الجوال العادي، والبحث بالاسم بديل سريع.</span></div>
+      </div>
+      <button type="button" class="fq-btn" id="fqMore">اعرض المزيد من الأسئلة</button>
+    </div>
+  </div>
 </section>
 <section class="end">
   <div class="end-in">
@@ -908,5 +921,6 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)c
   $('trlNext').addEventListener('click',function(){ev('tickets_tool_click',{from:'trial'});});
 })();
 </script>
+<script>(function(){var b=document.getElementById('fqMore');if(!b)return;b.addEventListener('click',function(){document.querySelectorAll('.fq-more').forEach(function(x){x.hidden=false;});b.remove();try{window.zarfEvent&&zarfEvent('faq_more');}catch(e){}});})();</script>
 </body>
 </html>
