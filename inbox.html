@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>صندوق ظرف</title>
+<script src="zarf-config.js"></script>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{font-family:'Tajawal',system-ui,sans-serif;background:#0E1017;color:#F3F1EC;-webkit-font-smoothing:antialiased}
+button,textarea,input{font:inherit}
+.app{max-width:820px;margin:0 auto;height:100dvh;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:10px;padding:12px 14px;padding-top:calc(12px + env(safe-area-inset-top));border-bottom:1px solid #222636;background:#12141D;position:sticky;top:0;z-index:2}
+.top b{font-size:18px}
+.top .sp{flex:1}
+.top a,.top button{color:#EBC06B;background:none;border:1px solid #3A3550;border-radius:999px;padding:6px 12px;font-size:14px;font-weight:700;text-decoration:none;cursor:pointer}
+.muted{color:#8C88A0;font-size:14px}
+.err{color:#F09A9A;padding:16px}
+.list{flex:1;overflow:auto}
+.cv{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid #1C1F2C;cursor:pointer;width:100%;background:none;border-inline:0;border-top:0;color:inherit;text-align:right}
+.cv:hover{background:#151824}
+.av{flex:none;width:42px;height:42px;border-radius:50%;background:#2A2550;color:#EBC06B;display:flex;align-items:center;justify-content:center;font-weight:800}
+.cv .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.cv .n{display:flex;justify-content:space-between;gap:8px}
+.cv .n b{font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cv .n small{color:#8C88A0;font-size:12px;white-space:nowrap}
+.cv .l{display:flex;justify-content:space-between;gap:8px;color:#A7A3B8;font-size:14px}
+.cv .l span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{flex:none;min-width:22px;height:22px;border-radius:999px;background:#EBC06B;color:#11131B;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;padding:0 6px}
+.empty{padding:40px 16px;text-align:center;color:#8C88A0;line-height:1.9}
+.th{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background:#0B0D13}
+.m{max-width:80%;padding:8px 11px 6px;border-radius:14px;font-size:15px;line-height:1.65;white-space:pre-wrap;word-break:break-word}
+.m.in{align-self:flex-start;background:#1C1F2C;border-top-right-radius:4px}
+.m.out{align-self:flex-end;background:#1F4E37;border-top-left-radius:4px}
+.m.tpl{background:#2A2550}
+.m small{display:block;margin-top:3px;font-size:11px;color:#9EA0B5;text-align:left;direction:ltr}
+.day{align-self:center;font-size:12px;color:#8C88A0;background:#161926;border-radius:999px;padding:3px 10px;margin:6px 0}
+.win{font-size:13px;text-align:center;padding:7px 12px;border-top:1px solid #222636;background:#12141D}
+.win.ok{color:#5FD59A}.win.no{color:#F0B37E}
+.qk{display:flex;gap:6px;overflow-x:auto;padding:8px 10px 0;background:#12141D}
+.qk button{flex:none;background:#1C1F2C;color:#E6E2F0;border:1px solid #2B2F42;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
+.cmp{display:flex;gap:8px;align-items:flex-end;padding:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom));background:#12141D}
+.cmp textarea{flex:1;resize:none;max-height:140px;min-height:44px;background:#0E1017;color:#F3F1EC;border:1px solid #2B2F42;border-radius:14px;padding:10px 12px;font-size:15px;line-height:1.5}
+.cmp button{flex:none;height:44px;padding:0 18px;border:0;border-radius:14px;background:#EBC06B;color:#11131B;font-weight:800;cursor:pointer}
+.cmp button:disabled,.cmp textarea:disabled{opacity:.5;cursor:not-allowed}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#EBC06B;color:#11131B;font-weight:700;padding:9px 16px;border-radius:999px;font-size:14px;z-index:9}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <button id="back" type="button" hidden>→ رجوع</button>
+    <b id="title">💬 صندوق ظرف</b>
+    <span class="sp"></span>
+    <a id="openWa" target="_blank" rel="noopener" hidden>واتساب</a>
+    <a href="studio.html">الاستوديو</a>
+  </div>
+  <p id="fail" class="err" hidden></p>
+  <div id="list" class="list"></div>
+  <div id="thread" class="th" hidden></div>
+  <div id="win" class="win" hidden></div>
+  <div id="qk" class="qk" hidden></div>
+  <form id="cmp" class="cmp" hidden>
+    <textarea id="txt" rows="1" placeholder="اكتب ردك…" aria-label="الرد"></textarea>
+    <button id="send" type="submit">إرسال</button>
+  </form>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var API=window.ZARF_API,q=new URLSearchParams(location.search);
+  var store={get:function(k){try{return localStorage.getItem(k);}catch(e){return null;}},set:function(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
+  var M=q.get('m')||store.get('zarf_master'); if(q.get('m'))store.set('zarf_master',q.get('m'));
+  // ردود جاهزة: عدّل نصوصها هنا
+  var QUICK=[
+    ['الأسعار','أهلًا بك في ظرف 🤍\nتذاكر الباركود لمناسبتك:\n• أرسل بنفسك: 149 ريال\n• نرسل عنك من رقم ظرف: 249 ريال (حتى 300 دعوة)\n• القاعة الافتراضية: +79 ريال\nاطلبها من هنا: https://zarfii.com/tickets.html'],
+    ['طريقة الطلب','تطلبها من هنا خلال دقيقة: https://zarfii.com/tickets.html\nترفع أسماء ضيوفك، وتصلك لوحة المتابعة ورابط مشرف الباركود في نفس اليوم.'],
+    ['الضمان','مع ضمان ظرف: جاهزة في نفس اليوم أو تسترد مالك، واسترداد كامل قبل إرسال الدعوات وخلال يومي عمل من الدفع.'],
+    ['شكرًا','شكرًا لك 🤍 ونحن هنا لأي سؤال.']
+  ];
+  var cur=null,convs=[],tList=null,tThread=null;
+  function toast(t){var el=$('toast');el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){el.hidden=true;},2400);}
+  function get(p){var u=new URL(API);Object.keys(p).forEach(function(k){u.searchParams.set(k,p[k]);});return fetch(u.toString()).then(function(r){return r.json();});}
+  function post(b){return fetch(API,{method:'POST',body:JSON.stringify(b)}).then(function(r){return r.json();});}
+  function fail(t){$('fail').hidden=false;$('fail').textContent=t;}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function hm(ts){var d=new Date(ts);return isNaN(d)?'':d.toLocaleTimeString('ar',{hour:'2-digit',minute:'2-digit'});}
+  function when(ts){var d=new Date(ts),n=new Date();if(isNaN(d))return'';if(d.toDateString()===n.toDateString())return hm(ts);var y=new Date(n-864e5);if(d.toDateString()===y.toDateString())return'أمس';return d.toLocaleDateString('ar',{day:'numeric',month:'short'});}
+  function dname(c){return c.name||('+'+c.phone);}
+  if(!API||API.indexOf('http')!==0){fail('ملف zarf-config.js لا يحتوي رابط الخادم.');return;}
+  if(!M){fail('افتح الصندوق من الاستوديو، أو أضف كلمتك السرية بعد ?m=');return;}
+
+  function loadList(){
+    return get({a:'inbox',m:M}).then(function(d){
+      if(!d||!d.ok){fail(d&&d.error==='forbidden'?'الكلمة السرية لا تطابق MASTER_KEY.':'تعذّر تحميل المحادثات.');return;}
+      convs=d.convs;drawList();
+      var u=convs.reduce(function(a,c){return a+c.unread;},0);document.title=(u?'('+u+') ':'')+'صندوق ظرف';
+    }).catch(function(){});
+  }
+  function drawList(){
+    if(cur)return;
+    var box=$('list');
+    if(!convs.length){box.innerHTML='<div class="empty">لا محادثات بعد.<br>حين يراسل عميل رقم ظرف، تظهر رسالته هنا ويصلك تنبيه على تيليجرام.</div>';return;}
+    box.innerHTML=convs.map(function(c){
+      return '<button class="cv" type="button" data-p="'+esc(c.phone)+'"><span class="av">'+esc(dname(c).replace('+','').charAt(0))+'</span><span class="t"><span class="n"><b>'+esc(dname(c))+'</b><small>'+esc(when(c.last_ts))+'</small></span><span class="l"><span>'+(c.last_dir==='out'?'أنت: ':'')+esc(c.last)+'</span>'+(c.unread?'<em class="badge">'+c.unread+'</em>':'')+'</span></span></button>';
+    }).join('');
+  }
+  $('list').addEventListener('click',function(e){var b=e.target.closest('.cv');if(b)open(b.getAttribute('data-p'));});
+
+  function open(phone){
+    cur=phone;var c=convs.find(function(x){return x.phone===phone;})||{phone:phone};
+    $('title').textContent=dname(c);$('back').hidden=false;$('list').hidden=true;
+    $('thread').hidden=false;$('cmp').hidden=false;$('qk').hidden=false;$('win').hidden=false;
+    $('openWa').hidden=true;
+    $('thread').innerHTML='<div class="empty">جارٍ التحميل…</div>';
+    loadThread(true);clearInterval(tThread);tThread=setInterval(loadThread,8000);
+  }
+  function close(){cur=null;clearInterval(tThread);$('title').textContent='💬 صندوق ظرف';$('back').hidden=true;$('list').hidden=false;['thread','cmp','qk','win'].forEach(function(id){$(id).hidden=true;});loadList();}
+  $('back').addEventListener('click',close);
+
+  var lastCount=-1,lastIn=null;
+  function loadThread(scroll){
+    if(!cur)return;var phone=cur;
+    get({a:'thread',m:M,phone:phone}).then(function(d){
+      if(!d||!d.ok||phone!==cur)return;
+      var th=$('thread'),atBottom=th.scrollHeight-th.scrollTop-th.clientHeight<80;
+      if(d.msgs.length!==lastCount||scroll){
+        var day='',h='';
+        d.msgs.forEach(function(m){
+          var dd=new Date(m.ts).toDateString();if(dd!==day){day=dd;h+='<div class="day">'+esc(when(m.ts).indexOf(':')>-1?'اليوم':when(m.ts))+'</div>';}
+          var st=m.dir==='out'?(m.status==='read'?' ✓✓ قُرئت':m.status==='delivered'?' ✓✓':m.status==='failed'?' ⚠️ فشلت':' ✓'):'';
+          h+='<div class="m '+(m.dir==='in'?'in':'out')+(m.kind==='template'?' tpl':'')+'">'+esc(m.body)+'<small>'+esc(hm(m.ts))+st+'</small></div>';
+        });
+        th.innerHTML=h||'<div class="empty">لا رسائل.</div>';
+        if(scroll||atBottom)th.scrollTop=th.scrollHeight;lastCount=d.msgs.length;
+      }
+      lastIn=null;for(var i=d.msgs.length-1;i>=0;i--){if(d.msgs[i].dir==='in'){lastIn=d.msgs[i].ts;break;}}
+      drawWindow();
+    }).catch(function(){});
+  }
+  function drawWindow(){
+    var w=$('win'),left=lastIn?24*3600e3-(Date.now()-Date.parse(lastIn)):-1,on=left>0;
+    w.className='win '+(on?'ok':'no');
+    w.textContent=on?('يمكنك الرد · تبقّى '+Math.max(1,Math.floor(left/3600e3))+' ساعة من نافذة الـ24 ساعة'):'انتهت نافذة الـ24 ساعة منذ آخر رسالة للعميل. لا يمكن الرد إلا بقالب معتمد، أو حين يراسلك من جديد.';
+    $('txt').disabled=!on;$('send').disabled=!on;$('qk').hidden=!on||!cur;
+  }
+  $('qk').innerHTML=QUICK.map(function(x,i){return '<button type="button" data-i="'+i+'">'+esc(x[0])+'</button>';}).join('');
+  $('qk').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;$('txt').value=QUICK[+b.getAttribute('data-i')][1];grow();$('txt').focus();});
+  function grow(){var t=$('txt');t.style.height='auto';t.style.height=Math.min(140,t.scrollHeight)+'px';}
+  $('txt').addEventListener('input',grow);
+  $('cmp').addEventListener('submit',function(e){
+    e.preventDefault();var t=$('txt').value.trim();if(!t||!cur)return;
+    $('send').disabled=true;
+    post({a:'inboxSend',m:M,phone:cur,text:t}).then(function(d){
+      if(d&&d.ok){$('txt').value='';grow();loadThread(true);}
+      else toast(d&&d.error==='window_closed'?'انتهت نافذة الـ24 ساعة':d&&d.error==='not_ready'?'أضف WA_TOKEN وWA_PHONE_ID في Cloudflare':'تعذّر الإرسال'+(d&&d.detail?': '+d.detail:''));
+    }).catch(function(){toast('تعذّر الاتصال');}).then(function(){drawWindow();});
+  });
+  loadList();tList=setInterval(function(){if(!cur)loadList();},20000);
+})();
+</script>
+</body>
+</html>
