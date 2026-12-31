@@ -27,6 +27,8 @@ button,textarea,input{font:inherit}
 .cv .n{display:flex;justify-content:space-between;gap:8px}
 .cv .n b{font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cv .n small{color:#8C88A0;font-size:12px;white-space:nowrap}
+.ph{color:#8C88A0;font-size:12.5px;direction:ltr;unicode-bidi:isolate}
+#sub{display:block;font-size:12.5px;color:#8C88A0;font-weight:400;direction:ltr;text-align:right}
 .cv .l{display:flex;justify-content:space-between;gap:8px;color:#A7A3B8;font-size:14px}
 .cv .l span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .badge{flex:none;min-width:22px;height:22px;border-radius:999px;background:#EBC06B;color:#11131B;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;padding:0 6px}
@@ -53,7 +55,7 @@ button,textarea,input{font:inherit}
 <div class="app">
   <div class="top">
     <button id="back" type="button" hidden>→ رجوع</button>
-    <b id="title">💬 صندوق ظرف</b>
+    <b id="title">💬 صندوق ظرف</b><span id="sub"></span>
     <span class="sp"></span>
     <a id="openWa" target="_blank" rel="noopener" hidden>واتساب</a>
     <a href="studio.html">الاستوديو</a>
@@ -106,20 +108,20 @@ button,textarea,input{font:inherit}
     var box=$('list');
     if(!convs.length){box.innerHTML='<div class="empty">لا محادثات بعد.<br>حين يراسل عميل رقم ظرف، تظهر رسالته هنا ويصلك تنبيه على تيليجرام.</div>';return;}
     box.innerHTML=convs.map(function(c){
-      return '<button class="cv" type="button" data-p="'+esc(c.phone)+'"><span class="av">'+esc(dname(c).replace('+','').charAt(0))+'</span><span class="t"><span class="n"><b>'+esc(dname(c))+'</b><small>'+esc(when(c.last_ts))+'</small></span><span class="l"><span>'+(c.last_dir==='out'?'أنت: ':'')+esc(c.last)+'</span>'+(c.unread?'<em class="badge">'+c.unread+'</em>':'')+'</span></span></button>';
+      return '<button class="cv" type="button" data-p="'+esc(c.phone)+'"><span class="av">'+(c.name?esc(c.name.charAt(0)):'☏')+'</span><span class="t"><span class="n"><b class="ph" style="font-size:15.5px;color:#F3F1EC">+'+esc(c.phone)+'</b><small>'+esc(when(c.last_ts))+'</small></span><span class="l"><span>'+(c.last_dir==='out'?'أنت: ':'')+esc(c.last)+'</span>'+(c.unread?'<em class="badge">'+c.unread+'</em>':'')+'</span></span></button>';
     }).join('');
   }
   $('list').addEventListener('click',function(e){var b=e.target.closest('.cv');if(b)open(b.getAttribute('data-p'));});
 
   function open(phone){
     cur=phone;var c=convs.find(function(x){return x.phone===phone;})||{phone:phone};
-    $('title').textContent=dname(c);$('back').hidden=false;$('list').hidden=true;
+    $('title').textContent=dname(c);$('sub').textContent=c.name?'+'+c.phone:'';$('back').hidden=false;$('list').hidden=true;
     $('thread').hidden=false;$('cmp').hidden=false;$('qk').hidden=false;$('win').hidden=false;
     $('openWa').hidden=true;
     $('thread').innerHTML='<div class="empty">جارٍ التحميل…</div>';
     loadThread(true);clearInterval(tThread);tThread=setInterval(loadThread,8000);
   }
-  function close(){cur=null;clearInterval(tThread);$('title').textContent='💬 صندوق ظرف';$('back').hidden=true;$('list').hidden=false;['thread','cmp','qk','win'].forEach(function(id){$(id).hidden=true;});loadList();}
+  function close(){cur=null;clearInterval(tThread);$('title').textContent='💬 صندوق ظرف';$('sub').textContent='';$('back').hidden=true;$('list').hidden=false;['thread','cmp','qk','win'].forEach(function(id){$(id).hidden=true;});loadList();}
   $('back').addEventListener('click',close);
 
   var lastCount=-1,lastIn=null;
