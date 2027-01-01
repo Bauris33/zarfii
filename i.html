@@ -188,6 +188,8 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
 .hvenue::before{content:"";display:block;width:36px;height:1px;margin:0 auto 10px;background:rgba(184,137,58,.45)}
 .ticket{--tk-bg:rgba(10,9,24,.88);--tk-card:#FFF9EE;--tk-ink:#2A1A08;--tk-acc:#A77932;--tk-line:#D4AF6A;--tk-btn:#2A2440;--tk-btn-ink:#FFF8EA;--tk-muted:#7A6A55;position:fixed;inset:0;z-index:400;background:var(--tk-bg);display:flex;align-items:center;justify-content:center;padding:20px}
 .ticket[hidden]{display:none}
+
+
 .ticket-soon{margin:4px 0 0;font-size:14px;opacity:.75;text-align:center}
 .ticket-soon[hidden]{display:none}
 [data-theme="white"] .ticket{--tk-bg:rgba(28,35,51,.62);--tk-card:#FFFFFF;--tk-ink:#22304D;--tk-acc:#A88446;--tk-line:#C9A45C;--tk-btn:#22304D;--tk-btn-ink:#FFFFFF;--tk-muted:#5E6A80}
@@ -244,6 +246,14 @@ body.invite-scene .hall{transition:opacity .45s ease}
 body.scene-approach .hall .hpill{animation:none}
 body.scene-approach .hall.on .hpill{animation:hpulse 2.4s ease-in-out infinite}
 .hroom{isolation:isolate}
+.horder{display:flex;align-items:center;justify-content:center;width:100%;max-width:340px;min-height:56px;margin:18px auto 6px;border-radius:999px;background:#11131B;color:#EBC06B;font-weight:800;font-size:17px;text-decoration:none}
+.horder[hidden]{display:none}
+.hbar{position:absolute;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(255,249,239,.97);border-top:1px solid #E6D3A8;box-shadow:0 -8px 24px rgba(58,42,18,.12);transform:translateY(110%);transition:transform .45s ease;font-family:'Tajawal',sans-serif}
+.hbar[hidden]{display:none}
+.hbar.on{transform:none}
+.hbar span{color:#3A2A12;font-size:16px;font-weight:700}
+.hbar a{flex:none;padding:12px 22px;border-radius:999px;background:#11131B;color:#EBC06B;font-size:16px;font-weight:800;text-decoration:none}
+
 /* تبقى الدعوة إلى القاعة قابلة للاستخدام حتى إن لم تُحمّل صورة الحمامة. */
 button.dinv{border:1px solid var(--bubble-border);font-family:inherit;-webkit-tap-highlight-color:transparent;visibility:hidden}
 button.dinv.on{visibility:visible;pointer-events:auto;transition-delay:0s}
@@ -371,11 +381,13 @@ button.dinv:focus-visible{outline:2px solid var(--bubble-ink);outline-offset:3px
       </section>
       <div class="hend"><h2>بانتظاركم</h2><p id="hEndNames"></p>
         <p class="hprayer">اللّهُمَّ بارِكْ لهُما وبارِكْ عليهِما واجمَعْ بينهُما في خير</p>
+        <a class="horder" id="hOrder" href="barcode.html#prices" hidden>اطلب ظرفك الآن</a>
         <a class="hfoot" href="https://zarfii.com" target="_blank" rel="noopener">صُنعت بـ<b>ظرف</b> · zarfii.com</a>
       </div>
     </div>
     </div>
   </div>
+  <div class="hbar" id="hBar" hidden><span>أعجبك ظرفك؟</span><a href="barcode.html#prices">اطلب ظرفك الآن</a></div>
   <button type="button" class="hback" id="hBack">↩ الظرف</button>
   <button type="button" class="hmusic" id="hMusicToggle" aria-label="تشغيل موسيقى القاعة" aria-pressed="false" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13M9 8l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="17" cy="16" rx="3" ry="2"/><path id="hMusicSlash" d="M3 3l18 18"/></svg></button>
 </div>
@@ -743,6 +755,12 @@ button.dinv:focus-visible{outline:2px solid var(--bubble-ink);outline-offset:3px
     if(!biz){setupCal(ev,hasHall);setupDove();}
     var au=ev.audio_url||'';if(/^[\w.-]+\.(mp3|m4a|wav|ogg)$/i.test(au))au='audio/'+au;if(/^https:\/\//.test(au)||/^audio\//.test(au)){$('audio').src=au;$('player').hidden=false;if(ev.audio_label)$('audioLabel').textContent=ev.audio_label;}
     if(guest){setupRsvp(guest);if(ev.tickets==='1'&&!biz)setupTicket(ev,guest);}
+    if(ev.plan==='trial'){
+      // دعوة تجريبية فقط: زر الطلب في آخر القاعة، وشريط يظهر عند النزول فيها ويختفي عند الوصول إلى الزر
+      var ho=$('hOrder'),hb=$('hBar'),hr=$('hroom');
+      if(ho)ho.hidden=false;
+      if(hb&&hr){hb.hidden=false;hr.addEventListener('scroll',function(){var end=hr.scrollHeight-hr.scrollTop-hr.clientHeight<260;hb.classList.toggle('on',hr.scrollTop>260&&!end);},{passive:true});}
+    }
     else if(!biz&&ev.plan==='featured'){setupOpenRsvp();}
     if(hasHall)setupHall(ev,ev._wishes);
     if(!guest&&!q.get('preview')){var k='zarf_open_'+E,seen=false;try{seen=sessionStorage.getItem(k);sessionStorage.setItem(k,'1');}catch(x){}if(!seen)hit('open');}
