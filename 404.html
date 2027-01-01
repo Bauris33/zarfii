@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ظرف</title>
+<script>
+// روابط الدعوات قد تصل من واتساب وفيها ? و = و & مرمّزة داخل المسار (i.html%3Fe%3D...)
+// وقد يبقى فيها {{1}} حرفيًا من إعداد زر القالب؛ فيعيدها هذا إلى شكلها الصحيح ويفتح الدعوة مباشرة.
+(function(){
+  try{
+    var raw=location.pathname.replace(/^\/+/,'');
+    var p=raw;
+    for(var i=0;i<3&&/%[0-9A-Fa-f]{2}/.test(p);i++){p=decodeURIComponent(p);}
+    p=p.replace(/\{\{\s*\d+\s*\}\}/g,'').replace(/^\/+/,'');
+    if(/^(i|demo|tickets|barcode|panel|scan)\.html/i.test(p)&&p!==raw){
+      var q=location.search?(p.indexOf('?')>-1?'&':'?')+location.search.slice(1):'';
+      location.replace('/'+p+q+location.hash);
+      return;
+    }
+  }catch(e){}
+  document.documentElement.className='nf';
+})();
+</script>
+<style>
+html{background:#0E1017;color:#F3F1EC;font-family:'Tajawal',system-ui,sans-serif}
+body{margin:0;min-height:100vh;display:grid;place-items:center;text-align:center;padding:24px;box-sizing:border-box}
+.box{display:none}
+.nf .box{display:block}
+h1{font-size:26px;margin:0 0 10px}
+p{color:#A7A3B8;margin:0 0 22px;line-height:1.8}
+a{display:inline-block;background:#EBC06B;color:#11131B;font-weight:800;text-decoration:none;padding:12px 22px;border-radius:999px}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>الصفحة غير موجودة</h1>
+  <p>ربما تغيّر الرابط أو انتهت صلاحيته.</p>
+  <a href="/">الصفحة الرئيسية</a>
+</div>
+</body>
+</html>
