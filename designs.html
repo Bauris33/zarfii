@@ -618,10 +618,27 @@ html[data-mode="light"] .lb-try{color:#8A6418}
 .zn-cta{text-align:center;text-decoration:none;box-sizing:border-box}
 #prevOpen[hidden]{display:none}
 </style>
+<style id="zbrand">
+.zlg{display:flex;align-items:center;gap:10px;text-decoration:none;line-height:1;flex:none}
+.zlg .zlogo,.zlg .zl-t{flex:none;display:block}
+.zlg{gap:8px!important}.zlg .zlogo{width:34px!important;height:34px!important}.zlg .zl-t{width:58px!important;height:24px!important}
+.zlg .zl-e *{stroke:#EBC06B}
+.zlg .zl-sl{fill:#EBC06B}.zlg .zl-w rect{fill:#16112A}
+.zlg .zl-t .zl-l,.zlg .zl-t .zl-s{fill:#F3F1EC}
+html[data-mode="light"] .zlg .zl-e *{stroke:#16171C}
+html[data-mode="light"] .zlg .zl-sl{fill:#C9962F}
+html[data-mode="light"] .zlg .zl-t .zl-l,html[data-mode="light"] .zlg .zl-t .zl-s{fill:#16171C;stroke:none}
+#mtog.msw{position:relative!important;top:auto!important;left:auto!important;width:52px;height:44px;padding:0 4px;gap:0;box-sizing:border-box;justify-content:flex-start;background:transparent;border:0;border-radius:12px;margin:0;align-self:center;flex:none}
+#mtog.msw::before{content:"";position:absolute;left:0;right:0;top:7px;height:30px;box-sizing:border-box;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid #3A3F55}
+html[data-mode="light"] #mtog.msw::before{background:#FFFFFF;border-color:#CFC9BB}
+#mtog .msw-k{position:relative;width:22px;height:22px}
+#mtog svg{width:14px;height:14px}
+#mtog .msw-t{display:none}
+</style>
 </head>
 <body>
 <header class="top">
-  <a class="logo" href="index.html"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3" fill="none" stroke="#EBC06B" stroke-width="2"/><path d="M3.5 7l8.5 6 8.5-6" fill="none" stroke="#EBC06B" stroke-width="2"/></svg>ظرف</a>
+  <a class="logo zlg" href="index.html" aria-label="ظرف"><svg class="zlogo" viewBox="0 0 42 42" width="42" height="42" aria-hidden="true"><g class="zl-e" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="1" width="40" height="40" rx="12"/><rect x="11.5" y="13.5" width="19" height="15" rx="2.6"/><path d="M12.6 15.6L21 21.8L29.4 15.6"/></g></svg><svg class="zl-t" viewBox="768 72 637 268" width="83" height="35" aria-hidden="true"><path class="zl-l" fill-rule="evenodd" d="M1253 85.5V167C1272 149 1296 138 1321 138C1365 138 1398 172 1398 215V221C1398 256 1375 279 1342 279H1145Q1138 279 1131 277.5C1124 315 1098 337.5 1065 337.5C1052 337.5 1039 334 1026.5 327V289C1037 295 1047 298 1057 298C1078 298 1089 286 1089 263V167L1133 144V221C1133 231 1138 237 1149 237H1210V108.5ZM1253.5 237C1268 203 1293 179.5 1321 179.5C1341 179.5 1354.5 194 1354.5 215V224C1354.5 234 1352 237 1341 237ZM837 279C800 279 775 252 775 214V187L819 163.5V212C819 230 825 237 839 237H912C907 228 905 218 905 207C905 166 929 138 966 138C1000 138 1023 161 1023 195V222C1023 256 1000 279 966 279ZM966 237C954 237 948 227 948 207C948 189 954 179.5 966 179.5C975 179.5 979 185 979 195V221C979 232 975 237 966 237ZM947.5 99.5a22.5 22.5 0 1 0 45 0a22.5 22.5 0 1 0 -45 0Z"/><circle class="zl-s" cx="1320" cy="96" r="22.5"/></svg></a>
   <nav><a href="#designs">التصاميم</a><button type="button" class="hb" id="prevOpen" hidden>شوف ظرفك</button></nav>
 <button type="button" class="msw" id="mtog" role="switch" aria-checked="false" aria-label="لون الصفحة فاتح"><span class="msw-k"><svg class="msw-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15.5 3.5a8.5 8.5 0 1 0 5 14.6A7 7 0 0 1 15.5 3.5z" fill="currentColor"/><path d="M18 5.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5zM20.5 9.5l.3.7.7.3-.7.3-.3.7-.3-.7-.7-.3.7-.3z" fill="currentColor"/></svg><svg class="msw-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg></span><span class="msw-t"></span></button>
 <button type="button" class="zbg" id="zbg" aria-label="القائمة" aria-expanded="false" aria-controls="zmenu"><span></span><span></span><span></span></button>
