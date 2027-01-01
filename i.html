@@ -699,6 +699,9 @@ button.dinv:focus-visible{outline:2px solid var(--bubble-ink);outline-offset:3px
       showInvite();
     },reduce||!wasVisible?0:810);
   }
+  var tkReady=false;
+  // التذكرة لا تظهر إلا بعد «أؤكد حضوري»، وتختفي إن اعتذر الضيف أو عاد يغيّر رده
+  function tkSync(status){var b=$('ticketBtn');if(b&&tkReady)b.hidden=status!=='yes';}
   function setupTicket(ev,guest){
     var b=$('ticketBtn');if(!b||!window.qrcodegen)return;
     var day=ev.event_day||'';
@@ -706,7 +709,7 @@ button.dinv:focus-visible{outline:2px solid var(--bubble-ink);outline-offset:3px
       var today=new Date(Date.now()+3*36e5).toISOString().slice(0,10),open=new Date(Date.parse(day+'T00:00:00Z')-864e5).toISOString().slice(0,10);
       if(today<open){var n=$('ticketSoon');if(n)n.hidden=false;return;}
     }
-    b.hidden=false;
+    tkReady=true;tkSync(guest.status);
     b.addEventListener('click',function(){
       var qr=qrcodegen.QrCode.encodeText('ZARF|'+E+'|'+guest.id,qrcodegen.QrCode.Ecc.MEDIUM),n=qr.size,border=3,s=n+border*2,p='';
       for(var y=0;y<n;y++)for(var x=0;x<n;x++)if(qr.getModule(x,y))p+='M'+(x+border)+','+(y+border)+'h1v1h-1z';
@@ -805,12 +808,12 @@ button.dinv:focus-visible{outline:2px solid var(--bubble-ink);outline-offset:3px
   $('minus').addEventListener('click',function(){if(state.count>1){state.count--;drawCount();}});
   $('plus').addEventListener('click',function(){if(state.count<(state.guest.allowed||1)){state.count++;drawCount();}});
   function showAnswered(status,n){
-    $('ask').hidden=true;$('answered').hidden=false;
+    $('ask').hidden=true;$('answered').hidden=false;tkSync(status);
     $('doneText').textContent=status==='yes'
       ?(n>1?'شكراً لكم، سعداء بحضوركم · '+people(n)+' 🤍':'شكراً لك، سعداء بحضورك 🤍')
       :'شكراً لإبلاغنا، ستكون حاضراً في قلوبنا 🤍';
   }
-  $('change').addEventListener('click',function(){$('answered').hidden=true;$('ask').hidden=false;});
+  $('change').addEventListener('click',function(){$('answered').hidden=true;$('ask').hidden=false;tkSync('');});
   function send(status){
     var name='';
     if(state.open){name=$('openName').value.trim();if(!name){$('openName').focus();$('openName').style.borderColor='#FF9C8A';return;}$('openName').style.borderColor='';}
