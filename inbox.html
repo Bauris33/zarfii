@@ -134,7 +134,7 @@ button,textarea,input{font:inherit}
         var day='',h='';
         d.msgs.forEach(function(m){
           var dd=new Date(m.ts).toDateString();if(dd!==day){day=dd;h+='<div class="day">'+esc(when(m.ts).indexOf(':')>-1?'اليوم':when(m.ts))+'</div>';}
-          var st=m.dir==='out'?(m.status==='read'?' ✓✓ قُرئت':m.status==='delivered'?' ✓✓':m.status==='failed'?' ⚠️ فشلت':' ✓'):'';
+          var st=m.dir==='out'?(m.status==='read'?' ✓✓ قُرئت':m.status==='delivered'?' ✓✓':String(m.status||'').indexOf('failed')===0?' ⚠️ لم تصل '+String(m.status).slice(7):' ✓'):'';
           h+='<div class="m '+(m.dir==='in'?'in':'out')+(m.kind==='template'?' tpl':'')+'">'+esc(m.body)+'<small>'+esc(hm(m.ts))+st+'</small></div>';
         });
         th.innerHTML=h||'<div class="empty">لا رسائل.</div>';
