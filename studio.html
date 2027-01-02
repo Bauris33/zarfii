@@ -66,6 +66,7 @@ select{background:#11131B;color:#F3F1EC;border:1px solid #33374A;border-radius:1
 .ld select{padding:8px 10px;font-size:14px}
 .wa{background:#1F8A4C;color:#fff;text-decoration:none}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#EBC06B;color:#11131B;font-weight:700;padding:10px 18px;border-radius:999px;font-size:15px;z-index:9}
+.btn.del{color:#F09A9A;border-color:rgba(240,154,154,.4)}
 </style>
 <link rel="stylesheet" href="themes.css">
 </head>
@@ -274,12 +275,15 @@ select{background:#11131B;color:#F3F1EC;border:1px solid #33374A;border-radius:1
     var all=$('leadsAll').checked,box=$('leads');box.innerHTML='';
     var shown=leadsData.filter(function(l){return all||l.status==='new'||l.status==='contacted';});
     if(!shown.length){box.innerHTML='<p class="muted" style="margin:0">لا توجد طلبات مفتوحة.</p>';return;}
-    shown.forEach(function(l){
+    var LLIM=3,lAll=drawLeads.all===true;
+    shown.forEach(function(l,i){
+      if(!lAll&&i>=LLIM)return;
       var el=document.createElement('div');el.className='ld'+(l.status==='new'?' new':'');
       var t=document.createElement('div');t.className='t';
       var b=document.createElement('b');b.textContent='+'+l.phone;t.appendChild(b);
       var TN={classic:'كلاسيكي ذهبي',rose:'أنثوي وردي',white:'عملي أبيض',emerald:'ملكي أخضر'};var info=[(l.page==='business'?'أعمال':l.page==='tickets'?'طلب تذاكر':'مناسبات')+(l.pkg?' · '+l.pkg:''),l.name,l.occasion,l.theme&&TN[l.theme]?'قالب: '+TN[l.theme]:'',l.event_date];
       var sp=document.createElement('span');sp.textContent=info.filter(Boolean).join(' · ');t.appendChild(sp);
+      if(l.page==='trial'){var tp=document.createElement('span');tp.style.fontWeight='700';tp.textContent=l.t_status==='yes'?'✅ فتح الدعوة وأكّد حضوره':l.t_status==='no'?'↩️ فتحها وضغط «أعتذر»':l.t_opened?'👀 فتح الدعوة':'⏳ لم يفتحها بعد';t.appendChild(tp);}
       var tm=Date.parse(l.created_at||'');if(tm){var s2=document.createElement('span');s2.style.fontSize='12px';s2.textContent=new Date(tm).toLocaleString('ar-SA-u-nu-latn',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});t.appendChild(s2);}
       el.appendChild(t);
       var r=document.createElement('div');r.className='row';
@@ -297,6 +301,12 @@ select{background:#11131B;color:#F3F1EC;border:1px solid #33374A;border-radius:1
       sel.setAttribute('aria-label','حالة الطلب');sel.onchange=function(){setLead(l,sel.value);};r.appendChild(sel);
       el.appendChild(r);box.appendChild(el);
     });
+    if(shown.length>LLIM){
+      var more=document.createElement('button');more.type='button';more.className='btn small ghost';more.style.cssText='display:block;margin:12px auto 0';
+      more.textContent=lAll?'إخفاء الطلبات الأقدم':'عرض كل الطلبات ('+shown.length+')';
+      more.onclick=function(){drawLeads.all=!lAll;drawLeads();};
+      box.appendChild(more);
+    }
   }
   function setLead(l,st){l.status=st;drawLeads();post({a:'leadStatus',m:M,id:l.id,status:st}).catch(function(){toast('لم يُحفظ');});}
   setTimeout(function(){var c=$('leadsAll');if(c)c.addEventListener('change',drawLeads);},0);
@@ -305,7 +315,9 @@ select{background:#11131B;color:#F3F1EC;border:1px solid #33374A;border-radius:1
     showList();
     var box=$('events');box.innerHTML='';
     if(!events.length){box.innerHTML='<p class="muted">لا توجد دعوات بعد. ابدأ بـ"دعوة جديدة".</p>';return;}
-    events.forEach(function(e){
+    var LIM=3,showAll=drawList.all===true;
+    events.forEach(function(e,i){
+      if(!showAll&&i>=LIM)return;
       var el=document.createElement('div');el.className='ev';
       var t=document.createElement('div');t.className='t';
       var biz=e.type==='business',head=biz?e.shop:e.names;
@@ -319,8 +331,18 @@ select{background:#11131B;color:#F3F1EC;border:1px solid #33374A;border-radius:1
       btn('تعديل','ghost',function(){openForm(e);});
       btn('نسخ رابط اللوحة','ghost',function(){copy(panelLink(e));});
       var a=document.createElement('a');a.className='btn small ghost';a.textContent='معاينة';a.target='_blank';a.rel='noopener';a.href=previewLink(e.id);r.appendChild(a);
+      if(!e.guests)btn('حذف','ghost del',function(){
+        if(!confirm('حذف «'+(head||e.title||'الدعوة')+'» نهائيًا؟ لا يمكن التراجع.'))return;
+        post({a:'delEvent',m:M,e:e.id}).then(function(d){if(d&&d.ok){events=events.filter(function(x){return x.id!==e.id;});drawList();toast('حُذفت');}else toast(d&&d.error==='has_guests'?'لا يمكن حذف دعوة فيها ضيوف':'تعذّر الحذف');}).catch(function(){toast('تعذّر الاتصال');});
+      });
       el.appendChild(r);box.appendChild(el);
     });
+    if(events.length>LIM){
+      var more=document.createElement('button');more.type='button';more.className='btn small ghost';more.style.cssText='display:block;margin:12px auto 0';
+      more.textContent=showAll?'إخفاء الدعوات الأقدم':'عرض كل الدعوات ('+events.length+')';
+      more.onclick=function(){drawList.all=!showAll;drawList();};
+      box.appendChild(more);
+    }
   }
 
   function openForm(e){
