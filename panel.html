@@ -156,13 +156,73 @@ html[data-mode="light"] .gc .tag{background:#EFEFF1;color:#3A3D48}
 #sendBox .row{margin-top:12px}
 @keyframes lbp{0%,100%{box-shadow:0 0 0 0 rgba(235,192,107,0)}40%{box-shadow:0 0 0 6px rgba(235,192,107,.35)}}
 .lockbar.pulse{animation:lbp 1.2s ease 2}
+
+/* ---- الوضع الفاتح ---- */
+html[data-mode="light"],html[data-mode="light"] body{background:#F6F5F1;color:#16171C}
+html[data-mode="light"] .muted,html[data-mode="light"] .note,html[data-mode="light"] .empty{color:#6E6A7C}
+html[data-mode="light"] .sub,html[data-mode="light"] .stat span,html[data-mode="light"] .kpi span,html[data-mode="light"] .install p{color:#5E5A6E}
+html[data-mode="light"] .box,html[data-mode="light"] .stat,html[data-mode="light"] .g,html[data-mode="light"] .kpi,html[data-mode="light"] .rc{background:#FFFFFF;border-color:#E4E1D8}
+html[data-mode="light"] .kpi{color:#5E5A6E}html[data-mode="light"] .kpi b{color:#16171C}
+html[data-mode="light"] .kpi.gold,html[data-mode="light"] .kpi.gold b{color:#A77A22;border-color:#D9B15E}
+html[data-mode="light"] .addin{background:#FBFAF7;border-color:#D8CFB8}
+html[data-mode="light"] .addin summary,html[data-mode="light"] .more summary{color:#A77A22}
+html[data-mode="light"] textarea,html[data-mode="light"] input[type=search],html[data-mode="light"] input[type=datetime-local]{background:#FFFFFF;color:#16171C;border-color:#D6D2C8}
+html[data-mode="light"] .ghost{border-color:#CFCAD9;color:#16171C}
+html[data-mode="light"] .tab{border-color:#D6D2C8;color:#4A4658}
+html[data-mode="light"] .tab[aria-pressed=true]{background:#16171C;border-color:#16171C;color:#fff}
+html[data-mode="light"] .badge{border-color:#D6D2C8;color:#5E5A6E}
+html[data-mode="light"] .badge.yes{border-color:#9FD3B0;color:#1F7A45}html[data-mode="light"] .badge.no{border-color:#EDB4AA;color:#B5402C}html[data-mode="light"] .badge.seen{border-color:#E3C98A;color:#8E6616}
+html[data-mode="light"] .stat.yes b{color:#1F7A45}html[data-mode="light"] .stat.no b{color:#B5402C}html[data-mode="light"] .stat.wait b{color:#A77A22}
+html[data-mode="light"] .menu-pop{background:#FFFFFF;border-color:#E4E1D8;box-shadow:0 18px 40px rgba(0,0,0,.12)}
+html[data-mode="light"] .menu-pop button:hover,html[data-mode="light"] .menu-pop button:focus-visible{background:#F2F0EA}
+html[data-mode="light"] .install{background:linear-gradient(180deg,#FFFFFF,#F7F4EC);border-color:#E4E1D8}
+html[data-mode="light"] .tabbar{background:rgba(255,255,255,.96);border-top-color:#E4E1D8}
+html[data-mode="light"] .tabbar button{color:#6E6A7C}
+html[data-mode="light"] .tabbar button[aria-current="page"]{background:rgba(235,192,107,.22);color:#8E6616}
+html[data-mode="light"] .lockbar{background:linear-gradient(180deg,#FFF8E8,#FFFDF7);border-color:#E3C98A}
+html[data-mode="light"] .sst div{background:#F4F2EC}
+html[data-mode="light"] .linkbtn{color:#5E5A6E}
+html[data-mode="light"] .imp{background:#EEF9F2}
+html[data-mode="light"] .hero-dove{filter:drop-shadow(0 6px 10px rgba(0,0,0,.18))}
+html[data-mode="light"] #lockPrev{border-color:#CFCAD9;color:#16171C}
+
+.msw{all:unset;cursor:pointer;align-self:flex-end;display:inline-flex;align-items:center;gap:8px;height:32px;padding:2px 12px 2px 2px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid #3A3F55;color:#B4B0C2;font-size:12.5px;font-weight:700;direction:ltr;flex:none}
+.msw-k{width:26px;height:26px;border-radius:50%;background:#E4E1EE;color:#16171C;display:grid;place-items:center}
+.msw-k svg{width:15px;height:15px}
+.msw-sun{display:none}
+.msw-t::after{content:"داكن"}
+html[data-mode="light"] .msw{background:#FFFFFF;border-color:#D0CABA;color:#16171C;padding:2px 2px 2px 12px;flex-direction:row-reverse}
+html[data-mode="light"] .msw-k{background:#16171C;color:#FFFFFF}
+html[data-mode="light"] .msw-moon{display:none}
+html[data-mode="light"] .msw-sun{display:block}
+html[data-mode="light"] .msw-t::after{content:"فاتح"}
+.msw:focus-visible{outline:2px solid #EBC06B;outline-offset:3px}
 </style>
+<style id="zbrand">
+.zlg{display:flex;align-items:center;gap:10px;text-decoration:none;line-height:1;flex:none}
+.zlg .zlogo,.zlg .zl-t{flex:none;display:block}
+.zlg{gap:8px!important}.zlg .zlogo{width:34px!important;height:34px!important}.zlg .zl-t{width:58px!important;height:24px!important}
+.zlg .zl-e *{stroke:#EBC06B}
+.zlg .zl-sl{fill:#EBC06B}.zlg .zl-w rect{fill:#16112A}
+.zlg .zl-t .zl-l,.zlg .zl-t .zl-s{fill:#F3F1EC}
+html[data-mode="light"] .zlg .zl-e *{stroke:#16171C}
+html[data-mode="light"] .zlg .zl-sl{fill:#C9962F}
+html[data-mode="light"] .zlg .zl-t .zl-l,html[data-mode="light"] .zlg .zl-t .zl-s{fill:#16171C;stroke:none}
+#mtog.msw{position:relative!important;top:auto!important;left:auto!important;width:52px;height:44px;padding:0 4px;gap:0;box-sizing:border-box;justify-content:flex-start;background:transparent;border:0;border-radius:12px;margin:0;align-self:center;flex:none}
+#mtog.msw::before{content:"";position:absolute;left:0;right:0;top:7px;height:30px;box-sizing:border-box;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid #3A3F55}
+html[data-mode="light"] #mtog.msw::before{background:#FFFFFF;border-color:#CFC9BB}
+#mtog .msw-k{position:relative;width:22px;height:22px}
+#mtog svg{width:14px;height:14px}
+#mtog .msw-t{display:none}
+</style>
+<script>try{var zm=localStorage.getItem("zarf_mode");if(zm==="light"||(!zm&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches))document.documentElement.setAttribute("data-mode","light")}catch(e){}</script>
 </head>
 <body>
 <div class="wrap">
   <div class="top">
-    <a class="logo" href="https://zarfii.com" target="_blank" rel="noopener">✉ ظرف</a>
-    <span class="muted" style="font-size:14px" id="who">لوحة صاحب المناسبة · لا تشاركها</span>
+    <a class="logo zlg" href="https://zarfii.com" target="_blank" rel="noopener" aria-label="ظرف"><svg class="zlogo" viewBox="0 0 42 42" width="42" height="42" aria-hidden="true"><g class="zl-e" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="1" width="40" height="40" rx="12"/><rect x="11.5" y="13.5" width="19" height="15" rx="2.6"/><path d="M12.6 15.6L21 21.8L29.4 15.6"/></g></svg><svg class="zl-t" viewBox="768 72 637 268" width="83" height="35" aria-hidden="true"><path class="zl-l" fill-rule="evenodd" d="M1253 85.5V167C1272 149 1296 138 1321 138C1365 138 1398 172 1398 215V221C1398 256 1375 279 1342 279H1145Q1138 279 1131 277.5C1124 315 1098 337.5 1065 337.5C1052 337.5 1039 334 1026.5 327V289C1037 295 1047 298 1057 298C1078 298 1089 286 1089 263V167L1133 144V221C1133 231 1138 237 1149 237H1210V108.5ZM1253.5 237C1268 203 1293 179.5 1321 179.5C1341 179.5 1354.5 194 1354.5 215V224C1354.5 234 1352 237 1341 237ZM837 279C800 279 775 252 775 214V187L819 163.5V212C819 230 825 237 839 237H912C907 228 905 218 905 207C905 166 929 138 966 138C1000 138 1023 161 1023 195V222C1023 256 1000 279 966 279ZM966 237C954 237 948 227 948 207C948 189 954 179.5 966 179.5C975 179.5 979 185 979 195V221C979 232 975 237 966 237ZM947.5 99.5a22.5 22.5 0 1 0 45 0a22.5 22.5 0 1 0 -45 0Z"/><circle class="zl-s" cx="1320" cy="96" r="22.5"/></svg></a>
+    <span class="muted" style="font-size:13px;flex:1;text-align:center" id="who">لوحة صاحب المناسبة · لا تشاركها</span>
+    <button type="button" class="msw" id="mtog" role="switch" aria-checked="false" aria-label="لون الصفحة فاتح"><span class="msw-k"><svg class="msw-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15.5 3.5a8.5 8.5 0 1 0 5 14.6A7 7 0 0 1 15.5 3.5z" fill="currentColor"/><path d="M18 5.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5zM20.5 9.5l.3.7.7.3-.7.3-.3.7-.3-.7-.7-.3.7-.3z" fill="currentColor"/></svg><svg class="msw-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg></span><span class="msw-t"></span></button>
   </div>
 
   <p id="loading" class="muted">جارٍ التحميل…</p>
@@ -180,7 +240,7 @@ html[data-mode="light"] .gc .tag{background:#EFEFF1;color:#3A3D48}
     </div>
 
     <div class="lockbar" id="lockBar" hidden>
-      <b>لوحتك جاهزة للتجهيز 🤍</b>
+      <b>لوحتك جاهزة</b>
       <span>أضف ضيوفك وعاين دعوتك على راحتك. وحين تجهز، أتمم طلبك ليبدأ الإرسال.</span>
       <div class="lockbtns"><a class="btn" id="payBtn" target="_blank" rel="noopener">أتمم طلبك</a><a class="btn ghost" id="lockPrev" target="_blank" rel="noopener">معاينة دعوتك</a></div>
       <small>بعد إتمام الطلب نفعّل الإرسال خلال وقت قصير، ويصلك تأكيد على واتساب.</small>
@@ -189,7 +249,7 @@ html[data-mode="light"] .gc .tag{background:#EFEFF1;color:#3A3D48}
     <div class="hero" id="hero" hidden data-tab="home">
       <img class="hero-dove" src="dove-idle.webp" alt="" width="84" height="60">
       <div class="hero-env">
-        <span class="hero-seal" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><g fill="#2A1A08"><rect x="3" y="9" width="2.2" height="6" rx="1.1"/><rect x="7.2" y="6" width="2.2" height="12" rx="1.1"/><rect x="11.4" y="3.5" width="2.2" height="17" rx="1.1"/><rect x="15.6" y="6" width="2.2" height="12" rx="1.1"/><rect x="19.8" y="9" width="2.2" height="6" rx="1.1"/></g></svg></span>
+        <span class="hero-seal" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><g fill="#2A1A08"><rect x="3" y="7.40" width="2.2" height="9.2" rx="1.1"/><rect x="7.2" y="3.55" width="2.2" height="16.9" rx="1.1"/><rect x="11.4" y="5.85" width="2.2" height="12.3" rx="1.1"/><rect x="15.6" y="2.00" width="2.2" height="20" rx="1.1"/><rect x="19.8" y="6.60" width="2.2" height="10.8" rx="1.1"/></g></svg></span>
         <small id="hKind">دعوة</small>
         <b id="hNames"></b>
         <span class="hero-line" aria-hidden="true"><i></i>♥<i></i></span>
@@ -556,6 +616,7 @@ html[data-mode="light"] .gc .tag{background:#EFEFF1;color:#3A3D48}
   }
 
   function drawGate(d){
+    if(LOCK&&d.event.tickets==='1'){$('gateBox').hidden=false;$('gShare').removeAttribute('href');$('gShare').onclick=function(e){e.preventDefault();lockMsg();};$('gCopy').onclick=lockMsg;return;}
     if(!d.gate){$('gateBox').hidden=true;return;}
     var u=new URL('scan.html',location.href);u.search='?e='+encodeURIComponent(E)+'&k='+encodeURIComponent(d.gate);var link=u.href;
     $('gLink').textContent=link;$('gateBox').hidden=false;
@@ -863,5 +924,6 @@ html[data-mode="light"] .gc .tag{background:#EFEFF1;color:#3A3D48}
   load();
 })();
 </script>
+<script>(function(){var b=document.getElementById('mtog');if(!b)return;var h=document.documentElement;function sync(){var l=h.getAttribute('data-mode')==='light';b.setAttribute('aria-checked',l?'true':'false');b.setAttribute('aria-label',l?'لون الصفحة داكن':'لون الصفحة فاتح');}sync();b.addEventListener('click',function(){var l=h.getAttribute('data-mode')==='light';if(l)h.removeAttribute('data-mode');else h.setAttribute('data-mode','light');try{localStorage.setItem('zarf_mode',l?'dark':'light')}catch(e){}sync();if(window.zarfEvent)try{zarfEvent('mode_toggle',{mode:l?'dark':'light'})}catch(e){}});})();</script>
 </body>
 </html>
