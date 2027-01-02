@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>جهّز تذاكر الباركود لضيوفك · ظرف</title>
+<title>احجز تذاكر الباركود لموعد زواجك · ظرف</title>
 <meta name="description" content="جهّز دعوات زواجك وتذاكر الدخول بالباركود في دقائق: بيانات الحفل، قائمة الضيوف من ملف إكسل، ومعاينة التذكرة قبل الدفع.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="جهّز تذاكر الباركود لضيوفك · ظرف">
-<meta property="og:description" content="ارفع قائمة ضيوفك، وشاهد تذكرتهم قبل الدفع.">
+<meta property="og:title" content="احجز تذاكر الباركود لموعد زواجك · ظرف">
+<meta property="og:description" content="ثبّت موعدك الآن، وجهّز قائمة ضيوفك على راحتك.">
 <meta property="og:image" content="https://zarfii.com/og-barcode.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -34,7 +34,7 @@ h1{margin:6px 0 6px;font-size:clamp(28px,6.5vw,40px);line-height:1.35}
 .card{background:#171A25;border:1px solid #262A3A;border-radius:20px;padding:18px}
 .card h2{margin:0 0 4px;font-size:21px}.card .sub{margin:0 0 16px;color:#B4B0C2;font-size:15px;line-height:1.7}
 label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700;color:#E4E1EE;flex:1;min-width:0}
-input,textarea{background:#0E1017;border:1px solid #2E3245;border-radius:12px;color:#F3F1EC;font:inherit;font-size:16px;padding:12px;font-weight:400;width:100%}
+input,textarea{box-sizing:border-box;max-width:100%;min-width:0;background:#0E1017;border:1px solid #2E3245;border-radius:12px;color:#F3F1EC;font:inherit;font-size:16px;padding:12px;font-weight:400;width:100%}
 input:focus,textarea:focus{outline:2px solid #EBC06B;outline-offset:1px;border-color:transparent}
 textarea{resize:vertical;line-height:1.8}
 .row{display:flex;gap:10px;margin-bottom:12px}
@@ -111,6 +111,24 @@ main>section+section{margin-top:14px}
 .addon span{flex:1;display:flex;flex-direction:column;gap:2px}.addon b{font-size:16px}.addon small{font-size:13px;color:#9E99B3;font-weight:400}
 .addon em{font-style:normal;color:#EBC06B;font-weight:800;white-space:nowrap}
 .wa{display:block;text-align:center;margin-top:14px;font-size:14px;color:#C9C5D6}
+
+.gw{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.gc{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:18px 10px;border-radius:20px;border:1px solid #2E3245;background:#11131B;color:#F3F1EC}
+.gc b{font-size:17px;font-weight:800}.gc>span:not(.ib):not(.tx),.gc .tx>span{font-size:13.5px;color:#9C98AC}
+.gc .tx{color:inherit}.gc .tag{font-style:normal}
+.gc.wide{grid-column:1/-1;flex-direction:row;justify-content:flex-start;gap:14px;text-align:right;padding:16px}
+.gc.wide .ib{flex:none;width:58px;height:58px;border-radius:16px;background:rgba(47,109,181,.16);display:flex;align-items:center;justify-content:center}
+.gc.wide .tx{display:flex;flex-direction:column;gap:4px}
+.gc.wide .tx b{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.gc .tag{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:#242838;color:#C9C5D6}
+.gc:focus-visible{outline:2px solid #EBC06B;outline-offset:2px}
+html[data-mode="light"] .gc{background:#FFFFFF;border-color:#E2E2E2;color:#16171C}
+html[data-mode="light"] .gc>span:not(.ib):not(.tx),html[data-mode="light"] .gc .tx>span{color:#6E7485}
+html[data-mode="light"] .gc.wide .ib{background:#E6F0FC}
+html[data-mode="light"] .gc .tag{background:#EFEFF1;color:#3A3D48}
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:50px;text-align:right;line-height:24px}
+input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and-time-value{text-align:right;min-height:24px}
+#g,#vn{height:50px}
 </style>
 <!-- Zarf tracking: Google Analytics, Meta Pixel, TikTok Pixel -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-E3THXGSPKY"></script>
@@ -244,41 +262,41 @@ html[data-mode="light"] #mtog.msw::before{background:#FFFFFF;border-color:#CFC9B
 <main>
   <div class="mrow"><button type="button" class="msw" id="mtog" role="switch" aria-checked="false" aria-label="لون الصفحة فاتح"><span class="msw-k"><svg class="msw-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15.5 3.5a8.5 8.5 0 1 0 5 14.6A7 7 0 0 1 15.5 3.5z" fill="currentColor"/><path d="M18 5.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5zM20.5 9.5l.3.7.7.3-.7.3-.3.7-.3-.7-.7-.3.7-.3z" fill="currentColor"/></svg><svg class="msw-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg></span><span class="msw-t"></span></button></div>
   <span class="tag">أداة من ظرف</span>
-  <h1>تذاكر باركود لضيوفك</h1>
-  <p class="lead">اكتب أسماء ضيوفك وأرقامهم، ويصل كل ضيف دعوة باسمه فيها تذكرة دخول بالباركود، تمسحها المشرفة عند الباب.</p>
-  <ul class="hp"><li>جاهزة في نفس اليوم</li><li>ترسلها بضغطة من واتساب</li><li>معاينة التذكرة قبل الدفع</li></ul>
+  <h1>احجز تذاكر الباركود لموعد زواجك</h1>
+  <p class="lead">ثبّت موعدك الآن، وجهّز قائمة ضيوفك على راحتك. يصل كل ضيف دعوة باسمه فيها تذكرة دخول بالباركود، تمسحها المشرفة عند الباب.</p>
+  <ul class="hp"><li>لوحتك جاهزة في نفس اليوم</li><li>ترسلها بضغطة من واتساب</li><li>معاينة التذكرة قبل الدفع</li></ul>
 
   <section class="card" data-s="1" id="s1">
     <h2><span class="num">1</span>بيانات الحفل</h2><p class="sub">تظهر في الدعوة وعلى تذكرة كل ضيف.</p>
-    <div class="row"><label>اسم العريس<input id="g" maxlength="20" placeholder="مثال: فيصل" autocomplete="off"></label><label>اسم العروس<input id="br" maxlength="20" placeholder="مثال: نوف" autocomplete="off"></label></div>
-    <div class="row"><label>تاريخ الحفل<input id="dt" type="date"></label><label><span>الوقت <span class="opt">(اختياري)</span></span><input id="tm" type="time"></label></div>
-    <div class="row" style="margin:0"><label>القاعة والمدينة<input id="vn" maxlength="60" placeholder="مثال: قاعة الياسمين، الرياض"></label></div>
+    <div class="row"><label>اسم العروسين<input id="g" maxlength="40" placeholder="مثال: فيصل ونوف" autocomplete="off"></label></div>
+    <div class="row"><label>تاريخ الحفل<input id="dt" type="date" required></label><label id="tmBox" hidden><span>الوقت <span class="opt">(اختياري)</span></span><input id="tm" type="time"></label></div>
+    <div class="row" style="margin:0"><label><span>القاعة والمدينة <span class="opt">(اختياري)</span></span><input id="vn" maxlength="60" placeholder="مثال: قاعة الياسمين، الرياض"></label></div>
       </section>
 
   <section class="card" data-s="2" id="s2">
     <h2><span class="num">2</span>الضيوف</h2><p class="sub">لكل ضيف أو عائلة تذكرة واحدة، مع عدد من يدخل بها.</p>
-    <div class="ways">
-      <label class="way" for="xf" tabindex="0"><i>📄</i><b>ارفع ملف إكسل</b><span>الاسم، العدد، الجوال</span></label>
-      <button type="button" class="way" id="typeIt"><i>✍️</i><b>اكتبها أو الصقها</b><span>كل ضيف في سطر</span></button>
+    <div class="gw">
+      <button type="button" class="gc" id="waC"><svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true"><path fill="#25D366" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg><b>من واتساب</b><span>شارك جهات الاتصال</span></button>
+      <button type="button" class="gc" id="typeIt"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M18.4 2.6a2 2 0 0 1 2.9 2.9L12 14.8l-3.8 1 1-3.8z"/></svg><b>كتابة أو لصق</b><span>الاسم ثم الرقم</span></button>
+      <label class="gc" for="xf" tabindex="0"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#2E7D32" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="#2E7D32" fill-opacity=".12"/><path d="M3 9.5h18M3 14.5h18M9 9.5V20M15 9.5V20"/></svg><b>ملف إكسل</b><span>أسماء وأرقام</span></label>
+      
+      <button type="button" class="gc" id="pickC"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#2F6DB5" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="7.5" r="2.6"/><circle cx="5.5" cy="10" r="2.1"/><circle cx="18.5" cy="10" r="2.1"/><path d="M7.5 19c.6-2.8 2.3-4.3 4.5-4.3s3.9 1.5 4.5 4.3M2.5 18c.4-1.8 1.4-2.8 3-3M21.5 18c-.4-1.8-1.4-2.8-3-3"/></svg><b>جهات الاتصال</b><span>من هاتف أندرويد</span></button>
     </div>
+    <input type="file" id="vcf" accept=".vcf,text/vcard,text/x-vcard" hidden>
     <input type="file" id="xf" accept=".xlsx,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" hidden>
     <a class="tpl" href="zarf-guests.xlsx" download>تنزيل نموذج ملف الإكسل</a>
+    <div id="typeBox" hidden>
     <textarea id="nm" rows="7" placeholder="الاسم | العدد | الجوال&#10;عائلة أبو محمد | 5 | 0501234567&#10;خالد العتيبي"></textarea>
     <div class="cnt"><div><b id="cI">0</b><small>تذكرة</small></div><div><b id="cP">0</b><small>شخص</small></div><div><b id="cM">0</b><small>بأرقام جوال</small></div></div>
-    <p class="msg" id="xMsg">ليست جاهزة الآن؟ تابع، وأرسلها لنا بعد الدفع.</p>
+    </div>
+    <p class="msg" id="xMsg">ليست جاهزة الآن؟ احجز موعدك، وأضف ضيوفك من لوحتك متى شئت قبل الحفل.</p>
   </section>
 
   <section class="card" data-s="3" id="s3">
-    <h2><span class="num">3</span>شكل التذكرة ومعاينتها</h2><p class="sub">هكذا تظهر التذكرة داخل الدعوة، قبل الحفل بيوم. <b class="pvc" id="pvc">0 تذكرة</b></p>
-    <div class="themes" role="group" aria-label="لون التذكرة">
-      <button type="button" class="th" data-t="classic" aria-pressed="true"><i style="background:#D4AF6A"></i>ذهبي</button>
-      <button type="button" class="th" data-t="white" aria-pressed="false"><i style="background:#22304D"></i>أبيض</button>
-      <button type="button" class="th" data-t="rose" aria-pressed="false"><i style="background:#D98AA0"></i>وردي</button>
-      <button type="button" class="th" data-t="emerald" aria-pressed="false"><i style="background:#153529"></i>أخضر</button>
-    </div>
-    <div class="pv"><div class="tk" id="tk" data-t="classic">
+    <h2>معاينة تذكرة ضيفك</h2><p class="sub">هكذا تظهر التذكرة داخل الدعوة، قبل الحفل بيوم. <b class="pvc" id="pvc">0 تذكرة</b></p>
+    <div class="pv"><div class="tk" id="tk" data-t="white">
       <img src="dove-idle.webp" alt="" width="64" height="64">
-      <span class="k">تذكرة دخول</span><span class="n" id="tN">عائلة أبو فهد</span><span class="c" id="tC">الدخول لشخصين</span>
+      <span class="k">تذكرة دخول</span><span class="n" id="tN">ضيفك الكريم</span><span class="c" id="tC">الدخول لشخص واحد</span>
       <div class="q"><svg viewBox="-2 -2 29 29" class="tq" role="img" aria-label="رمز QR نموذجي غير حقيقي" shape-rendering="crispEdges"><rect x="-2" y="-2" width="29" height="29" fill="#fff"/><g fill="#000"><path d="M0 0h7v7h-7zM1 1v5h5v-5zM2 2h3v3h-3z" fill-rule="evenodd"/><path d="M18 0h7v7h-7zM19 1v5h5v-5zM20 2h3v3h-3z" fill-rule="evenodd"/><path d="M0 18h7v7h-7zM1 19v5h5v-5zM2 20h3v3h-3z" fill-rule="evenodd"/><path d="M8 0h1v1h-1zM9 0h1v1h-1zM11 0h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM16 0h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM10 1h1v1h-1zM11 1h1v1h-1zM13 1h1v1h-1zM14 1h1v1h-1zM9 2h1v1h-1zM11 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM15 2h1v1h-1zM16 2h1v1h-1zM9 3h1v1h-1zM12 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM16 4h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM15 6h1v1h-1zM10 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM18 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM0 10h1v1h-1zM2 10h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM19 10h1v1h-1zM20 10h1v1h-1zM21 10h1v1h-1zM24 10h1v1h-1zM0 11h1v1h-1zM1 11h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM6 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM1 12h1v1h-1zM3 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM19 12h1v1h-1zM23 12h1v1h-1zM24 12h1v1h-1zM6 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM21 13h1v1h-1zM24 13h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM20 14h1v1h-1zM23 14h1v1h-1zM3 15h1v1h-1zM4 15h1v1h-1zM6 15h1v1h-1zM9 15h1v1h-1zM10 15h1v1h-1zM13 15h1v1h-1zM14 15h1v1h-1zM15 15h1v1h-1zM18 15h1v1h-1zM22 15h1v1h-1zM24 15h1v1h-1zM0 16h1v1h-1zM5 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM21 16h1v1h-1zM9 17h1v1h-1zM10 17h1v1h-1zM11 17h1v1h-1zM12 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM18 17h1v1h-1zM22 17h1v1h-1zM24 17h1v1h-1zM8 18h1v1h-1zM14 18h1v1h-1zM19 18h1v1h-1zM21 18h1v1h-1zM9 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM22 19h1v1h-1zM8 20h1v1h-1zM11 20h1v1h-1zM13 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM24 20h1v1h-1zM9 21h1v1h-1zM10 21h1v1h-1zM11 21h1v1h-1zM14 21h1v1h-1zM18 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM23 22h1v1h-1zM8 23h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM17 23h1v1h-1zM18 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM14 24h1v1h-1zM17 24h1v1h-1zM18 24h1v1h-1zM20 24h1v1h-1zM22 24h1v1h-1z"/></g><rect x="7.6" y="10.4" width="9.8" height="4.2" rx="1" fill="#fff" stroke="#000" stroke-width=".3"/><text x="12.5" y="13.35" font-size="2.3" text-anchor="middle" font-family="Tajawal" font-weight="700" fill="#000">نموذج</text></svg></div>
       <span class="e" id="tE">زواج فيصل ونوف</span><span class="v" id="tV">قاعة الياسمين · الرياض</span>
     </div></div>
@@ -287,7 +305,7 @@ html[data-mode="light"] #mtog.msw::before{background:#FFFFFF;border-color:#CFC9B
   </section>
 
   <section class="card" data-s="4" id="s4">
-    <h2><span class="num">4</span>من يرسل الدعوات؟</h2><p class="sub" id="sumSub">نفس الدعوة والتذاكر، والفرق في الإرسال.</p>
+    <h2><span class="num">3</span>اختر باقتك واحجز</h2><p class="sub" id="sumSub">نفس الدعوة والتذاكر، والفرق في الإرسال.</p>
     <div class="plans" role="radiogroup" aria-label="طريقة الإرسال">
       <button type="button" class="plan" role="radio" data-p="managed" data-v="249" aria-checked="true"><span class="pt"><b>نرسل عنك</b><em>الأريح</em></span><span class="pd">نرسل الدعوات من رقم ظرف حتى 300 دعوة، ولك لوحة متابعة.</span><span class="pp">249 ريال</span></button>
       <button type="button" class="plan" role="radio" data-p="self" data-v="149" aria-checked="false"><span class="pt"><b>أرسل بنفسك</b></span><span class="pd">ترسل كل دعوة بضغطة واتساب من لوحتك.</span><span class="pp">149 ريال</span></button>
@@ -303,9 +321,9 @@ html[data-mode="light"] #mtog.msw::before{background:#FFFFFF;border-color:#CFC9B
     <div class="sum"><span>الإجمالي</span><b id="tot">249 ريال</b></div>
     <label style="margin-top:14px">رقم واتساب للتواصل معك<input id="ph" type="tel" inputmode="tel" maxlength="16" placeholder="05xxxxxxxx" dir="ltr"></label>
     <p class="err" id="err" hidden></p>
-    <button type="button" class="go" id="go">جهّز التذاكر · 249 ريال</button>
+    <button type="button" class="go" id="go">احجز الدعوات · 249 ريال</button>
     <div class="pay">دفع آمن عبر <i>Apple Pay</i><i>Visa</i><i>Mastercard</i></div>
-    <p class="note">جاهزة في نفس اليوم، أو تسترد مالك.</p>
+    <p class="note">لوحتك جاهزة في نفس اليوم، أو تسترد مالك.</p>
   </section>
   <section class="band">
     <b>عندك استفسار حول طلبك؟</b>
@@ -316,7 +334,7 @@ html[data-mode="light"] #mtog.msw::before{background:#FFFFFF;border-color:#CFC9B
 
 <div class="bar"><div class="bar-in">
   <div class="info"><b id="bI">0 تذكرة</b><span id="bP">نرسل عنك · 249 ريال</span></div>
-  <button type="button" class="nx" id="nx">جهّز التذاكر</button>
+  <button type="button" class="nx" id="nx">احجز الدعوات</button>
 </div></div>
 
 <script>
@@ -399,24 +417,24 @@ html[data-mode="light"] #mtog.msw::before{background:#FFFFFF;border-color:#CFC9B
     }).filter(function(g){return g.name;});
   }
 
-  var guests=[],theme='classic',seen={},plan=/plan=self/.test(location.search)?'self':'managed';
+  var guests=[],theme='white',seen={},plan=/plan=self/.test(location.search)?'self':'managed';
   var PL={managed:{v:249,n:'نرسل عنك',pk:'باركود · نرسل عنك'},self:{v:149,n:'أرسل بنفسك',pk:'باركود · أرسل بنفسك'}};
   function price(){var p=PL[plan].v+($('hallOn')&&$('hallOn').checked?79:0);if(plan==='managed'&&guests.length>300)p+=Math.ceil((guests.length-300)*0.5);return p;}
   function ev(n,p){try{if(window.zarfEvent)zarfEvent(n,p||{});}catch(e){}}
   function ppl(n){return n===1?'لشخص واحد':n===2?'لشخصين':n<=10?'لـ'+n+' أشخاص':'لـ'+n+' شخصًا';}
-  function couple(){var g=$('g').value.trim(),b=$('br').value.trim();return g&&b?g+' و'+b:(g||b||'فيصل ونوف');}
+  function couple(){return $('g').value.trim().replace(/\s+/g,' ')||'فيصل ونوف';}
   function fmtDate(v){if(!v)return '';try{return new Date(v+'T12:00:00').toLocaleDateString('ar-SA-u-nu-latn-ca-gregory',{weekday:'long',day:'numeric',month:'long'});}catch(e){return v;}}
   function render(){
     var n=guests.length,c=n+' تذكرة';
     $('cI').textContent=n;$('cP').textContent=guests.reduce(function(a,g){return a+g.allowed;},0);$('cM').textContent=guests.filter(function(g){return g.phone;}).length;
     $('pvc').textContent=c;$('bI').textContent=c;$('pvEmpty').hidden=!!n;
-    var g0=guests[0]||{name:'عائلة أبو فهد',allowed:2};
+    var g0=guests[0]||{name:'ضيفك الكريم',allowed:1};
     $('tN').textContent=g0.name;$('tC').textContent='الدخول '+ppl(g0.allowed);
     $('tE').textContent='زواج '+couple();
     var v=[$('vn').value.trim(),fmtDate($('dt').value),$('tm').value].filter(Boolean).join(' · ');$('tV').textContent=v||'القاعة والموعد';
     $('incT').textContent=n?n+' دعوة باسم كل ضيف، مع تذكرة باركود لكل دعوة':'دعوة باسم كل ضيف، وتذكرة باركود لكل دعوة';
     var p=price();$('tot').textContent=p+' ريال';$('bP').textContent=PL[plan].n+' · '+p+' ريال';
-    if($('go').getAttribute('aria-disabled')!=='true')$('go').textContent='جهّز التذاكر · '+p+' ريال';
+    if($('go').getAttribute('aria-disabled')!=='true')$('go').textContent='احجز الدعوات · '+p+' ريال';
     $('incS').textContent=plan==='managed'?'نرسل الدعوات عنك من رقم ظرف':'زر واتساب بجانب كل اسم في لوحتك';
     var ex=plan==='managed'&&guests.length>300;$('xtra').hidden=!ex;if(ex)$('xtra').textContent='قائمتك '+guests.length+' دعوة: يشمل السعر 300، والباقي '+(guests.length-300)+' دعوة × 50 هللة.';
   }
@@ -425,18 +443,74 @@ html[data-mode="light"] #mtog.msw::before{background:#FFFFFF;border-color:#CFC9B
     render();
   }
   $('nm').addEventListener('input',parse);
-  ['g','br','dt','tm','vn'].forEach(function(id){$(id).addEventListener('input',render);});
-  $('typeIt').onclick=function(){$('nm').focus();};
+  ['g','dt','tm','vn'].forEach(function(id){$(id).addEventListener('input',render);});
+  $('dt').addEventListener('input',function(){$('tmBox').hidden=!$('dt').value;});$('dt').addEventListener('change',function(){$('tmBox').hidden=!$('dt').value;});
+  try{$('dt').min=new Date().toISOString().slice(0,10);}catch(x){}
+  function showType(){$('typeBox').hidden=false;}
+  $('typeIt').onclick=function(){showType();$('nm').focus();};
+  // جهات الاتصال: تُضاف إلى القائمة للمراجعة، ولا يُرسل شيء قبل الحجز
+  function appendGuests(list,src){
+    var have={};guests.forEach(function(g){if(g.phone)have[g.phone]=1;});
+    var add=list.filter(function(g){if(!g.name)return false;if(g.phone){if(have[g.phone])return false;have[g.phone]=1;}return true;});
+    var cur=$('nm').value.trim();
+    if(add.length)showType();
+    $('nm').value=(cur?cur+'\n':'')+add.map(function(g){return g.name.replace(/[|｜]/g,' ')+(g.phone?' | 1 | '+g.phone:'');}).join('\n');parse();
+    $('xMsg').textContent=add.length?('أضفنا '+add.length+' من '+src+'. عدّل عدد الحضور لكل ضيف إن لزم.'):'لم نجد جهات جديدة.';
+    if(add.length)ev('tickets_contacts',{count:add.length,src:src});
+  }
+  if('contacts' in navigator&&'ContactsManager' in window){
+    $('pickC').onclick=function(){navigator.contacts.select(['name','tel'],{multiple:true}).then(function(cs){appendGuests((cs||[]).map(function(c){return {name:((c.name||[])[0]||'').trim(),phone:normPhone((c.tel||[])[0]||'')};}),'جهات الاتصال');}).catch(function(){});};
+  }
+  function parseVcf(t){
+    t=t.replace(/\r\n[ \t]/g,'').replace(/\n[ \t]/g,'');
+    return t.split(/BEGIN:VCARD/i).slice(1).map(function(card){
+      var fn='',n='',tel='';
+      card.split(/\r?\n/).forEach(function(l){
+        var i=l.indexOf(':');if(i<0)return;var k=l.slice(0,i).toUpperCase(),v=l.slice(i+1).trim();
+        if(/QUOTED-PRINTABLE/.test(k)){try{v=decodeURIComponent(v.replace(/=([0-9A-F]{2})/gi,'%$1'));}catch(e){}}
+        var base=k.split(';')[0].replace(/^ITEM\d+\./,'');
+        if(base==='FN'&&!fn)fn=v;else if(base==='N'&&!n)n=v.split(';').slice(0,2).reverse().join(' ').trim();else if(base==='TEL'&&!tel)tel=v;
+      });
+      return {name:(fn||n).replace(/\\,/g,',').trim(),phone:normPhone(tel)};
+    });
+  }
+  $('vcf').onchange=function(){
+    var f=this.files&&this.files[0];this.value='';if(!f)return;
+    f.text().then(function(t){var gs=parseVcf(t).slice(0,500);if(!gs.length){$('xMsg').textContent='لم نجد جهات اتصال في الملف.';return;}appendGuests(gs,'الملف');})
+      .catch(function(){$('xMsg').textContent='تعذّرت قراءة الملف.';});
+  };
+
+  // من واتساب: يرسل الرمز إلى رقم ظرف، ثم يشارك جهات الاتصال، فتظهر هنا للمراجعة
+  var WAC={code:'',seen:0,t:null,until:0};
+  function wacStart(){
+    if(!WAC.code){var a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',c='';for(var i=0;i<8;i++)c+=a[Math.floor(Math.random()*a.length)];WAC.code=c;}
+    WAC.until=Date.now()+30*60e3;
+    var wu='https://wa.me/14794671910?text='+encodeURIComponent('أضف ضيوفي إلى ظرف · رمز '+WAC.code);if(!window.open(wu,'_blank'))location.href=wu;
+    (function(t){$('xMsg').textContent=t;})('بانتظار جهات الاتصال من واتساب… أرسل الرسالة، ثم شارك ضيوفك هناك.');
+    clearInterval(WAC.t);WAC.t=setInterval(wacPoll,4000);setTimeout(wacPoll,1500);
+  }
+  function wacPoll(){
+    if(!WAC.code)return;if(Date.now()>WAC.until){clearInterval(WAC.t);return;}
+    var u=new URL(window.ZARF_API);u.searchParams.set('a','waContacts');u.searchParams.set('c',WAC.code);
+    fetch(u.toString()).then(function(r){return r.json();}).then(function(d){
+      if(!d||!d.ok)return;var cs=d.contacts||[];
+      if(cs.length>WAC.seen){var nw=cs.slice(WAC.seen);WAC.seen=cs.length;appendGuests(nw.map(function(c){return {name:c.name||('+'+c.tel),phone:normPhone(c.tel||'')};}),'واتساب');}
+      else if(d.linked&&!WAC.seen)(function(t){$('xMsg').textContent=t;})('وصل الرمز ✓ الآن شارك جهات الاتصال في واتساب: 📎 ← جهة اتصال.');
+    }).catch(function(){});
+  }
+  document.addEventListener('visibilitychange',function(){if(!document.hidden&&WAC.code)wacPoll();});
+  $('waC').onclick=function(){ev('tickets_wa_contacts',{});wacStart();};
   $('xf').onchange=function(){
     var f=this.files&&this.files[0];this.value='';if(!f)return;$('xMsg').textContent='جارٍ قراءة الملف…';
     (/\.csv$/i.test(f.name)?f.text().then(readCsv):f.arrayBuffer().then(readXlsx)).then(function(rows){
       var gs=rowsToGuests(rows).slice(0,500);
       if(!gs.length){$('xMsg').textContent='لم نجد أسماء في الملف. تأكد أن الأسماء في العمود الأول.';return;}
-      $('nm').value=gs.map(function(g){return g.name+(g.allowed>1||g.phone?' | '+g.allowed:'')+(g.phone?' | '+g.phone:'');}).join('\n');parse();
+      showType();$('nm').value=gs.map(function(g){return g.name+(g.allowed>1||g.phone?' | '+g.allowed:'')+(g.phone?' | '+g.phone:'');}).join('\n');parse();
       $('xMsg').textContent='تمت قراءة الملف. راجع القائمة وعدّل ما تريد.';ev('tickets_file_upload',{count:gs.length});
     }).catch(function(){$('xMsg').textContent='تعذّرت قراءة الملف. احفظه بصيغة xlsx أو csv وحاول مجددًا.';});
   };
-  document.querySelectorAll('.way[for]').forEach(function(l){l.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();$('xf').click();}});});
+  document.querySelectorAll('.gc[for]').forEach(function(l){l.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();$(l.getAttribute('for')).click();}});});
+  if(!('contacts' in navigator&&'ContactsManager' in window))$('pickC').onclick=function(){$('xMsg').textContent='هذه الطريقة تعمل من هاتف أندرويد. في آيفون استخدم «من واتساب»، فهي الأسهل.';};
   $('hallOn').addEventListener('change',function(){ev('tickets_addon',{hall:this.checked});render();});
   if(/hall=1/.test(location.search))$('hallOn').checked=true;
   document.querySelectorAll('.plan').forEach(function(b){b.onclick=function(){plan=b.dataset.p;document.querySelectorAll('.plan').forEach(function(x){x.setAttribute('aria-checked',String(x===b));});ev('tickets_plan',{plan:plan});render();};b.setAttribute('aria-checked',String(b.dataset.p===plan));});
@@ -445,8 +519,9 @@ html[data-mode="light"] #mtog.msw::before{background:#FFFFFF;border-color:#CFC9B
   function bad(id,m,el){var e=$(id);e.textContent=m;e.hidden=false;if(el){el.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){el.focus();},300);}return false;}
   function submit(){
     if($('go').getAttribute('aria-disabled')==='true')return;
-    if(!$('g').value.trim())return bad('err','اكتب اسم العريس في بيانات الحفل.',$('g'));
-    if(!$('br').value.trim())return bad('err','اكتب اسم العروس في بيانات الحفل.',$('br'));
+    if(!$('g').value.trim())return bad('err','اكتب اسم العروسين في بيانات الحفل.',$('g'));
+    if(!$('dt').value)return bad('err','اختر تاريخ الحفل لنحجز لك موعدك.',$('dt'));
+    if($('dt').value<new Date().toISOString().slice(0,10))return bad('err','تاريخ الحفل في الماضي، تأكد منه.',$('dt'));
     var raw=digits($('ph').value).replace(/\D/g,''),phone=normPhone(raw)||(raw.length>=8&&raw.length<=15?raw:'');
     if(!phone)return bad('err','اكتب رقم واتساب صحيحًا.',$('ph'));
     $('err').hidden=true;$('go').setAttribute('aria-disabled','true');$('go').textContent='لحظة…';
@@ -458,7 +533,7 @@ html[data-mode="light"] #mtog.msw::before{background:#FFFFFF;border-color:#CFC9B
         try{window.dispatchEvent(new CustomEvent('zarf:lead',{detail:{pkg:PL[plan].pk+($('hallOn').checked?' + القاعة':''),value:price()}}));}catch(x){}
         var PY=window.ZARF_PAY||{},hk=$('hallOn').checked?'_hall':'',pay=guests.length>300&&plan==='managed'?'':(plan==='self'?PY['tk:self'+hk]:PY['tk:managed'+hk]);
         if(pay&&pay.indexOf('https://')===0){var go=pay+(pay.indexOf('?')<0?'?':'&')+'client_reference_id='+encodeURIComponent(d.id);setTimeout(function(){location.href=go;},600);return;}
-        $('s4').innerHTML='<h2>وصلنا طلبك ✓</h2><p class="sub">سنراسلك على واتساب خلال دقائق لإكمال الدفع وتجهيز تذاكرك.</p>';document.querySelector('.bar').hidden=true;})
+        $('s4').innerHTML='<h2>وصلنا حجزك ✓</h2><p class="sub">نراسلك على واتساب لإكمال الدفع وتثبيت موعدك.</p>';document.querySelector('.bar').hidden=true;})
       .catch(function(){bad('err','تعذّر الإرسال، حاول مرة أخرى أو راسلنا عبر واتساب.');$('go').removeAttribute('aria-disabled');render();});
   }
   $('go').onclick=submit;

@@ -116,6 +116,26 @@ body{padding-top:env(safe-area-inset-top)}
 body.has-tabs .wrap{padding-bottom:110px}
 body.has-tabs .toast{bottom:90px}
 .upl{border:1px dashed rgba(235,192,107,.45);border-radius:14px;padding:12px;margin:8px 0 12px}
+.lockbar{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:18px;border:1px solid rgba(235,192,107,.45);background:linear-gradient(180deg,rgba(235,192,107,.12),rgba(235,192,107,.04))}
+.lockbar b{font-size:17px}.lockbar span{font-size:14.5px;line-height:1.7;opacity:.9}.lockbar small{font-size:12.5px;opacity:.7}
+.lockbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+#payBtn{background:#EBC06B;color:#11131B;font-weight:800}
+html[data-mode="light"] #payBtn{background:#11131B;color:#EBC06B}
+
+.gw{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.gc{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:18px 10px;border-radius:20px;border:1px solid #2E3245;background:#11131B;color:#F3F1EC}
+.gc b{font-size:17px;font-weight:800}.gc>span:not(.ib):not(.tx),.gc .tx>span{font-size:13.5px;color:#9C98AC}
+.gc .tx{color:inherit}.gc .tag{font-style:normal}
+.gc.wide{grid-column:1/-1;flex-direction:row;justify-content:flex-start;gap:14px;text-align:right;padding:16px}
+.gc.wide .ib{flex:none;width:58px;height:58px;border-radius:16px;background:rgba(47,109,181,.16);display:flex;align-items:center;justify-content:center}
+.gc.wide .tx{display:flex;flex-direction:column;gap:4px}
+.gc.wide .tx b{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.gc .tag{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:#242838;color:#C9C5D6}
+.gc:focus-visible{outline:2px solid #EBC06B;outline-offset:2px}
+html[data-mode="light"] .gc{background:#FFFFFF;border-color:#E2E2E2;color:#16171C}
+html[data-mode="light"] .gc>span:not(.ib):not(.tx),html[data-mode="light"] .gc .tx>span{color:#6E7485}
+html[data-mode="light"] .gc.wide .ib{background:#E6F0FC}
+html[data-mode="light"] .gc .tag{background:#EFEFF1;color:#3A3D48}
 </style>
 </head>
 <body>
@@ -137,6 +157,13 @@ body.has-tabs .toast{bottom:90px}
     <div id="headTxt">
       <h1 id="title"></h1>
       <p class="sub" id="sub"></p>
+    </div>
+
+    <div class="lockbar" id="lockBar" hidden>
+      <b>لوحتك جاهزة للتجهيز 🤍</b>
+      <span>أضف ضيوفك وعاين دعوتك على راحتك. وحين تجهز، ادفع لتفعيل الإرسال.</span>
+      <div class="lockbtns"><a class="btn" id="payBtn" target="_blank" rel="noopener">ادفع وفعّل الإرسال</a><a class="btn ghost" id="lockPrev" target="_blank" rel="noopener">معاينة دعوتك</a></div>
+      <small>بعد الدفع نفعّل الإرسال خلال وقت قصير، ويصلك تأكيد على واتساب.</small>
     </div>
 
     <div class="hero" id="hero" hidden data-tab="home">
@@ -262,18 +289,23 @@ body.has-tabs .toast{bottom:90px}
       </div>
       <details class="addin" id="addBox">
         <summary>＋ إضافة مدعوين</summary>
-        <div class="upl">
-          <p class="note" style="margin:0 0 8px"><b>ارفع ملف إكسل</b> فيه ثلاثة أعمدة: الاسم، عدد الحضور، رقم الجوال. العدد والجوال اختياريان.</p>
-          <div class="row">
-            <label class="btn gold small" for="xfile" style="cursor:pointer">📄 اختر ملف إكسل</label>
-            <input type="file" id="xfile" accept=".xlsx,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" hidden>
-            <a class="btn ghost small" href="zarf-guests.xlsx" download>تنزيل نموذج الملف</a>
-          </div>
-          <p class="muted" id="xInfo" style="font-size:14px;margin:6px 0 0"></p>
-        </div>
-        <p class="note">أو اكتب كل مدعو في سطر، وافصل العدد ورقم الجوال بعلامة |، مثل:<br>عائلة أبو محمد | 5 | 0501234567<br>خالد العتيبي</p>
+        <div class="gw">
+      <button type="button" class="gc" id="waC"><svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true"><path fill="#25D366" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg><b>من واتساب</b><span>شارك جهات الاتصال</span></button>
+      <button type="button" class="gc" id="typeIt"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M18.4 2.6a2 2 0 0 1 2.9 2.9L12 14.8l-3.8 1 1-3.8z"/></svg><b>كتابة أو لصق</b><span>الاسم ثم الرقم</span></button>
+      <label class="gc" for="xfile" tabindex="0"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#2E7D32" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="#2E7D32" fill-opacity=".12"/><path d="M3 9.5h18M3 14.5h18M9 9.5V20M15 9.5V20"/></svg><b>ملف إكسل</b><span>أسماء وأرقام</span></label>
+      
+      <button type="button" class="gc" id="pickC"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#2F6DB5" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="7.5" r="2.6"/><circle cx="5.5" cy="10" r="2.1"/><circle cx="18.5" cy="10" r="2.1"/><path d="M7.5 19c.6-2.8 2.3-4.3 4.5-4.3s3.9 1.5 4.5 4.3M2.5 18c.4-1.8 1.4-2.8 3-3M21.5 18c-.4-1.8-1.4-2.8-3-3"/></svg><b>جهات الاتصال</b><span>من هاتف أندرويد</span></button>
+    </div>
+        <input type="file" id="xfile" accept=".xlsx,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" hidden>
+        <input type="file" id="vcf" accept=".vcf,text/vcard,text/x-vcard" hidden>
+        <a class="muted" href="zarf-guests.xlsx" download style="font-size:13.5px;text-decoration:underline">تنزيل نموذج ملف الإكسل</a>
+        <p class="muted" id="xInfo" style="font-size:14px;margin:6px 0 0"></p>
+        <p class="muted" id="cInfo" style="font-size:14px;margin:0"></p>
+        <div id="typeBox" hidden>
+        <p class="note">اكتب كل مدعو في سطر، وافصل العدد ورقم الجوال بعلامة |، مثل:<br>عائلة أبو محمد | 5 | 0501234567<br>خالد العتيبي</p>
         <textarea id="newNames" rows="6" placeholder="اسم في كل سطر"></textarea>
         <div class="row"><button class="btn gold" id="addBtn" type="button">إضافة</button><span class="muted" id="addInfo" style="font-size:14px"></span></div>
+        </div>
       </details>
       <input type="search" id="search" placeholder="ابحث باسم">
       <div class="tabs" role="group" aria-label="تصفية">
@@ -384,6 +416,7 @@ body.has-tabs .toast{bottom:90px}
       $('sub').textContent=[d.event.names&&d.event.title?d.event.names:'',d.event.date_text,d.event.venue].filter(Boolean).join(' · ');
       document.title=($('title').textContent)+' · لوحة ظرف';
       setupInstall();
+      LOCK=d.event.locked==='1';if(LOCK)drawLock(d);
       if(d.event.type!=='business')drawWishes(d);
       if(d.event.type==='business'){drawBiz(d);return;}
       if(d.event.plan==='featured'||d.event.plan==='basic'){drawReport(d);appShell(d);return;}
@@ -455,6 +488,7 @@ body.has-tabs .toast{bottom:90px}
     $('rLink').textContent=u;$('rOpen').href=u+'&preview=1';
     $('rShare').href='https://wa.me/?text='+encodeURIComponent('يسعدنا دعوتكم لحضور '+(d.event.title||'مناسبتنا')+' 🤍\nافتحوا الدعوة من هنا:\n'+u);
     $('rCopy').onclick=function(){copy(u);};
+    if(LOCK){$('rShare').hidden=true;$('rCopy').hidden=true;$('rLink').textContent='يظهر رابط الدعوة بعد تفعيل الإرسال';$('rOpen').href=u+'&preview=1&k='+encodeURIComponent(K);}
     $('rRefresh').onclick=function(){load().then(function(){toast('حُدّثت');});};
     $('rCsv').onclick=function(){
       var rows=[['الاسم','الحالة','عدد الحضور','وقت الرد']].concat(gs.filter(function(g){return g.status;}).map(function(g){return [g.name,g.status==='yes'?'سيحضر':'اعتذر',g.attending||0,(g.responded_at||'').replace('T',' ').slice(0,16)];}));
@@ -518,6 +552,20 @@ body.has-tabs .toast{bottom:90px}
     shown.forEach(function(g){list.appendChild(row(g));});
   }
 
+  var LOCK=false;
+  var PACK_PRICE={bc_self:[149,228],bc_managed:[249,328]},OCC={basic:'الأساسية',featured:'المميزة',vip:'الفاخرة'};
+  function drawLock(d){
+    var ev=d.event,PY=window.ZARF_PAY||{},hall=ev.hall_template!=='none',url='',price=0;
+    if(ev.pack){url=PY['tk:'+(ev.pack==='bc_managed'?'managed':'self')+(hall?'_hall':'')]||'';price=PACK_PRICE[ev.pack][hall?1:0];}
+    else if(ev.type!=='business'){url=PY['occ:'+(OCC[ev.plan]||'الفاخرة')]||'';}
+    var b=$('payBtn');
+    if(url&&url.indexOf('https://')===0){b.href=url+(url.indexOf('?')<0?'?':'&')+'client_reference_id='+encodeURIComponent('ev_'+E);}
+    else b.href='https://wa.me/14794671910?text='+encodeURIComponent('مرحبًا، لوحتي جاهزة وأريد الدفع لتفعيل الإرسال · رقم الدعوة: '+E);
+    b.textContent='ادفع وفعّل الإرسال'+(price?' · '+price+' ريال':'');
+    var g0=(d.guests||[])[0];
+    $('lockPrev').href=base+'i.html?e='+encodeURIComponent(E)+(g0?'&g='+encodeURIComponent(g0.id):'')+'&preview=1&k='+encodeURIComponent(K);
+    $('lockBar').hidden=false;
+  }
   function row(g){
     var el=document.createElement('div');el.className='g';
     var who=document.createElement('div');who.className='who';
@@ -531,16 +579,16 @@ body.has-tabs .toast{bottom:90px}
     who.appendChild(b);el.appendChild(who);
 
     var acts=document.createElement('div');acts.className='row acts';
-    var wa=document.createElement('a');wa.className='btn wa small';wa.textContent='واتساب';wa.setAttribute('aria-label','أرسل الدعوة إلى '+g.name+' عبر واتساب');wa.target='_blank';wa.rel='noopener';
+    if(!LOCK){var wa=document.createElement('a');wa.className='btn wa small';wa.textContent='واتساب';wa.setAttribute('aria-label','أرسل الدعوة إلى '+g.name+' عبر واتساب');wa.target='_blank';wa.rel='noopener';
     wa.href='https://wa.me/'+(g.phone||'')+'?text='+encodeURIComponent(message(g));if(g.phone)wa.title='+'+g.phone;acts.appendChild(wa);
     var cp=document.createElement('button');cp.type='button';cp.className='btn ghost small';cp.textContent='نسخ الدعوة';
-    cp.onclick=function(){copy(link(g));};acts.appendChild(cp);
+    cp.onclick=function(){copy(link(g));};acts.appendChild(cp);}
 
     var m=document.createElement('div');m.className='menu';
     var mb=document.createElement('button');mb.type='button';mb.className='btn ghost small';mb.textContent='⋯';mb.setAttribute('aria-label','خيارات '+g.name);mb.setAttribute('aria-expanded','false');
     var pop=document.createElement('div');pop.className='menu-pop';pop.hidden=true;
     function item(label,fn,cls){var x=document.createElement('button');x.type='button';x.textContent=label;if(cls)x.className=cls;x.onclick=function(){close();fn();};pop.appendChild(x);}
-    item('نسخ الرسالة كاملة',function(){copy(message(g));});
+    if(!LOCK)item('نسخ الرسالة كاملة',function(){copy(message(g));});
     item('سجّل: سيحضر',function(){setStatus(g,'yes');});
     item('سجّل: اعتذر',function(){setStatus(g,'no');});
     if(g.status)item('إلغاء الرد',function(){setStatus(g,'');});
@@ -651,9 +699,69 @@ body.has-tabs .toast{bottom:90px}
       if(!gs.length){info.textContent='لم نجد أسماء في الملف. تأكد أن الأسماء في العمود الأول.';return;}
       if(gs.length>500){gs=gs.slice(0,500);}
       var withPh=gs.filter(function(g){return g.phone;}).length;
-      $('newNames').value=gs.map(function(g){return g.name+(g.allowed>1||g.phone?' | '+g.allowed:'')+(g.phone?' | '+g.phone:'');}).join('\n');
+      showType();$('newNames').value=gs.map(function(g){return g.name+(g.allowed>1||g.phone?' | '+g.allowed:'')+(g.phone?' | '+g.phone:'');}).join('\n');
       info.textContent='وجدنا في الملف '+gs.length+' من المدعوين'+(withPh?'، منهم '+withPh+' بأرقام جوال':'')+'. راجع القائمة ثم اضغط «إضافة».';
     }).catch(function(){info.textContent='تعذّرت قراءة الملف. احفظه بصيغة xlsx أو csv وحاول مجددًا.';});
+  };
+  // جهات الاتصال: تُضاف إلى القائمة للمراجعة قبل «إضافة»، ولا يُرسل شيء قبل ذلك
+  function showType(){$('typeBox').hidden=false;}
+  function appendGuests(list,src){
+    var have={};$('newNames').value.split(/\n/).forEach(function(l){var p=l.split(/[|｜]/);if(p[2])have[normPhone(p[2])]=1;});
+    var add=list.filter(function(g){if(!g.name)return false;if(g.phone){if(have[g.phone])return false;have[g.phone]=1;}return true;});
+    var cur=$('newNames').value.trim();
+    if(add.length)showType();
+    $('newNames').value=(cur?cur+'\n':'')+add.map(function(g){return g.name.replace(/[|｜]/g,' ')+(g.phone?' | 1 | '+g.phone:'');}).join('\n');
+    $('cInfo').textContent=add.length?('أضفنا '+add.length+' من '+src+' إلى القائمة. عدّل عدد الحضور إن لزم، ثم اضغط «إضافة».'):'لم نجد جهات جديدة.';
+    if(add.length)$('newNames').scrollIntoView({behavior:'smooth',block:'center'});
+  }
+  if('contacts' in navigator&&'ContactsManager' in window){
+    $('pickC').onclick=function(){
+      navigator.contacts.select(['name','tel'],{multiple:true}).then(function(cs){
+        appendGuests((cs||[]).map(function(c){return {name:((c.name||[])[0]||'').trim(),phone:normPhone((c.tel||[])[0]||'')};}),'جهات الاتصال');
+      }).catch(function(){});
+    };
+  }
+  function parseVcf(t){
+    t=t.replace(/\r\n[ \t]/g,'').replace(/\n[ \t]/g,'');
+    return t.split(/BEGIN:VCARD/i).slice(1).map(function(card){
+      var fn='',n='',tel='';
+      card.split(/\r?\n/).forEach(function(l){
+        var i=l.indexOf(':');if(i<0)return;var k=l.slice(0,i).toUpperCase(),v=l.slice(i+1).trim();
+        if(/QUOTED-PRINTABLE/.test(k)){try{v=decodeURIComponent(v.replace(/=([0-9A-F]{2})/gi,'%$1'));}catch(e){}}
+        var base=k.split(';')[0].replace(/^ITEM\d+\./,'');
+        if(base==='FN'&&!fn)fn=v;else if(base==='N'&&!n)n=v.split(';').slice(0,2).reverse().join(' ').trim();else if(base==='TEL'&&!tel)tel=v;
+      });
+      return {name:(fn||n).replace(/\\,/g,',').trim(),phone:normPhone(tel)};
+    });
+  }
+
+  // من واتساب: يرسل الرمز إلى رقم ظرف، ثم يشارك جهات الاتصال، فتظهر هنا للمراجعة
+  var WAC={code:'',seen:0,t:null,until:0};
+  function wacStart(){
+    if(!WAC.code){var a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',c='';for(var i=0;i<8;i++)c+=a[Math.floor(Math.random()*a.length)];WAC.code=c;}
+    WAC.until=Date.now()+30*60e3;
+    var wu='https://wa.me/14794671910?text='+encodeURIComponent('أضف ضيوفي إلى ظرف · رمز '+WAC.code);if(!window.open(wu,'_blank'))location.href=wu;
+    (function(t){$('cInfo').textContent=t;})('بانتظار جهات الاتصال من واتساب… أرسل الرسالة، ثم شارك ضيوفك هناك.');
+    clearInterval(WAC.t);WAC.t=setInterval(wacPoll,4000);setTimeout(wacPoll,1500);
+  }
+  function wacPoll(){
+    if(!WAC.code)return;if(Date.now()>WAC.until){clearInterval(WAC.t);return;}
+    var u=new URL(window.ZARF_API);u.searchParams.set('a','waContacts');u.searchParams.set('c',WAC.code);
+    fetch(u.toString()).then(function(r){return r.json();}).then(function(d){
+      if(!d||!d.ok)return;var cs=d.contacts||[];
+      if(cs.length>WAC.seen){var nw=cs.slice(WAC.seen);WAC.seen=cs.length;appendGuests(nw.map(function(c){return {name:c.name||('+'+c.tel),phone:normPhone(c.tel||'')};}),'واتساب');}
+      else if(d.linked&&!WAC.seen)(function(t){$('cInfo').textContent=t;})('وصل الرمز ✓ الآن شارك جهات الاتصال في واتساب: 📎 ← جهة اتصال.');
+    }).catch(function(){});
+  }
+  document.addEventListener('visibilitychange',function(){if(!document.hidden&&WAC.code)wacPoll();});
+  $('waC').onclick=wacStart;
+  $('typeIt').onclick=function(){showType();$('newNames').focus();};
+  document.querySelectorAll('.gc[for]').forEach(function(l){l.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();$(l.getAttribute('for')).click();}});});
+  if(!('contacts' in navigator&&'ContactsManager' in window))$('pickC').onclick=function(){$('cInfo').textContent='هذه الطريقة تعمل من هاتف أندرويد. في آيفون استخدم «من واتساب»، فهي الأسهل.';};
+  $('vcf').onchange=function(){
+    var f=this.files&&this.files[0];this.value='';if(!f)return;
+    f.text().then(function(t){var gs=parseVcf(t).slice(0,500);if(!gs.length){$('cInfo').textContent='لم نجد جهات اتصال في الملف.';return;}appendGuests(gs,'الملف');})
+      .catch(function(){$('cInfo').textContent='تعذّرت قراءة الملف.';});
   };
   $('addBtn').onclick=function(){
     var lines=$('newNames').value.split(/\n/).map(function(l){return l.trim();}).filter(Boolean);
