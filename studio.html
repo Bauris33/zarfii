@@ -109,7 +109,24 @@ select{background:#11131B;color:#F3F1EC;border:1px solid #33374A;border-radius:1
         </div>
         <label><span id="lTitle">نوع المناسبة</span><small id="hTitle">يظهر لصاحب المناسبة في لوحته وفي رسالة الواتساب، مثل: حفل زفاف، عقد قران، تخرج نورة</small><input name="title" required maxlength="120"></label>
         <div data-for="occasion" style="display:contents">
-        <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:15px;font-weight:700">الباقة</span>
+        <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:15px;font-weight:700">القسم</span>
+          <div class="seg" role="radiogroup" aria-label="القسم">
+            <label><input type="radio" name="door" value="barcode" checked><span>الباركود</span></label>
+            <label><input type="radio" name="door" value="designs"><span>التصاميم</span></label>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px" id="bcBox"><span style="font-size:15px;font-weight:700">باقة الباركود</span>
+          <div class="seg" role="radiogroup" aria-label="باقة الباركود">
+            <label><input type="radio" name="pack" value="bc_self" checked><span>الأساسية · أرسل بنفسك</span></label>
+            <label><input type="radio" name="pack" value="bc_managed"><span>الأريح · نرسل عنك</span></label>
+          </div>
+          <div class="seg" role="radiogroup" aria-label="القاعة الافتراضية">
+            <label><input type="radio" name="bchall" value="none" checked><span>بدون قاعة</span></label>
+            <label><input type="radio" name="bchall" value="classic_wedding"><span>مع القاعة الافتراضية</span></label>
+          </div>
+          <small class="muted" id="hPack" style="font-size:13px"></small>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px" id="planBox"><span style="font-size:15px;font-weight:700">الباقة</span>
           <div class="seg" role="radiogroup" aria-label="الباقة">
             <label><input type="radio" name="plan" value="basic"><span>الأساسية</span></label>
             <label><input type="radio" name="plan" value="featured" checked><span>المميزة</span></label>
@@ -227,6 +244,15 @@ select{background:#11131B;color:#F3F1EC;border:1px solid #33374A;border-radius:1
   var HALL_NAME={classic_wedding:'زفاف كلاسيكي',none:'ظرف فقط'};
   function hallTemplate(v){return v==='none'?'none':'classic_wedding';}
   var PLAN_NAME={basic:'الأساسية',featured:'المميزة',vip:'الفاخرة'};
+  var PACK_NAME={bc_self:'باركود · الأساسية',bc_managed:'باركود · الأريح'};
+  var PACK_PRICE={bc_self:{none:149,classic_wedding:228},bc_managed:{none:249,classic_wedding:328}};
+  function rv(n){var x=$('form').querySelector('input[name='+n+']:checked');return x?x.value:'';}
+  function setRv(n,v){var x=$('form').querySelector('input[name='+n+'][value="'+v+'"]');if(x)x.checked=true;}
+  function door(){return rv('door');}
+  function applyDoor(){var bc=door()==='barcode';$('bcBox').hidden=!bc;$('planBox').hidden=bc;$('ticketsBox').hidden=bc;
+    if(bc){F('hall_template').value=rv('bchall');var pk=rv('pack');
+      $('hPack').textContent=(pk==='bc_managed'?'نرسل الدعوات عنه من رقم ظرف (حتى 300 ضيف). ':'يرسل الدعوات بنفسه من لوحته. ')+'دعوة باسم كل ضيف، وتأكيد حضور، وباركود دخول. السعر: '+PACK_PRICE[pk][rv('bchall')]+' ريال.';}
+    $('hallTemplate').closest('label').hidden=bc;preview();}
   function planHint(){$('hPlan').textContent=PLAN_HINT[plan()];}
   function setType(t){$('form').querySelector('input[name=type][value='+t+']').checked=true;applyType();}
   function applyType(){var t=type();document.querySelectorAll('[data-for]').forEach(function(el){el.hidden=el.getAttribute('data-for')!==t;});
@@ -323,7 +349,7 @@ select{background:#11131B;color:#F3F1EC;border:1px solid #33374A;border-radius:1
       var biz=e.type==='business',head=biz?e.shop:e.names;
       var b=document.createElement('b');b.textContent=(biz?'🛍 ':'💌 ')+(head||'')+(head&&e.title?' · ':'')+(e.title||'');t.appendChild(b);
       var exp=Date.parse(e.expires_at||'');var expTxt=e.expired?'⛔ منتهية':(exp?'تنتهي '+new Date(exp).toLocaleDateString('ar-SA-u-nu-latn',{day:'numeric',month:'long'}):'');
-      var pl=PLAN_NAME[e.plan||'vip'];var cnt=(e.plan==='featured')?e.guests+' رد':(e.plan==='basic'?(e.opens||0)+' فتحوا':e.guests+' مدعو');
+      var pl=e.pack?PACK_NAME[e.pack]:PLAN_NAME[e.plan||'vip'];var cnt=(e.plan==='featured')?e.guests+' رد':(e.plan==='basic'?(e.opens||0)+' فتحوا':e.guests+' مدعو');
       var s=document.createElement('span');s.textContent=(biz?[e.offer,(e.opens||0)+' فتحوا العرض',expTxt]:[pl,HALL_NAME[hallTemplate(e.hall_template)],e.date_text,cnt,expTxt]).filter(Boolean).join(' · ');t.appendChild(s);
       el.appendChild(t);
       var r=document.createElement('div');r.className='row';
@@ -352,6 +378,7 @@ select{background:#11131B;color:#F3F1EC;border:1px solid #33374A;border-radius:1
     toInputs(e?e.ends_at:'','ends_local');toInputs(e?e.expires_at:'','expires_local');F('event_day').value=e?(e.event_day||''):'';F('event_time').value=e?(e.event_time||''):'';expManual=false;
     setType(e&&e.type==='business'?'business':'occasion');setPlan(e?(e.plan||'vip'):'featured');$('form').querySelector('input[name=seal][value='+(e&&e.seal==='rings'?'rings':'wave')+']').checked=true;$('form').querySelector('input[name=theme][value="'+(e&&['rose','white','emerald'].indexOf(e.theme)>-1?e.theme:'')+'"]').checked=true;
     F('hall_template').value=hallTemplate(e&&e.hall_template);
+    var pk=e?(e.pack||''):'bc_self';setRv('door',pk?'barcode':'designs');setRv('pack',pk||'bc_self');setRv('bchall',e?(hallTemplate(e.hall_template)):'none');applyDoor();
     $('form').querySelector('input[name=tickets][value="'+(e&&e.tickets==='1'?'1':'')+'"]').checked=true;
     $('done').hidden=true;$('saveInfo').textContent='';
     if(e)showDone(e);
@@ -361,7 +388,8 @@ select{background:#11131B;color:#F3F1EC;border:1px solid #33374A;border-radius:1
     var p=panelLink(e);$('panelLink').textContent=p;$('openPanel').href=p;$('openPreview').href=previewLink(e.id);
     $('copyPanel').onclick=function(){copy(p);};$('done').hidden=false;
   }
-  function vals(){var o={};FIELDS.forEach(function(f){o[f]=F(f).value.trim();});o.type=type();o.hall_template=o.type==='business'?'none':hallTemplate(F('hall_template').value);o.plan=o.type==='business'?'':plan();o.seal=o.type==='business'?'':($('form').querySelector('input[name=seal]:checked').value==='rings'?'rings':'');o.theme=($('form').querySelector('input[name=theme]:checked')||{}).value||'';o.ends_at=fromInputs('ends_local');o.expires_at=fromInputs('expires_local');o.event_day=F('event_day').value;o.event_time=F('event_time').value;o.tickets=(o.type!=='business'&&o.plan==='vip'&&(($('form').querySelector('input[name=tickets]:checked')||{}).value==='1'))?'1':'';o.wa_number=o.wa_number.replace(/\D/g,'');
+  function vals(){var o={};FIELDS.forEach(function(f){o[f]=F(f).value.trim();});o.type=type();o.hall_template=o.type==='business'?'none':hallTemplate(F('hall_template').value);o.plan=o.type==='business'?'':plan();o.seal=o.type==='business'?'':($('form').querySelector('input[name=seal]:checked').value==='rings'?'rings':'');o.theme=($('form').querySelector('input[name=theme]:checked')||{}).value||'';o.ends_at=fromInputs('ends_local');o.expires_at=fromInputs('expires_local');o.event_day=F('event_day').value;o.event_time=F('event_time').value;o.tickets=(o.type!=='business'&&o.plan==='vip'&&(($('form').querySelector('input[name=tickets]:checked')||{}).value==='1'))?'1':'';
+    o.pack='';if(o.type!=='business'&&door()==='barcode'){o.pack=rv('pack');o.plan='vip';o.tickets='1';o.hall_template=hallTemplate(rv('bchall'));}o.wa_number=o.wa_number.replace(/\D/g,'');
     if(o.type==='business'){o.hall_audio_url='';o.family_line='';o.names='';o.date_text='';o.event_day='';o.event_time='';}else{o.shop='';o.offer='';o.ends_at='';o.wa_number='';}return o;}
   function preview(){
     var v=vals();
@@ -379,6 +407,7 @@ select{background:#11131B;color:#F3F1EC;border:1px solid #33374A;border-radius:1
   }
   $('form').addEventListener('input',preview);
   F('hall_template').addEventListener('change',preview);
+  $('form').querySelectorAll('input[name=door],input[name=pack],input[name=bchall]').forEach(function(x){x.addEventListener('change',applyDoor);});
   $('form').querySelectorAll('input[name=type]').forEach(function(r){r.addEventListener('change',applyType);});
   $('form').querySelectorAll('input[name=plan]').forEach(function(r){r.addEventListener('change',planHint);});
   F('audio_url').addEventListener('change',function(){if(F('audio_url').value.trim()==='zaffa.mp3'&&!F('audio_label').value.trim()){F('audio_label').value='زفّة العرسان';preview();}});
