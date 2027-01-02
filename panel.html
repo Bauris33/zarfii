@@ -136,6 +136,24 @@ html[data-mode="light"] .gc{background:#FFFFFF;border-color:#E2E2E2;color:#16171
 html[data-mode="light"] .gc>span:not(.ib):not(.tx),html[data-mode="light"] .gc .tx>span{color:#6E7485}
 html[data-mode="light"] .gc.wide .ib{background:#E6F0FC}
 html[data-mode="light"] .gc .tag{background:#EFEFF1;color:#3A3D48}
+
+.imp{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 14px;border-radius:14px;border:1px solid rgba(37,211,102,.45);background:rgba(37,211,102,.08);margin:0 0 12px}
+.imp b{font-size:15.5px}.imp .ia{display:flex;gap:8px}
+.imp button{all:unset;cursor:pointer;font-size:14px;font-weight:700;padding:7px 14px;border-radius:999px;border:1px solid currentColor;opacity:.9}
+.imp button.go2{background:#EBC06B;color:#11131B;border-color:#EBC06B;opacity:1}
+
+.imp{flex-direction:column;align-items:stretch}
+.imh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.impl{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column}
+.impl li{display:flex;justify-content:space-between;gap:10px;padding:8px 2px;border-top:1px solid rgba(127,127,127,.18);font-size:14.5px}
+.impl li span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.impl li small{direction:ltr;opacity:.65;font-size:13px;flex:none}
+#impMore{align-self:center;margin-top:6px}
+.sst{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 4px}
+.sst div{display:flex;flex-direction:column;align-items:center;padding:10px 4px;border-radius:12px;background:rgba(127,127,127,.08)}
+.sst b{font-size:20px}.sst small{font-size:12px;opacity:.75}
+.wst{font-size:12.5px;opacity:.8;margin-inline-start:6px}
+#sendBox .row{margin-top:12px}
 </style>
 </head>
 <body>
@@ -279,6 +297,18 @@ html[data-mode="light"] .gc .tag{background:#EFEFF1;color:#3A3D48}
       </div>
     </div>
 
+    <div class="box sendbox" id="sendBox" hidden data-tab="guests">
+      <h2>إرسال الدعوات من رقم ظرف</h2>
+      <p class="note" id="sTxt" style="margin:0"></p>
+      <div class="sst" id="sStats" hidden><div><b id="sS">0</b><small>أُرسلت</small></div><div><b id="sD">0</b><small>وصلت</small></div><div><b id="sR">0</b><small>قُرئت</small></div><div><b id="sF">0</b><small>لم تصل</small></div></div>
+      <div class="row" id="sAct">
+        <button class="btn gold" id="sNow" type="button">أرسل الدعوات الآن</button>
+        <button class="btn ghost" id="sLater" type="button">اختر موعدًا</button>
+        <button class="btn ghost" id="sRetry" type="button" hidden></button>
+      </div>
+      <div class="row" id="sAtRow" hidden><input type="datetime-local" id="sAt" style="flex:1;min-width:0"><button class="btn gold small" id="sAtGo" type="button">تأكيد الموعد</button></div>
+    </div>
+
     <div class="box" data-tab="guests">
       <div class="row" style="justify-content:space-between">
         <h2>المدعوون</h2>
@@ -301,6 +331,7 @@ html[data-mode="light"] .gc .tag{background:#EFEFF1;color:#3A3D48}
         <a class="muted" href="zarf-guests.xlsx" download style="font-size:13.5px;text-decoration:underline">تنزيل نموذج ملف الإكسل</a>
         <p class="muted" id="xInfo" style="font-size:14px;margin:6px 0 0"></p>
         <p class="muted" id="cInfo" style="font-size:14px;margin:0"></p>
+        <div class="imp" id="impBox" hidden><div class="imh"><b id="impTxt"></b><span class="ia"><button type="button" id="impShow">تعديل</button><button type="button" class="go2" id="impAdd">إضافة</button></span></div><ul class="impl" id="impList"></ul><button type="button" id="impMore" hidden></button></div>
         <div id="typeBox" hidden>
         <p class="note">اكتب كل مدعو في سطر، وافصل العدد ورقم الجوال بعلامة |، مثل:<br>عائلة أبو محمد | 5 | 0501234567<br>خالد العتيبي</p>
         <textarea id="newNames" rows="6" placeholder="اسم في كل سطر"></textarea>
@@ -420,7 +451,7 @@ html[data-mode="light"] .gc .tag{background:#EFEFF1;color:#3A3D48}
       if(d.event.type!=='business')drawWishes(d);
       if(d.event.type==='business'){drawBiz(d);return;}
       if(d.event.plan==='featured'||d.event.plan==='basic'){drawReport(d);appShell(d);return;}
-      draw();drawGate(d);
+      draw();drawGate(d);drawSend(d);
       appShell(d);
     }).catch(fail);
   }
@@ -552,7 +583,40 @@ html[data-mode="light"] .gc .tag{background:#EFEFF1;color:#3A3D48}
     shown.forEach(function(g){list.appendChild(row(g));});
   }
 
-  var LOCK=false;
+  var LOCK=false,sTimer=null;
+  function drawSend(d){
+    var ev=d.event,box=$('sendBox');
+    if(ev.pack!=='bc_managed'||LOCK){box.hidden=true;return;}
+    box.hidden=false;
+    var gs=d.guests||[],ph=gs.filter(function(g){return g.phone;}),pend=ph.filter(function(g){return !g.wa;}).length,noPh=gs.length-ph.length;
+    var c=function(v){return gs.filter(function(g){return g.wa===v;}).length;},rd=c('read'),dl=c('delivered')+rd,sn=c('sent')+dl,fl=c('failed');
+    var st=(d.send&&d.send.state)||'',at=d.send&&d.send.at;
+    $('sS').textContent=sn;$('sD').textContent=dl;$('sR').textContent=rd;$('sF').textContent=fl;$('sStats').hidden=!(sn||fl);
+    var t='',showAct=false;
+    if(st==='requested')t='⏳ استلمنا طلبك، ونبدأ الإرسال بعد مراجعة سريعة من ظرف.'+(at?' الموعد: '+new Date(at).toLocaleString('ar-SA-u-nu-latn',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+'.':'');
+    else if(st==='sending')t=at&&Date.parse(at)>Date.now()?'🗓 يبدأ الإرسال في موعدك: '+new Date(at).toLocaleString('ar-SA-u-nu-latn',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+'.':'📨 جارٍ الإرسال على دفعات. تابع وصول كل دعوة هنا.';
+    else if(st==='paused')t='⏸ الإرسال متوقف مؤقتًا. راسلنا على واتساب إن احتجت شيئًا.';
+    else{showAct=true;t=st==='done'?'✅ أُرسلت دعواتك.':'نرسل لكل ضيف دعوة باسمه من رقم ظرف الرسمي، ويؤكد حضوره بزر داخل الرسالة.';
+      t+=pend?' جاهز للإرسال: '+pend+' ضيف برقم جوال.':(st==='done'?'':' أضف ضيوفك بأرقام جوالاتهم أولًا.');}
+    if(noPh)t+=' '+noPh+' بلا رقم، أرسل لهم بنفسك من القائمة.';
+    $('sTxt').textContent=t;
+    $('sAct').hidden=!showAct&&!fl;$('sNow').hidden=!showAct||!pend;$('sLater').hidden=!showAct||!pend||st==='done';
+    $('sNow').textContent=st==='done'?'أرسل للضيوف الجدد ('+pend+')':'أرسل الدعوات الآن';
+    $('sRetry').hidden=!fl||st==='sending'||st==='requested';$('sRetry').textContent='أعد المحاولة لمن لم تصله ('+fl+')';
+    if(!showAct)$('sAtRow').hidden=true;
+    clearInterval(sTimer);if(st==='sending'||st==='requested')sTimer=setInterval(function(){load();},15000);
+  }
+  function sendReq(at){
+    var n=$('sNow');n.disabled=true;
+    post({a:'sendRequest',e:E,k:K,at:at||''}).then(function(r){
+      if(r&&r.ok){toast('وصل طلب الإرسال ✓');$('sAtRow').hidden=true;return load();}
+      toast(r&&r.error==='no_pending'?'لا يوجد ضيوف بأرقام لم تُرسل لهم':r&&r.error==='locked'?'فعّل الإرسال بالدفع أولًا':'تعذّر الطلب');
+    }).catch(function(){toast('تعذّر الاتصال');}).then(function(){n.disabled=false;});
+  }
+  $('sNow').onclick=function(){if(confirm('نرسل الدعوات الآن من رقم ظرف إلى ضيوفك الذين لهم أرقام؟'))sendReq('');};
+  $('sLater').onclick=function(){$('sAtRow').hidden=false;try{var d=new Date(Date.now()+864e5);d.setMinutes(0);$('sAt').value=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,16);}catch(e){}};
+  $('sAtGo').onclick=function(){var v=$('sAt').value;if(!v){toast('اختر الموعد');return;}var t=new Date(v);if(!(t>Date.now())){toast('اختر موعدًا قادمًا');return;}sendReq(t.toISOString());};
+  $('sRetry').onclick=function(){post({a:'sendRetry',e:E,k:K}).then(function(r){if(r&&r.ok)sendReq('');}).catch(function(){toast('تعذّر الاتصال');});};
   var PACK_PRICE={bc_self:[149,228],bc_managed:[249,328]},OCC={basic:'الأساسية',featured:'المميزة',vip:'الفاخرة'};
   function drawLock(d){
     var ev=d.event,PY=window.ZARF_PAY||{},hall=ev.hall_template!=='none',url='',price=0;
@@ -576,6 +640,7 @@ html[data-mode="light"] .gc .tag{background:#EFEFF1;color:#3A3D48}
     else if(g.opened){b.classList.add('seen');b.textContent='فتح الدعوة · لم يرد'+(g.allowed>1?' · حتى '+g.allowed:'');}
     else{b.textContent='لم يفتح بعد'+(g.allowed>1?' · حتى '+g.allowed:'');}
     if(g.checked_in_at){b.className='badge yes';b.textContent='دخل القاعة ✓ · '+people(g.checked_count||1);}
+    if(g.wa){var ws=document.createElement('span');ws.className='wst';ws.textContent=g.wa==='read'?'👁 قرأ الدعوة':g.wa==='delivered'?'✓✓ وصلته الدعوة':g.wa==='sent'?'✓ أُرسلت':'⚠️ لم تصله الدعوة';if(g.wa==='failed'&&g.wa_err)ws.title=g.wa_err;who.appendChild(ws);}
     who.appendChild(b);el.appendChild(who);
 
     var acts=document.createElement('div');acts.className='row acts';
@@ -699,19 +764,23 @@ html[data-mode="light"] .gc .tag{background:#EFEFF1;color:#3A3D48}
       if(!gs.length){info.textContent='لم نجد أسماء في الملف. تأكد أن الأسماء في العمود الأول.';return;}
       if(gs.length>500){gs=gs.slice(0,500);}
       var withPh=gs.filter(function(g){return g.phone;}).length;
-      showType();$('newNames').value=gs.map(function(g){return g.name+(g.allowed>1||g.phone?' | '+g.allowed:'')+(g.phone?' | '+g.phone:'');}).join('\n');
+      $('newNames').value=gs.map(function(g){return g.name+(g.allowed>1||g.phone?' | '+g.allowed:'')+(g.phone?' | '+g.phone:'');}).join('\n');showImp();
       info.textContent='وجدنا في الملف '+gs.length+' من المدعوين'+(withPh?'، منهم '+withPh+' بأرقام جوال':'')+'. راجع القائمة ثم اضغط «إضافة».';
     }).catch(function(){info.textContent='تعذّرت قراءة الملف. احفظه بصيغة xlsx أو csv وحاول مجددًا.';});
   };
   // جهات الاتصال: تُضاف إلى القائمة للمراجعة قبل «إضافة»، ولا يُرسل شيء قبل ذلك
-  function showType(){$('typeBox').hidden=false;}
+  function showType(){$('typeBox').hidden=false;$('impBox').hidden=true;}
+  function showImp(){if(!$('typeBox').hidden)return;var n=$('newNames').value.split(/\n/).filter(function(l){return l.trim();}).length;$('impTxt').textContent='✓ '+n+(n===1?' ضيف':n===2?' ضيفان':n<=10?' ضيوف':' ضيفًا')+' جاهزون للإضافة';$('impBox').hidden=!n;drawImp(impRows(),false);}
+  function impRows(){return $('newNames').value.split(/\n/).map(function(l){return l.trim();}).filter(Boolean).map(function(l){var p=l.split(/[|｜]/);var n=parseInt(digits(p[1]||''),10);return {name:p[0].trim(),allowed:n>0?n:1,phone:normPhone(p[2]||'')};});}
+  function drawImp(rows,all){var ul=$('impList'),lim=all?rows.length:10;ul.innerHTML='';rows.slice(0,lim).forEach(function(g){var li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('small');a.textContent=g.name+(g.allowed>1?' · '+g.allowed:'');b.textContent=g.phone?'+'+g.phone:'';li.appendChild(a);li.appendChild(b);ul.appendChild(li);});var more=rows.length-lim;$('impMore').hidden=more<=0;$('impMore').textContent='مشاهدة المزيد ('+more+')';}
+  $('impMore').onclick=function(){drawImp(impRows(),true);};
   function appendGuests(list,src){
     var have={};$('newNames').value.split(/\n/).forEach(function(l){var p=l.split(/[|｜]/);if(p[2])have[normPhone(p[2])]=1;});
     var add=list.filter(function(g){if(!g.name)return false;if(g.phone){if(have[g.phone])return false;have[g.phone]=1;}return true;});
     var cur=$('newNames').value.trim();
-    if(add.length)showType();
+    
     $('newNames').value=(cur?cur+'\n':'')+add.map(function(g){return g.name.replace(/[|｜]/g,' ')+(g.phone?' | 1 | '+g.phone:'');}).join('\n');
-    $('cInfo').textContent=add.length?('أضفنا '+add.length+' من '+src+' إلى القائمة. عدّل عدد الحضور إن لزم، ثم اضغط «إضافة».'):'لم نجد جهات جديدة.';
+    showImp();$('cInfo').textContent=add.length?('أضفنا '+add.length+' من '+src+' إلى القائمة. عدّل عدد الحضور إن لزم، ثم اضغط «إضافة».'):'لم نجد جهات جديدة.';
     if(add.length)$('newNames').scrollIntoView({behavior:'smooth',block:'center'});
   }
   if('contacts' in navigator&&'ContactsManager' in window){
@@ -756,6 +825,7 @@ html[data-mode="light"] .gc .tag{background:#EFEFF1;color:#3A3D48}
   document.addEventListener('visibilitychange',function(){if(!document.hidden&&WAC.code)wacPoll();});
   $('waC').onclick=wacStart;
   $('typeIt').onclick=function(){showType();$('newNames').focus();};
+  $('impShow').onclick=function(){showType();};$('impAdd').onclick=function(){$('addBtn').click();};
   document.querySelectorAll('.gc[for]').forEach(function(l){l.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();$(l.getAttribute('for')).click();}});});
   if(!('contacts' in navigator&&'ContactsManager' in window))$('pickC').onclick=function(){$('cInfo').textContent='هذه الطريقة تعمل من هاتف أندرويد. في آيفون استخدم «من واتساب»، فهي الأسهل.';};
   $('vcf').onchange=function(){
@@ -769,7 +839,7 @@ html[data-mode="light"] .gc .tag{background:#EFEFF1;color:#3A3D48}
     var guests=lines.map(function(l){var p=l.split(/[|｜]/);var n=parseInt(digits(p[1]||''),10);return {name:p[0].trim(),allowed:n>0?n:1,phone:normPhone(p[2]||'')};}).filter(function(g){return g.name;});
     $('addBtn').disabled=true;$('addInfo').textContent='جارٍ الإضافة…';
     post({a:'addGuests',e:E,k:K,guests:guests}).then(function(d){
-      if(!d.ok)throw 0;$('newNames').value='';$('addInfo').textContent='أُضيف '+d.added+'. أرسل لكل واحد دعوته من القائمة.';return load();
+      if(!d.ok)throw 0;$('newNames').value='';$('impBox').hidden=true;$('addInfo').textContent='أُضيف '+d.added+'. أرسل لكل واحد دعوته من القائمة.';return load();
     }).catch(function(){$('addInfo').textContent='لم تتم الإضافة، حاول مجدداً.';}).then(function(){$('addBtn').disabled=false;});
   };
 

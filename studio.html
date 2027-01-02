@@ -67,6 +67,7 @@ select{background:#11131B;color:#F3F1EC;border:1px solid #33374A;border-radius:1
 .wa{background:#1F8A4C;color:#fff;text-decoration:none}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#EBC06B;color:#11131B;font-weight:700;padding:10px 18px;border-radius:999px;font-size:15px;z-index:9}
 .btn.del{color:#F09A9A;border-color:rgba(240,154,154,.4)}
+.sendst{display:block;margin-top:4px;font-size:13.5px;color:#EBC06B;font-weight:700}
 </style>
 <link rel="stylesheet" href="themes.css">
 </head>
@@ -109,6 +110,13 @@ select{background:#11131B;color:#F3F1EC;border:1px solid #33374A;border-radius:1
         </div>
         <label><span id="lTitle">نوع المناسبة</span><small id="hTitle">يظهر لصاحب المناسبة في لوحته وفي رسالة الواتساب، مثل: حفل زفاف، عقد قران، تخرج نورة</small><input name="title" required maxlength="120"></label>
         <div data-for="occasion" style="display:contents">
+        <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:15px;font-weight:700">حالة الدفع</span>
+          <div class="seg" role="radiogroup" aria-label="حالة الدفع">
+            <label><input type="radio" name="locked" value="" checked><span>مدفوعة · مفعّلة</span></label>
+            <label><input type="radio" name="locked" value="1"><span>بانتظار الدفع</span></label>
+          </div>
+          <small class="muted" style="font-size:13px">بانتظار الدفع: يضيف ضيوفه ويعاين دعوته، والإرسال وروابط الضيوف مقفلة حتى تفعّلها، ويظهر له زر الدفع في لوحته.</small>
+        </div>
         <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:15px;font-weight:700">القسم</span>
           <div class="seg" role="radiogroup" aria-label="القسم">
             <label><input type="radio" name="door" value="barcode" checked><span>الباركود</span></label>
@@ -349,11 +357,19 @@ select{background:#11131B;color:#F3F1EC;border:1px solid #33374A;border-radius:1
       var biz=e.type==='business',head=biz?e.shop:e.names;
       var b=document.createElement('b');b.textContent=(biz?'🛍 ':'💌 ')+(head||'')+(head&&e.title?' · ':'')+(e.title||'');t.appendChild(b);
       var exp=Date.parse(e.expires_at||'');var expTxt=e.expired?'⛔ منتهية':(exp?'تنتهي '+new Date(exp).toLocaleDateString('ar-SA-u-nu-latn',{day:'numeric',month:'long'}):'');
-      var pl=e.pack?PACK_NAME[e.pack]:PLAN_NAME[e.plan||'vip'];var cnt=(e.plan==='featured')?e.guests+' رد':(e.plan==='basic'?(e.opens||0)+' فتحوا':e.guests+' مدعو');
+      var pl=(e.locked==='1'?'⏳ بانتظار الدفع · ':'')+(e.pack?PACK_NAME[e.pack]:PLAN_NAME[e.plan||'vip']);var cnt=(e.plan==='featured')?e.guests+' رد':(e.plan==='basic'?(e.opens||0)+' فتحوا':e.guests+' مدعو');
       var s=document.createElement('span');s.textContent=(biz?[e.offer,(e.opens||0)+' فتحوا العرض',expTxt]:[pl,HALL_NAME[hallTemplate(e.hall_template)],e.date_text,cnt,expTxt]).filter(Boolean).join(' · ');t.appendChild(s);
+      if(e.send_state){var ss=document.createElement('span');ss.className='sendst';var SS={requested:'📨 طلب إرسال · '+(e.phones-e.sent)+' ضيف ينتظر'+(e.send_at?' · موعده '+new Date(e.send_at).toLocaleString('ar-SA-u-nu-latn',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):''),sending:'📤 جارٍ الإرسال · '+e.sent+' من '+e.phones,paused:'⏸ الإرسال متوقف · '+e.sent+' من '+e.phones,done:'✅ اكتمل الإرسال · '+e.sent+' من '+e.phones};ss.textContent=SS[e.send_state]||'';t.appendChild(ss);}
       el.appendChild(t);
       var r=document.createElement('div');r.className='row';
       function btn(label,cls,fn){var x=document.createElement('button');x.type='button';x.className='btn small '+cls;x.textContent=label;x.onclick=fn;r.appendChild(x);}
+      if(e.locked==='1')btn('✓ تفعيل بعد الدفع','gold',function(){
+        if(!confirm('تأكدت من وصول الدفع؟ سيُفتح الإرسال وروابط الضيوف.'))return;
+        post({a:'updateEvent',m:M,e:e.id,fields:{locked:''}}).then(function(d){if(d&&d.ok){e.locked='';drawList();toast('فُعّلت');}else toast('تعذّر التفعيل');}).catch(function(){toast('تعذّر الاتصال');});
+      });
+      function sc(op,msg){post({a:'sendControl',m:M,e:e.id,op:op}).then(function(d){if(d&&d.ok){e.send_state=d.state;drawList();toast(msg);}else toast('تعذّر');}).catch(function(){toast('تعذّر الاتصال');});}
+      if(e.send_state==='requested'||e.send_state==='paused')btn('✓ اعتماد وبدء الإرسال','gold',function(){if(confirm('راجعت القائمة؟ يبدأ الإرسال من رقم ظرف إلى '+(e.phones-e.sent)+' ضيف على دفعات.'))sc('approve','بدأ الإرسال');});
+      if(e.send_state==='sending')btn('⏸ إيقاف الإرسال','ghost',function(){sc('pause','أُوقف الإرسال');});
       btn('تعديل','ghost',function(){openForm(e);});
       btn('نسخ رابط اللوحة','ghost',function(){copy(panelLink(e));});
       var a=document.createElement('a');a.className='btn small ghost';a.textContent='معاينة';a.target='_blank';a.rel='noopener';a.href=previewLink(e.id);r.appendChild(a);
@@ -378,7 +394,7 @@ select{background:#11131B;color:#F3F1EC;border:1px solid #33374A;border-radius:1
     toInputs(e?e.ends_at:'','ends_local');toInputs(e?e.expires_at:'','expires_local');F('event_day').value=e?(e.event_day||''):'';F('event_time').value=e?(e.event_time||''):'';expManual=false;
     setType(e&&e.type==='business'?'business':'occasion');setPlan(e?(e.plan||'vip'):'featured');$('form').querySelector('input[name=seal][value='+(e&&e.seal==='rings'?'rings':'wave')+']').checked=true;$('form').querySelector('input[name=theme][value="'+(e&&['rose','white','emerald'].indexOf(e.theme)>-1?e.theme:'')+'"]').checked=true;
     F('hall_template').value=hallTemplate(e&&e.hall_template);
-    var pk=e?(e.pack||''):'bc_self';setRv('door',pk?'barcode':'designs');setRv('pack',pk||'bc_self');setRv('bchall',e?(hallTemplate(e.hall_template)):'none');applyDoor();
+    var pk=e?(e.pack||''):'bc_self';setRv('door',pk?'barcode':'designs');setRv('pack',pk||'bc_self');setRv('bchall',e?(hallTemplate(e.hall_template)):'none');setRv('locked',e&&e.locked==='1'?'1':'');applyDoor();
     $('form').querySelector('input[name=tickets][value="'+(e&&e.tickets==='1'?'1':'')+'"]').checked=true;
     $('done').hidden=true;$('saveInfo').textContent='';
     if(e)showDone(e);
@@ -389,6 +405,7 @@ select{background:#11131B;color:#F3F1EC;border:1px solid #33374A;border-radius:1
     $('copyPanel').onclick=function(){copy(p);};$('done').hidden=false;
   }
   function vals(){var o={};FIELDS.forEach(function(f){o[f]=F(f).value.trim();});o.type=type();o.hall_template=o.type==='business'?'none':hallTemplate(F('hall_template').value);o.plan=o.type==='business'?'':plan();o.seal=o.type==='business'?'':($('form').querySelector('input[name=seal]:checked').value==='rings'?'rings':'');o.theme=($('form').querySelector('input[name=theme]:checked')||{}).value||'';o.ends_at=fromInputs('ends_local');o.expires_at=fromInputs('expires_local');o.event_day=F('event_day').value;o.event_time=F('event_time').value;o.tickets=(o.type!=='business'&&o.plan==='vip'&&(($('form').querySelector('input[name=tickets]:checked')||{}).value==='1'))?'1':'';
+    o.locked=rv('locked')==='1'?'1':'';
     o.pack='';if(o.type!=='business'&&door()==='barcode'){o.pack=rv('pack');o.plan='vip';o.tickets='1';o.hall_template=hallTemplate(rv('bchall'));}o.wa_number=o.wa_number.replace(/\D/g,'');
     if(o.type==='business'){o.hall_audio_url='';o.family_line='';o.names='';o.date_text='';o.event_day='';o.event_time='';}else{o.shop='';o.offer='';o.ends_at='';o.wa_number='';}return o;}
   function preview(){
