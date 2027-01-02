@@ -154,6 +154,8 @@ html[data-mode="light"] .gc .tag{background:#EFEFF1;color:#3A3D48}
 .sst b{font-size:20px}.sst small{font-size:12px;opacity:.75}
 .wst{font-size:12.5px;opacity:.8;margin-inline-start:6px}
 #sendBox .row{margin-top:12px}
+@keyframes lbp{0%,100%{box-shadow:0 0 0 0 rgba(235,192,107,0)}40%{box-shadow:0 0 0 6px rgba(235,192,107,.35)}}
+.lockbar.pulse{animation:lbp 1.2s ease 2}
 </style>
 </head>
 <body>
@@ -179,9 +181,9 @@ html[data-mode="light"] .gc .tag{background:#EFEFF1;color:#3A3D48}
 
     <div class="lockbar" id="lockBar" hidden>
       <b>لوحتك جاهزة للتجهيز 🤍</b>
-      <span>أضف ضيوفك وعاين دعوتك على راحتك. وحين تجهز، ادفع لتفعيل الإرسال.</span>
-      <div class="lockbtns"><a class="btn" id="payBtn" target="_blank" rel="noopener">ادفع وفعّل الإرسال</a><a class="btn ghost" id="lockPrev" target="_blank" rel="noopener">معاينة دعوتك</a></div>
-      <small>بعد الدفع نفعّل الإرسال خلال وقت قصير، ويصلك تأكيد على واتساب.</small>
+      <span>أضف ضيوفك وعاين دعوتك على راحتك. وحين تجهز، أتمم طلبك ليبدأ الإرسال.</span>
+      <div class="lockbtns"><a class="btn" id="payBtn" target="_blank" rel="noopener">أتمم طلبك</a><a class="btn ghost" id="lockPrev" target="_blank" rel="noopener">معاينة دعوتك</a></div>
+      <small>بعد إتمام الطلب نفعّل الإرسال خلال وقت قصير، ويصلك تأكيد على واتساب.</small>
     </div>
 
     <div class="hero" id="hero" hidden data-tab="home">
@@ -519,7 +521,7 @@ html[data-mode="light"] .gc .tag{background:#EFEFF1;color:#3A3D48}
     $('rLink').textContent=u;$('rOpen').href=u+'&preview=1';
     $('rShare').href='https://wa.me/?text='+encodeURIComponent('يسعدنا دعوتكم لحضور '+(d.event.title||'مناسبتنا')+' 🤍\nافتحوا الدعوة من هنا:\n'+u);
     $('rCopy').onclick=function(){copy(u);};
-    if(LOCK){$('rShare').hidden=true;$('rCopy').hidden=true;$('rLink').textContent='يظهر رابط الدعوة بعد تفعيل الإرسال';$('rOpen').href=u+'&preview=1&k='+encodeURIComponent(K);}
+    if(LOCK){$('rShare').removeAttribute('href');$('rShare').onclick=function(e){e.preventDefault();lockMsg();};$('rCopy').onclick=lockMsg;$('rLink').textContent='يظهر رابط الدعوة بعد تفعيل الإرسال';$('rOpen').href=u+'&preview=1&k='+encodeURIComponent(K);}
     $('rRefresh').onclick=function(){load().then(function(){toast('حُدّثت');});};
     $('rCsv').onclick=function(){
       var rows=[['الاسم','الحالة','عدد الحضور','وقت الرد']].concat(gs.filter(function(g){return g.status;}).map(function(g){return [g.name,g.status==='yes'?'سيحضر':'اعتذر',g.attending||0,(g.responded_at||'').replace('T',' ').slice(0,16)];}));
@@ -584,9 +586,10 @@ html[data-mode="light"] .gc .tag{background:#EFEFF1;color:#3A3D48}
   }
 
   var LOCK=false,sTimer=null;
+  function lockMsg(){toast('بانتظار الدفع لتفعيل الإرسال');var lb=$('lockBar');if(lb){lb.scrollIntoView({behavior:'smooth',block:'center'});lb.classList.remove('pulse');void lb.offsetWidth;lb.classList.add('pulse');}}
   function drawSend(d){
     var ev=d.event,box=$('sendBox');
-    if(ev.pack!=='bc_managed'||LOCK){box.hidden=true;return;}
+    if(ev.pack!=='bc_managed'){box.hidden=true;return;}
     box.hidden=false;
     var gs=d.guests||[],ph=gs.filter(function(g){return g.phone;}),pend=ph.filter(function(g){return !g.wa;}).length,noPh=gs.length-ph.length;
     var c=function(v){return gs.filter(function(g){return g.wa===v;}).length;},rd=c('read'),dl=c('delivered')+rd,sn=c('sent')+dl,fl=c('failed');
@@ -599,10 +602,11 @@ html[data-mode="light"] .gc .tag{background:#EFEFF1;color:#3A3D48}
     else{showAct=true;t=st==='done'?'✅ أُرسلت دعواتك.':'نرسل لكل ضيف دعوة باسمه من رقم ظرف الرسمي، ويؤكد حضوره بزر داخل الرسالة.';
       t+=pend?' جاهز للإرسال: '+pend+' ضيف برقم جوال.':(st==='done'?'':' أضف ضيوفك بأرقام جوالاتهم أولًا.');}
     if(noPh)t+=' '+noPh+' بلا رقم، أرسل لهم بنفسك من القائمة.';
+    if(LOCK){t='نرسل لكل ضيف دعوة باسمه من رقم ظرف الرسمي، فور إتمام طلبك.';showAct=true;}
     $('sTxt').textContent=t;
     $('sAct').hidden=!showAct&&!fl;$('sNow').hidden=!showAct||!pend;$('sLater').hidden=!showAct||!pend||st==='done';
     $('sNow').textContent=st==='done'?'أرسل للضيوف الجدد ('+pend+')':'أرسل الدعوات الآن';
-    $('sRetry').hidden=!fl||st==='sending'||st==='requested';$('sRetry').textContent='أعد المحاولة لمن لم تصله ('+fl+')';
+    $('sRetry').hidden=!fl||st==='sending'||st==='requested';if(LOCK){$('sAct').hidden=false;$('sNow').hidden=false;$('sNow').textContent='أرسل الدعوات الآن';$('sLater').hidden=true;$('sRetry').hidden=true;}$('sRetry').textContent='أعد المحاولة لمن لم تصله ('+fl+')';
     if(!showAct)$('sAtRow').hidden=true;
     clearInterval(sTimer);if(st==='sending'||st==='requested')sTimer=setInterval(function(){load();},15000);
   }
@@ -610,11 +614,11 @@ html[data-mode="light"] .gc .tag{background:#EFEFF1;color:#3A3D48}
     var n=$('sNow');n.disabled=true;
     post({a:'sendRequest',e:E,k:K,at:at||''}).then(function(r){
       if(r&&r.ok){toast('وصل طلب الإرسال ✓');$('sAtRow').hidden=true;return load();}
-      toast(r&&r.error==='no_pending'?'لا يوجد ضيوف بأرقام لم تُرسل لهم':r&&r.error==='locked'?'فعّل الإرسال بالدفع أولًا':'تعذّر الطلب');
+      toast(r&&r.error==='no_pending'?'لا يوجد ضيوف بأرقام لم تُرسل لهم':r&&r.error==='locked'?'بانتظار الدفع لتفعيل الإرسال':'تعذّر الطلب');
     }).catch(function(){toast('تعذّر الاتصال');}).then(function(){n.disabled=false;});
   }
-  $('sNow').onclick=function(){if(confirm('نرسل الدعوات الآن من رقم ظرف إلى ضيوفك الذين لهم أرقام؟'))sendReq('');};
-  $('sLater').onclick=function(){$('sAtRow').hidden=false;try{var d=new Date(Date.now()+864e5);d.setMinutes(0);$('sAt').value=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,16);}catch(e){}};
+  $('sNow').onclick=function(){if(LOCK){lockMsg();return;}if(confirm('نرسل الدعوات الآن من رقم ظرف إلى ضيوفك الذين لهم أرقام؟'))sendReq('');};
+  $('sLater').onclick=function(){if(LOCK){lockMsg();return;}$('sAtRow').hidden=false;try{var d=new Date(Date.now()+864e5);d.setMinutes(0);$('sAt').value=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,16);}catch(e){}};
   $('sAtGo').onclick=function(){var v=$('sAt').value;if(!v){toast('اختر الموعد');return;}var t=new Date(v);if(!(t>Date.now())){toast('اختر موعدًا قادمًا');return;}sendReq(t.toISOString());};
   $('sRetry').onclick=function(){post({a:'sendRetry',e:E,k:K}).then(function(r){if(r&&r.ok)sendReq('');}).catch(function(){toast('تعذّر الاتصال');});};
   var PACK_PRICE={bc_self:[149,228],bc_managed:[249,328]},OCC={basic:'الأساسية',featured:'المميزة',vip:'الفاخرة'};
@@ -624,8 +628,8 @@ html[data-mode="light"] .gc .tag{background:#EFEFF1;color:#3A3D48}
     else if(ev.type!=='business'){url=PY['occ:'+(OCC[ev.plan]||'الفاخرة')]||'';}
     var b=$('payBtn');
     if(url&&url.indexOf('https://')===0){b.href=url+(url.indexOf('?')<0?'?':'&')+'client_reference_id='+encodeURIComponent('ev_'+E);}
-    else b.href='https://wa.me/14794671910?text='+encodeURIComponent('مرحبًا، لوحتي جاهزة وأريد الدفع لتفعيل الإرسال · رقم الدعوة: '+E);
-    b.textContent='ادفع وفعّل الإرسال'+(price?' · '+price+' ريال':'');
+    else b.href='https://wa.me/14794671910?text='+encodeURIComponent('مرحبًا، لوحتي جاهزة وأريد إتمام طلبي · رقم الدعوة: '+E);
+    b.textContent='أتمم طلبك'+(price?' · '+price+' ريال':'');
     var g0=(d.guests||[])[0];
     $('lockPrev').href=base+'i.html?e='+encodeURIComponent(E)+(g0?'&g='+encodeURIComponent(g0.id):'')+'&preview=1&k='+encodeURIComponent(K);
     $('lockBar').hidden=false;
@@ -644,16 +648,17 @@ html[data-mode="light"] .gc .tag{background:#EFEFF1;color:#3A3D48}
     who.appendChild(b);el.appendChild(who);
 
     var acts=document.createElement('div');acts.className='row acts';
-    if(!LOCK){var wa=document.createElement('a');wa.className='btn wa small';wa.textContent='واتساب';wa.setAttribute('aria-label','أرسل الدعوة إلى '+g.name+' عبر واتساب');wa.target='_blank';wa.rel='noopener';
+    var wa=document.createElement('a');wa.className='btn wa small';wa.textContent='واتساب';wa.setAttribute('aria-label','أرسل الدعوة إلى '+g.name+' عبر واتساب');wa.target='_blank';wa.rel='noopener';
     wa.href='https://wa.me/'+(g.phone||'')+'?text='+encodeURIComponent(message(g));if(g.phone)wa.title='+'+g.phone;acts.appendChild(wa);
     var cp=document.createElement('button');cp.type='button';cp.className='btn ghost small';cp.textContent='نسخ الدعوة';
-    cp.onclick=function(){copy(link(g));};acts.appendChild(cp);}
+    cp.onclick=function(){copy(link(g));};acts.appendChild(cp);
+    if(LOCK){wa.removeAttribute('href');wa.removeAttribute('target');wa.onclick=function(e){e.preventDefault();lockMsg();};cp.onclick=lockMsg;}
 
     var m=document.createElement('div');m.className='menu';
     var mb=document.createElement('button');mb.type='button';mb.className='btn ghost small';mb.textContent='⋯';mb.setAttribute('aria-label','خيارات '+g.name);mb.setAttribute('aria-expanded','false');
     var pop=document.createElement('div');pop.className='menu-pop';pop.hidden=true;
     function item(label,fn,cls){var x=document.createElement('button');x.type='button';x.textContent=label;if(cls)x.className=cls;x.onclick=function(){close();fn();};pop.appendChild(x);}
-    if(!LOCK)item('نسخ الرسالة كاملة',function(){copy(message(g));});
+    item('نسخ الرسالة كاملة',function(){if(LOCK)lockMsg();else copy(message(g));});
     item('سجّل: سيحضر',function(){setStatus(g,'yes');});
     item('سجّل: اعتذر',function(){setStatus(g,'no');});
     if(g.status)item('إلغاء الرد',function(){setStatus(g,'');});

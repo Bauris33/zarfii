@@ -112,8 +112,8 @@ select{background:#11131B;color:#F3F1EC;border:1px solid #33374A;border-radius:1
         <div data-for="occasion" style="display:contents">
         <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:15px;font-weight:700">حالة الدفع</span>
           <div class="seg" role="radiogroup" aria-label="حالة الدفع">
-            <label><input type="radio" name="locked" value="" checked><span>مدفوعة · مفعّلة</span></label>
-            <label><input type="radio" name="locked" value="1"><span>بانتظار الدفع</span></label>
+            <label><input type="radio" name="locked" value="1" checked><span>بانتظار الدفع</span></label>
+            <label><input type="radio" name="locked" value=""><span>مدفوعة · مفعّلة</span></label>
           </div>
           <small class="muted" style="font-size:13px">بانتظار الدفع: يضيف ضيوفه ويعاين دعوته، والإرسال وروابط الضيوف مقفلة حتى تفعّلها، ويظهر له زر الدفع في لوحته.</small>
         </div>
@@ -394,7 +394,7 @@ select{background:#11131B;color:#F3F1EC;border:1px solid #33374A;border-radius:1
     toInputs(e?e.ends_at:'','ends_local');toInputs(e?e.expires_at:'','expires_local');F('event_day').value=e?(e.event_day||''):'';F('event_time').value=e?(e.event_time||''):'';expManual=false;
     setType(e&&e.type==='business'?'business':'occasion');setPlan(e?(e.plan||'vip'):'featured');$('form').querySelector('input[name=seal][value='+(e&&e.seal==='rings'?'rings':'wave')+']').checked=true;$('form').querySelector('input[name=theme][value="'+(e&&['rose','white','emerald'].indexOf(e.theme)>-1?e.theme:'')+'"]').checked=true;
     F('hall_template').value=hallTemplate(e&&e.hall_template);
-    var pk=e?(e.pack||''):'bc_self';setRv('door',pk?'barcode':'designs');setRv('pack',pk||'bc_self');setRv('bchall',e?(hallTemplate(e.hall_template)):'none');setRv('locked',e&&e.locked==='1'?'1':'');applyDoor();
+    var pk=e?(e.pack||''):'bc_self';setRv('door',pk?'barcode':'designs');setRv('pack',pk||'bc_self');setRv('bchall',e?(hallTemplate(e.hall_template)):'none');setRv('locked',e?(e.locked==='1'?'1':''):'1');applyDoor();
     $('form').querySelector('input[name=tickets][value="'+(e&&e.tickets==='1'?'1':'')+'"]').checked=true;
     $('done').hidden=true;$('saveInfo').textContent='';
     if(e)showDone(e);
